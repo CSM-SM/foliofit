@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홍길동 PD · 길동필름 - PLAYLOG | CHANNEL</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#0f0f11;--s1:#18181c;--s2:#232329;--s3:#2e2e36;--tx:#f2f2f4;--sub:#a3a3ad;--acc:#8b5cf6;--acc2:#22d3ee;--line:#2a2a31}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Pretendard,system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+svg{display:block}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* top bar */
+.top{position:fixed;top:0;left:0;right:0;height:58px;z-index:50;background:rgba(15,15,17,.94);backdrop-filter:blur(10px);display:flex;align-items:center;gap:14px;padding:0 20px}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--tx);display:grid;place-items:center;position:relative}
+.iconbtn:hover{background:var(--s2)}
+.iconbtn .dot{position:absolute;top:6px;right:6px;background:#ef4444;color:#fff;font:700 10px/1 Pretendard;padding:2px 4px;border-radius:99px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:-.03em;font-size:19px}
+.logo i{width:30px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--acc),var(--acc2));position:relative}
+.logo i::after{content:"";position:absolute;left:12px;top:6px;border-left:9px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.logo sup{font-size:10px;color:var(--sub);font-weight:600;margin-left:2px}
+.search{flex:1;max-width:600px;margin:0 auto;display:flex;height:40px}
+.search input{flex:1;background:#121215;border:1px solid var(--s3);border-right:0;border-radius:99px 0 0 99px;color:var(--tx);padding:0 18px;font:400 15px Pretendard;outline:0}
+.search button{width:64px;border:1px solid var(--s3);background:var(--s2);border-radius:0 99px 99px 0;color:var(--tx);display:grid;place-items:center}
+.me{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.top-r{display:flex;align-items:center;gap:4px}
+
+/* sidebar */
+.side{position:fixed;top:58px;left:0;bottom:0;width:232px;padding:10px 12px;overflow:auto;z-index:40}
+.side a{display:flex;align-items:center;gap:18px;padding:10px 12px;border-radius:10px;font-size:14px}
+.side a:hover{background:var(--s1)}
+.side a.on{background:var(--s2);font-weight:700}
+.side hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.side h5{font-size:15px;padding:6px 12px;font-weight:700}
+.side .ch{width:24px;height:24px;border-radius:50%;flex:none}
+.side small{display:block;color:var(--sub);font-size:11.5px;padding:12px;line-height:1.6}
+
+main{margin-left:232px;padding:70px 32px 80px;max-width:1520px}
+
+/* banner */
+.banner{position:relative;height:clamp(96px,9.5vw,146px);border-radius:16px;overflow:hidden;background:#140f2a}
+.banner svg{position:absolute;inset:0;width:100%;height:100%}
+.banner .bt{position:absolute;left:5%;top:50%;transform:translateY(-50%);z-index:2}
+.banner .bt b{display:block;font:900 clamp(22px,3vw,44px)/1 Pretendard;letter-spacing:-.04em}
+.banner .bt span{display:block;margin-top:8px;font:600 clamp(11px,1.2vw,16px) Pretendard;color:#d9d3ff;letter-spacing:.02em}
+.wave{animation:waveX 12s linear infinite}
+@keyframes waveX{to{transform:translateX(-200px)}}
+
+/* channel head */
+.chead{display:flex;gap:22px;align-items:center;padding:16px 0 4px}
+.avatar{width:112px;height:112px;border-radius:50%;flex:none;background:conic-gradient(from 200deg,var(--acc),var(--acc2),#f472b6,var(--acc));padding:4px}
+.avatar div{width:100%;height:100%;border-radius:50%;background:#1b1530;display:grid;place-items:center;font:900 40px/1 Pretendard;letter-spacing:-.05em}
+.avatar div span{background:linear-gradient(135deg,#fff,#c4b5fd);-webkit-background-clip:text;color:transparent}
+.cinfo h1{font-size:clamp(24px,2.6vw,36px);font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.verified{width:20px;height:20px;border-radius:50%;background:#a3a3ad;display:inline-grid;place-items:center;flex:none}
+.verified svg{width:12px;height:12px;stroke:#0f0f11;stroke-width:3.4;fill:none}
+.cmeta{color:var(--sub);font-size:14.5px;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 6px}
+.cmeta b{color:var(--tx);font-weight:600}
+.cdesc{color:var(--sub);font-size:14.5px;margin-top:8px;line-height:1.55}
+.cdesc a{color:var(--tx);font-weight:600}
+.cbtns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.pill{border:0;border-radius:99px;padding:0 18px;height:38px;font:700 14px Pretendard;display:inline-flex;align-items:center;gap:8px;transition:.15s}
+.pill.sub{background:#f2f2f4;color:#0f0f11}
+.pill.sub:hover{background:#d9d9de}
+.pill.sub.on{background:var(--s2);color:var(--tx)}
+.pill.ghost{background:var(--s2);color:var(--tx)}
+.pill.ghost:hover{background:var(--s3)}
+.pill .bell{display:none}
+.pill.sub.on .bell{display:block;animation:ring .7s}
+@keyframes ring{20%{transform:rotate(18deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+
+.shelf,.about,.feat{scroll-margin-top:110px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:10px;position:sticky;top:58px;background:var(--bg);z-index:30}
+.tabs a{padding:11px 16px 10px;font-weight:700;font-size:15px;color:var(--sub);border-bottom:2px solid transparent}
+.tabs a.on,.tabs a:hover{color:var(--tx);border-color:var(--tx)}
+
+/* featured */
+.feat{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;padding:18px 0 30px;border-bottom:1px solid var(--line)}
+.player{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;cursor:pointer;user-select:none}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .7s ease,transform 4s linear;transform:scale(1.04)}
+.scene.on{opacity:1;transform:scale(1.12)}
+.scene svg{width:100%;height:100%}
+.sc-intro{background:radial-gradient(80% 90% at 30% 40%,#3b1f8f,#120b2a 60%,#050308)}
+.sc-intro .blob{position:absolute;border-radius:50%;filter:blur(30px);opacity:.75}
+.sc-intro .b1{width:45%;height:60%;left:-5%;top:10%;background:#8b5cf6;animation:drift 5s ease-in-out infinite alternate}
+.sc-intro .b2{width:40%;height:55%;right:-5%;bottom:-10%;background:#22d3ee;animation:drift 6s ease-in-out infinite alternate-reverse}
+.sc-intro .b3{width:25%;height:35%;right:25%;top:-10%;background:#f472b6;opacity:.45;animation:drift 4s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(12%,10%) scale(1.15)}}
+.intro-tx{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 9%}
+.intro-tx small{font:700 clamp(10px,1.1vw,14px) Pretendard;letter-spacing:.42em;color:#d9d3ff;opacity:0}
+.intro-tx b{font:900 clamp(34px,5.4vw,78px)/1 Pretendard;letter-spacing:-.05em;margin-top:12px;clip-path:inset(0 100% 0 0)}
+.intro-tx em{font-style:normal;font:500 clamp(12px,1.4vw,18px) Pretendard;color:#e7e3ff;margin-top:14px;opacity:0}
+.scene.on .intro-tx small{animation:fadeUp .6s .2s forwards}
+.scene.on .intro-tx b{animation:wipeIn .9s .45s cubic-bezier(.7,0,.2,1) forwards}
+.scene.on .intro-tx em{animation:fadeUp .6s 1.2s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes wipeIn{to{clip-path:inset(0 0 0 0)}}
+.bars-lb::before,.bars-lb::after{content:"";position:absolute;left:0;right:0;height:7%;background:#000;z-index:3}
+.bars-lb::before{top:0}.bars-lb::after{bottom:0}
+.sc-vert{background:#0b3b3f}
+.sc-vert .blurbg{position:absolute;inset:-10%;filter:blur(18px) brightness(.6)}
+.phone{position:absolute;top:6%;bottom:6%;left:50%;transform:translateX(-50%);aspect-ratio:9/16;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6);border:3px solid #111}
+.phone svg{width:100%;height:100%}
+.phone .shortcap{position:absolute;left:8%;right:8%;top:58%;text-align:center;font:900 clamp(11px,1.6vw,20px)/1.2 Pretendard;color:#fff;background:rgba(0,0,0,.62);padding:6px 4px;border-radius:8px;animation:pop .5s ease-out both}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.grain{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.14;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .5s steps(3) infinite}
+@keyframes grain{50%{transform:translate(-3%,2%)}}
+.wm{position:absolute;top:12px;right:14px;z-index:6;font:800 12px Pretendard;opacity:.7;letter-spacing:.06em;display:flex;align-items:center;gap:6px}
+.wm i{width:16px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.cap{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);z-index:6;background:rgba(0,0,0,.72);padding:6px 12px;border-radius:4px;font:600 clamp(12px,1.25vw,16px)/1.4 Pretendard;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
+.ctrl{position:absolute;left:0;right:0;bottom:0;z-index:7;padding:28px 14px 8px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.prog{position:relative;height:4px;background:rgba(255,255,255,.25);border-radius:2px;margin-bottom:8px;display:flex;gap:3px}
+.prog .seg{flex:1;background:rgba(255,255,255,.22);position:relative;border-radius:2px;overflow:hidden}
+.prog .seg i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc)}
+.prog .knob{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--acc);transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(139,92,246,.3)}
+.prog{background:transparent}
+.crow{display:flex;align-items:center;gap:8px;font:600 13px Pretendard}
+.crow .ico{width:20px;height:20px}
+.crow .sp{flex:1}
+.crow .chap{color:#ddd;font-weight:500}
+.crow .chap::before{content:"·";margin:0 6px;color:#999}
+.spin{position:absolute;inset:0;display:grid;place-items:center;z-index:8;background:#000;transition:opacity .3s}
+.spin i{width:42px;height:42px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.bigplay{position:absolute;left:50%;top:50%;z-index:8;width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.55);transform:translate(-50%,-50%) scale(.6);opacity:0;display:grid;place-items:center;pointer-events:none}
+.bigplay.show{animation:bp .6s ease-out}
+@keyframes bp{0%{opacity:1;transform:translate(-50%,-50%) scale(.7)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+
+.finfo h2{font-size:clamp(18px,1.6vw,22px);font-weight:800;line-height:1.35;letter-spacing:-.02em}
+.finfo .vm{color:var(--sub);font-size:13.5px;margin:8px 0 12px}
+.finfo p{font-size:14.5px;line-height:1.7;color:#d6d6dc}
+.finfo p b{color:#fff}
+.chapters{margin-top:16px;display:grid;gap:6px}
+.chapters button{display:flex;gap:12px;align-items:center;text-align:left;background:var(--s1);border:1px solid transparent;border-radius:10px;padding:8px;color:var(--tx);transition:.2s}
+.chapters button:hover{background:var(--s2)}
+.chapters button.on{border-color:var(--acc);background:#1e1830}
+.chapters .mini{width:86px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;flex:none;position:relative;background:#222}
+.chapters .mini svg{width:100%;height:100%}
+.chapters .ct{font:600 13.5px/1.35 Pretendard}
+.chapters .ct small{display:block;color:var(--acc2);font-weight:700;font-size:12px;margin-bottom:2px}
+
+/* sections */
+.shelf{padding:28px 0 6px}
+.shelf-h{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.shelf-h h3{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.chips{display:flex;gap:8px;margin-left:auto}
+.chip{border:0;background:var(--s2);color:var(--tx);font:600 13.5px Pretendard;padding:8px 13px;border-radius:9px}
+.chip.on{background:#f2f2f4;color:#0f0f11}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px}
+.card{cursor:pointer;display:block}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#222;transition:border-radius .2s}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s ease}
+.card:hover .thumb{border-radius:4px}
+.card:hover .thumb svg{transform:scale(1.06)}
+.ttx{position:absolute;left:6%;bottom:12%;right:30%;z-index:2;font:900 clamp(18px,1.9vw,28px)/1.08 Pretendard;letter-spacing:-.05em;color:#fff;-webkit-text-stroke:1px rgba(0,0,0,.55);text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.ttx em{font-style:normal;color:var(--hl,#ffe14d)}
+.dur{position:absolute;right:8px;bottom:8px;z-index:3;background:rgba(0,0,0,.8);font:700 12px/1 Pretendard;padding:4px 6px;border-radius:5px}
+.dur.live{background:#ef4444}
+.hoverbar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--acc);z-index:3}
+.card:hover .hoverbar{animation:hb 2.4s linear forwards}
+@keyframes hb{to{width:100%}}
+.watched{position:absolute;left:0;bottom:0;height:3px;background:#ef4444;z-index:2}
+.cmeta2{display:flex;gap:12px;margin-top:12px}
+.cmeta2 .av{width:36px;height:36px;border-radius:50%;flex:none;background:conic-gradient(var(--acc),var(--acc2),var(--acc));display:grid;place-items:center;font:900 13px Pretendard}
+.cmeta2 h4{font-size:15.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmeta2 p{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.5}
+.cmeta2 .role{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;color:#c4b5fd;background:#221b38;padding:3px 8px;border-radius:6px}
+
+.shorts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.short{cursor:pointer}
+.short .sthumb{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden}
+.short .sthumb svg{width:100%;height:100%;transition:transform .5s}
+.short:hover .sthumb svg{transform:scale(1.06)}
+.short .stx{position:absolute;left:8%;right:8%;top:54%;font:800 clamp(14px,1.3vw,18px)/1.3 Pretendard;text-align:center;background:rgba(0,0,0,.62);padding:7px 6px;border-radius:8px;text-shadow:none}
+.short h4{font-size:14.5px;margin-top:8px;font-weight:700;line-height:1.35}
+.short p{font-size:12.5px;color:var(--sub);margin-top:3px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding:30px 0}
+.box{background:var(--s1);border-radius:16px;padding:22px 24px}
+.box h3{font-size:18px;font-weight:800;margin-bottom:12px}
+.box p.lead{font-size:15px;line-height:1.75;color:#d6d6dc}
+.tl{list-style:none;margin-top:6px;position:relative}
+.tl li{position:relative;padding:0 0 18px 24px}
+.tl li::before{content:"";position:absolute;left:5px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px #2a2140}
+.tl li::after{content:"";position:absolute;left:9px;top:22px;bottom:0;width:2px;background:var(--s3)}
+.tl li:last-child::after{display:none}
+.tl b{font-size:15.5px}
+.tl span{display:block;font-size:12.5px;color:var(--acc2);font-weight:700;margin:2px 0 4px}
+.tl p{font-size:14px;color:var(--sub);line-height:1.6}
+.stats{display:grid;gap:12px}
+.stats div{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:10px}
+.stats b{color:var(--tx)}
+.skill{margin-top:14px;display:grid;gap:11px}
+.skill .r{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600}
+.skill .r small{color:var(--sub);font-weight:500}
+.skill .b{height:6px;border-radius:3px;background:var(--s3);overflow:hidden;margin-top:5px}
+.skill .b i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width 1.4s cubic-bezier(.3,.7,.2,1)}
+.contact-cta{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.contact-cta a{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;font-weight:800;background:linear-gradient(135deg,var(--acc),#6d28d9)}
+.contact-cta small{color:var(--sub);font-size:12.5px;text-align:center}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.mbox{background:var(--s1);border-radius:18px;max-width:760px;width:100%;max-height:90vh;overflow:auto;animation:mup .3s ease-out;border:1px solid var(--line)}
+@keyframes mup{from{transform:translateY(20px) scale(.98);opacity:0}}
+.mart{position:relative;aspect-ratio:16/9;overflow:hidden}
+.mart svg{width:100%;height:100%}
+.mart .ttx{font-size:clamp(22px,4vw,40px)}
+.mart .mprog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.2);z-index:4}
+.mart .mprog i{display:block;height:100%;width:0;background:var(--acc);animation:hb 6s linear infinite}
+.mclose{position:absolute;top:12px;right:12px;z-index:5;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:22px}
+.mbody{padding:20px 24px 26px}
+.mbody h3{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.mstat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.mstat div{background:var(--s2);border-radius:12px;padding:12px 14px}
+.mstat b{display:block;font-size:20px;font-weight:800}
+.mstat span{font-size:12px;color:var(--sub)}
+.mdl{display:grid;grid-template-columns:84px 1fr;gap:8px 14px;font-size:14.5px;line-height:1.6}
+.mdl dt{color:var(--sub)}
+.mdl ul{padding-left:18px}
+.mtags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.mtags span{font-size:12.5px;color:#7dd3fc;font-weight:600}
+.toast{position:fixed;left:50%;bottom:70px;transform:translate(-50%,20px);background:#f2f2f4;color:#0f0f11;font:700 14px Pretendard;padding:12px 18px;border-radius:10px;opacity:0;transition:.3s;z-index:120;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* art anims */
+.steam{animation:steam 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes steam{0%{opacity:0;transform:translateY(8px) scaleY(.8)}40%{opacity:.8}100%{opacity:0;transform:translateY(-14px) scaleY(1.1)}}
+.spinstripe{animation:stripe 1.2s linear infinite}
+@keyframes stripe{to{transform:translateX(-24px)}}
+.pin{animation:pinb 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+@keyframes pinb{50%{transform:translateY(-8px)}}
+.route{stroke-dasharray:6 6;animation:route 1.4s linear infinite}
+@keyframes route{to{stroke-dashoffset:-24}}
+.cone{transform-box:fill-box;transform-origin:top center;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+.conf{animation:fall 3s linear infinite}
+@keyframes fall{from{transform:translateY(-30px) rotate(0)}to{transform:translateY(200px) rotate(360deg)}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:growb 2.4s ease-in-out infinite alternate}
+@keyframes growb{from{transform:scaleY(.4)}}
+.bok{animation:bok 4s ease-in-out infinite alternate}
+@keyframes bok{to{transform:translate(10px,-6px)}}
+.rec{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* responsive */
+@media (max-width:1280px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shorts{grid-template-columns:repeat(4,minmax(0,1fr))}.shorts .short:nth-child(5){display:none}}
+@media (max-width:1100px){
+  .side{display:none} main{margin-left:0}
+  .feat{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .top{gap:6px;padding:0 10px}
+  .search{display:none}
+  .top-r{margin-left:auto}
+  .top-r .hide-m{display:none}
+  main{padding:58px 0 90px}
+  .banner{border-radius:0;height:96px}
+  .banner .bt span{display:none}
+  .chead{padding:16px 16px 6px;gap:14px;align-items:flex-start}
+  .avatar{width:72px;height:72px;padding:3px}
+  .avatar div{font-size:26px}
+  .cinfo h1{font-size:21px}
+  .cmeta{font-size:13px}
+  .cdesc{font-size:13px}
+  .cbtns{margin-top:12px}
+  .pill{height:36px;padding:0 15px;font-size:13.5px}
+  .tabs{padding:0 6px;overflow-x:auto;top:58px}
+  .tabs a{white-space:nowrap;padding:12px 12px 10px;font-size:14px}
+  .feat{padding:0 0 22px;gap:14px}
+  .player{border-radius:0}
+  .finfo{padding:0 16px}
+  .cap{bottom:48px;font-size:11.5px}
+  .intro-tx em{display:none}
+  .intro-tx{padding-bottom:12%}
+  .ctrl{padding:20px 10px 6px}
+  .crow .chap,.crow .hide-m{display:none}
+  .shelf{padding:22px 16px 4px}
+  .chips{margin-left:0}
+  .grid{grid-template-columns:1fr;gap:24px}
+  .ttx{font-size:26px}
+  .shorts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shorts .short:nth-child(n+3){display:none}
+  .about{grid-template-columns:1fr;padding:22px 16px}
+  .box{padding:18px}
+  .mstat{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .mstat b{font-size:16px}
+  .mbody{padding:16px 16px 22px}
+  .mdl{grid-template-columns:1fr;gap:0}
+  .mdl dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="iconbtn" aria-label="메뉴"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="logo" href="#"><i></i>PLAYLOG<sup>KR</sup></a>
+  <form class="search" onsubmit="return false"><input placeholder="검색" value="홍길동 PD 쇼릴" aria-label="검색"><button aria-label="검색"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></form>
+  <div class="top-r">
+    <button class="iconbtn hide-m" aria-label="만들기"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></button>
+    <button class="iconbtn" aria-label="알림"><svg class="ico" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="dot">9+</span></button>
+    <span class="me"></span>
+  </div>
+</header>
+
+<nav class="side">
+  <a class="on" href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>홈</a>
+  <a href="#videos"><svg class="ico" viewBox="0 0 24 24"><path d="M13 3L4 14h7l-1 7 9-11h-7z"/></svg>숏클립</a>
+  <a href="#videos"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>구독</a>
+  <hr>
+  <h5>구독</h5>
+  <a href="#"><span class="ch" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"></span>사아자스튜디오</a>
+  <a href="#"><span class="ch" style="background:linear-gradient(135deg,#10b981,#0ea5e9)"></span>파하미디어</a>
+  <a href="#"><span class="ch" style="background:linear-gradient(135deg,#a855f7,#ec4899)"></span>라마바컴퍼니</a>
+  <a href="#"><span class="ch" style="background:linear-gradient(135deg,#64748b,#0f172a)"></span>차카타랩 영상실</a>
+  <hr>
+  <small>PLAYLOG는 FOLIOFIT 데모를 위한 가상 영상 플랫폼입니다. 등장 인물·회사·수치는 모두 가상입니다.</small>
+</nav>
+
+<main>
+  <div class="banner">
+    <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg1" x1="0" x2="1"><stop offset="0" stop-color="#1a0f3d"/><stop offset=".55" stop-color="#3b1d8f"/><stop offset="1" stop-color="#0e5a6b"/></linearGradient>
+      </defs>
+      <rect width="1200" height="220" fill="url(#bg1)"/>
+      <g class="wave" opacity=".35" fill="none" stroke="#c4b5fd" stroke-width="2">
+        <path d="M0 150 Q50 120 100 150 T200 150 T300 150 T400 150 T500 150 T600 150 T700 150 T800 150 T900 150 T1000 150 T1100 150 T1200 150 T1300 150 T1400 150"/>
+        <path d="M0 170 Q50 140 100 170 T200 170 T300 170 T400 170 T500 170 T600 170 T700 170 T800 170 T900 170 T1000 170 T1100 170 T1200 170 T1300 170 T1400 170" stroke="#67e8f9"/>
+      </g>
+      <g transform="translate(760 30) rotate(-8)" opacity=".9">
+        <rect width="420" height="120" rx="6" fill="#0b0b10"/>
+        <g fill="#2a2a33"><rect x="10" y="8" width="16" height="10" rx="2"/><rect x="40" y="8" width="16" height="10" rx="2"/><rect x="70" y="8" width="16" height="10" rx="2"/><rect x="100" y="8" width="16" height="10" rx="2"/><rect x="130" y="8" width="16" height="10" rx="2"/><rect x="160" y="8" width="16" height="10" rx="2"/><rect x="190" y="8" width="16" height="10" rx="2"/><rect x="220" y="8" width="16" height="10" rx="2"/><rect x="250" y="8" width="16" height="10" rx="2"/><rect x="280" y="8" width="16" height="10" rx="2"/><rect x="310" y="8" width="16" height="10" rx="2"/><rect x="340" y="8" width="16" height="10" rx="2"/><rect x="370" y="8" width="16" height="10" rx="2"/><rect x="400" y="8" width="16" height="10" rx="2"/></g>
+        <g fill="#2a2a33" transform="translate(0 94)"><rect x="10" y="8" width="16" height="10" rx="2"/><rect x="40" y="8" width="16" height="10" rx="2"/><rect x="70" y="8" width="16" height="10" rx="2"/><rect x="100" y="8" width="16" height="10" rx="2"/><rect x="130" y="8" width="16" height="10" rx="2"/><rect x="160" y="8" width="16" height="10" rx="2"/><rect x="190" y="8" width="16" height="10" rx="2"/><rect x="220" y="8" width="16" height="10" rx="2"/><rect x="250" y="8" width="16" height="10" rx="2"/><rect x="280" y="8" width="16" height="10" rx="2"/><rect x="310" y="8" width="16" height="10" rx="2"/><rect x="340" y="8" width="16" height="10" rx="2"/><rect x="370" y="8" width="16" height="10" rx="2"/><rect x="400" y="8" width="16" height="10" rx="2"/></g>
+        <rect x="14" y="26" width="120" height="68" rx="3" fill="#ff7a45"/><rect x="146" y="26" width="120" height="68" rx="3" fill="#d6b48c"/><rect x="278" y="26" width="128" height="68" rx="3" fill="#14b8a6"/>
+        <circle cx="74" cy="66" r="18" fill="#fff" opacity=".85"/><path d="M196 92 C186 70 200 52 206 44 L216 44 C222 52 236 70 226 92Z" fill="#9a5b34"/><path d="M342 40 a10 10 0 1 1 0.1 0 M342 50 l0 16" stroke="#fff" stroke-width="4" fill="#ff4d6d"/>
+      </g>
+    </svg>
+    <div class="bt"><b>GILDONG FILM</b><span>기획하고, 찍고, 자르는 6년 차 영상 PD · 매주 목요일 새 영상</span></div>
+  </div>
+
+  <div class="chead">
+    <div class="avatar"><div><span>길동</span></div></div>
+    <div class="cinfo">
+      <h1>홍길동 PD · 길동필름 <span class="verified" title="인증됨"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></h1>
+      <div class="cmeta"><b>@gildong.film</b><span>‧</span><span>구독자 <b id="subs">12.8만</b>명</span><span>‧</span><span>동영상 214개</span></div>
+      <p class="cdesc">브랜드 필름, 웹예능, 숏폼을 기획부터 편집까지 만드는 영상 PD입니다. 협업 문의 <a href="mailto:hong.gildong@example.com">hong.gildong@example.com</a></p>
+      <div class="cbtns">
+        <button class="pill sub" id="subBtn" type="button"><svg class="ico bell" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>구독</span></button>
+        <a class="pill ghost" href="mailto:hong.gildong@example.com"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>비즈니스 문의</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs"><a class="on" href="#home">홈</a><a href="#videos">동영상</a><a href="#shorts">숏클립</a><a href="#about">정보</a></div>
+
+  <!-- FEATURED -->
+  <section class="feat" id="home">
+    <div class="player" id="player" aria-label="대표 영상 플레이어">
+      <div class="scene sc-intro" data-i="0"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+        <div class="intro-tx"><small>SHOWREEL 2020 — 2026</small><b>홍길동 PD</b><em>웹예능 · 브랜드 필름 · 숏폼 · 라이브</em></div></div>
+      <div class="scene bars-lb" data-i="1" data-art="food"></div>
+      <div class="scene bars-lb" data-i="2" data-art="hands"></div>
+      <div class="scene sc-vert" data-i="3"><div class="blurbg" data-art="map"></div><div class="phone" data-art="map"><div class="shortcap" id="shortcap">여기 국밥집,<br>40년 됐대요</div></div></div>
+      <div class="grain"></div>
+      <div class="wm"><i></i>GILDONG FILM</div>
+      <div class="cap" id="cap">6년 동안 만든 장면들을 14초에 담았습니다</div>
+      <div class="spin" id="spin"><i></i></div>
+      <div class="bigplay" id="bigplay"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" id="bpIco"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="ctrl">
+        <div class="prog" id="prog"><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div><span class="knob" id="knob"></span></div>
+        <div class="crow">
+          <svg class="ico" id="ppIco" viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          <svg class="ico hide-m" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM18 5v14"/></svg>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>
+          <span id="tc">0:00 / 0:14</span><span class="chap" id="chapName">인트로</span>
+          <span class="sp"></span>
+          <svg class="ico hide-m" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 11h2M8 14h5M14 11h2"/></svg>
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="finfo">
+      <h2>[쇼릴] 6년 차 영상 PD 홍길동의 장면들 | 웹예능 · 브랜드 필름 · 숏폼</h2>
+      <div class="vm">조회수 48만회 · 2주 전 · #쇼릴 #영상PD #포트폴리오</div>
+      <p>안녕하세요, 영상 PD <b>홍길동</b>입니다. 브랜드 회사의 사내 콘텐츠팀에서 시작해 웹예능 스튜디오를 거쳐, 지금은 숏폼 채널 운영을 이끌고 있습니다. 기획 회의부터 촬영 현장, 편집과 썸네일까지 한 사람의 시선으로 끝까지 책임지는 것이 제 일하는 방식입니다.</p>
+      <div class="chapters" id="chapters"></div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="shelf" id="videos">
+    <div class="shelf-h"><h3>대표 프로젝트</h3>
+      <div class="chips" id="chips"><button class="chip on" data-sort="pop" type="button">인기순</button><button class="chip" data-sort="new" type="button">최신순</button><button class="chip" data-sort="old" type="button">날짜순</button></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="shelf" id="shorts">
+    <div class="shelf-h"><h3>⚡ 숏클립 · 1분 동네 지도</h3></div>
+    <div class="shorts" id="shortsGrid"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="box">
+      <h3>정보</h3>
+      <p class="lead">시청자가 "끝까지 보게 되는 이유"를 설계하는 PD입니다. 첫 3초의 장면, 자막 한 줄의 리듬, 썸네일 문구까지 데이터와 현장 감각을 함께 봅니다. 6년 동안 웹예능·브랜드 필름·숏폼·라이브를 두루 만들며 기획부터 촬영, 편집, 채널 운영까지 직접 맡아 왔습니다.</p>
+      <h3 style="margin-top:24px">경력</h3>
+      <ul class="tl">
+        <li><b>파하미디어 · 숏폼 채널 운영 리드</b><span>2024.07 – 현재</span><p>숏폼 시리즈 기획과 편집 가이드 제작, PD 4명과 편집자 3명의 제작 일정 관리. 채널 구독자 3.1만 → 21만 명.</p></li>
+        <li><b>사아자스튜디오 · 웹예능 연출 PD</b><span>2022.03 – 2024.06</span><p>웹예능 「퇴근길 한 끼」 시즌1·2 연출과 편집 총괄. 시즌2 누적 조회수 820만 회.</p></li>
+        <li><b>라마바컴퍼니 · 브랜디드 콘텐츠팀 영상 PD</b><span>2020.03 – 2022.02</span><p>브랜드 다큐와 사내 홍보 영상, 모션그래픽 영상 40여 편 제작.</p></li>
+        <li><b>개인 채널 「길동필름」 운영</b><span>2021.01 – 현재</span><p>인터뷰 시리즈 「일하는 사람들」 24편 기획·촬영·편집.</p></li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:18px;align-content:start">
+      <div class="box">
+        <h3>채널 통계</h3>
+        <div class="stats">
+          <div><span>가입일</span><b>2021. 1. 4.</b></div>
+          <div><span>총 조회수</span><b id="totalViews">0회</b></div>
+          <div><span>제작 참여 영상</span><b>320편 이상</b></div>
+          <div><span>평균 시청 지속률</span><b>58%</b></div>
+        </div>
+      </div>
+      <div class="box">
+        <h3>할 줄 아는 것</h3>
+        <div class="skill" id="skills"></div>
+      </div>
+      <div class="box">
+        <h3>연락하기</h3>
+        <div class="contact-cta"><a href="mailto:hong.gildong@example.com">✉ hong.gildong@example.com</a><small>브랜드 필름 · 웹예능 · 숏폼 채널 운영 협업 문의 환영합니다.</small></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal"><div class="mbox" role="dialog" aria-modal="true"><div class="mart" id="mart"></div><div class="mbody" id="mbody"></div></div></div>
+<div class="toast" id="toast">구독했습니다. 새 영상 알림을 받습니다.</div>
+
+<script>
+let uid=0;
+const ART={
+food:()=>{const u='f'+(uid++);return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff5f3a"/></linearGradient></defs><rect width="320" height="180" fill="url(#${u})"/><rect x="18" y="16" width="110" height="78" rx="4" fill="#2b1838" opacity=".55"/><path d="M73 16v78M18 55h110" stroke="#ffb347" stroke-width="3" opacity=".6"/><g fill="#ffe08a"><circle cx="34" cy="34" r="2"/><circle cx="52" cy="44" r="1.6"/><circle cx="96" cy="30" r="2"/><circle cx="110" cy="72" r="1.6"/><circle cx="40" cy="80" r="1.8"/></g><circle cx="262" cy="36" r="54" fill="#fff" opacity=".12"/><rect y="126" width="320" height="54" fill="#6b3a24"/><rect y="126" width="320" height="6" fill="#8a4f33"/><ellipse cx="160" cy="146" rx="70" ry="9" fill="#000" opacity=".25"/><path d="M100 110 Q160 178 220 110 Z" fill="#fff"/><ellipse cx="160" cy="110" rx="60" ry="11" fill="#f3e9dc"/><ellipse cx="160" cy="111" rx="50" ry="7" fill="#f2c75c"/><path d="M128 110 q8 -4 16 0 t16 0 t16 0 t16 0" stroke="#e0a93a" stroke-width="2" fill="none"/><path d="M196 104 L250 58 M204 106 L262 66" stroke="#3b2416" stroke-width="4" stroke-linecap="round"/><g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"><path class="steam" d="M140 96 q-8 -12 0 -24 q8 -12 0 -24"/><path class="steam" style="animation-delay:.8s" d="M160 92 q-8 -12 0 -24 q8 -12 0 -24"/><path class="steam" style="animation-delay:1.6s" d="M180 96 q-8 -12 0 -24 q8 -12 0 -24"/></g></svg>`},
+hands:()=>{const u='h'+(uid++);return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e5d0"/><stop offset="1" stop-color="#c99b72"/></linearGradient><clipPath id="${u}c"><path d="M132 146 C118 120 132 100 146 88 C150 80 146 70 150 60 L170 60 C174 70 170 80 174 88 C188 100 202 120 188 146 Z"/></clipPath></defs><rect width="320" height="180" fill="url(#${u})"/><circle cx="250" cy="40" r="70" fill="#fff" opacity=".25"/><ellipse cx="160" cy="156" rx="96" ry="18" fill="#7a573c"/><ellipse cx="160" cy="150" rx="82" ry="12" fill="#a47b57"/><path d="M132 146 C118 120 132 100 146 88 C150 80 146 70 150 60 L170 60 C174 70 170 80 174 88 C188 100 202 120 188 146 Z" fill="#b5754a"/><g clip-path="url(#${u}c)"><g class="spinstripe" stroke="#8f5534" stroke-width="2" opacity=".55">${Array.from({length:12},(_,i)=>`<path d="M${110+i*12} 60 l-6 90"/>`).join('')}</g></g><ellipse cx="160" cy="60" rx="10" ry="3" fill="#7a4a2c"/><ellipse cx="114" cy="112" rx="30" ry="13" transform="rotate(-25 114 112)" fill="#e7b896"/><ellipse cx="206" cy="108" rx="30" ry="13" transform="rotate(28 206 108)" fill="#e2b08c"/></svg>`},
+map:()=>{const u='m'+(uid++);return `<svg viewBox="0 0 180 320" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs><rect width="180" height="320" fill="url(#${u})"/><g stroke="#fff" opacity=".35" stroke-width="6">${[40,100,170,240,300].map(y=>`<path d="M-10 ${y} L190 ${y-12}"/>`).join('')}${[30,90,150].map(x=>`<path d="M${x} -10 L${x+14} 330"/>`).join('')}</g><g fill="#0f766e" opacity=".55"><rect x="40" y="50" width="40" height="40" rx="4"/><rect x="100" y="112" width="40" height="46" rx="4"/><rect x="44" y="180" width="38" height="50" rx="4"/><rect x="104" y="250" width="40" height="40" rx="4"/></g><path d="M-10 210 C40 190 80 230 190 196" stroke="#38bdf8" stroke-width="12" fill="none" opacity=".8"/><path class="route" d="M50 280 C60 230 120 220 110 160 S70 90 120 70" stroke="#ffe066" stroke-width="4" fill="none" stroke-linecap="round"/><g class="pin"><path d="M120 70 c-12 -14 -14 -20 -14 -26 a14 14 0 0 1 28 0 c0 6 -2 12 -14 26z" fill="#ff4d6d"/><circle cx="120" cy="44" r="5" fill="#fff"/></g><circle cx="50" cy="280" r="6" fill="#fff"/></svg>`},
+live:()=>{const u='l'+(uid++);return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a0b4a"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="320" height="180" fill="url(#${u})"/><polygon class="cone" points="80,0 30,180 150,180" fill="#fff" opacity=".1"/><polygon class="cone" style="animation-delay:-1.5s" points="240,0 170,180 290,180" fill="#f0abfc" opacity=".12"/><ellipse cx="160" cy="168" rx="140" ry="20" fill="#1e0838"/><rect x="128" y="104" width="64" height="52" rx="4" fill="#facc15"/><rect x="122" y="96" width="76" height="14" rx="3" fill="#fde047"/><rect x="155" y="96" width="10" height="60" fill="#ef4444"/><path d="M160 96 q-20 -22 -26 -6 q6 10 26 6 q20 -22 26 -6 q-6 10 -26 6" fill="#ef4444"/>${Array.from({length:10},(_,i)=>`<rect class="conf" style="animation-delay:-${(i*0.31).toFixed(2)}s" x="${20+i*30}" y="0" width="5" height="9" fill="${['#f472b6','#22d3ee','#facc15','#a3e635'][i%4]}"/>`).join('')}</svg>`},
+interview:()=>{const u='i'+(uid++);return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2a44"/><stop offset="1" stop-color="#1d6fa3"/></linearGradient></defs><rect width="320" height="180" fill="url(#${u})"/><g class="bok" fill="#fff"><circle cx="60" cy="40" r="16" opacity=".12"/><circle cx="100" cy="76" r="10" opacity=".15"/><circle cx="30" cy="96" r="22" opacity=".08"/><circle cx="140" cy="30" r="8" opacity=".14"/></g><circle cx="226" cy="70" r="27" fill="#0b1522"/><path d="M168 180 C172 120 198 104 226 104 C254 104 280 120 284 180Z" fill="#0b1522"/><path d="M176 132 l-18 -22" stroke="#333" stroke-width="4"/><rect x="146" y="92" width="12" height="22" rx="6" transform="rotate(-40 152 103)" fill="#555"/><rect x="0" y="14" width="150" height="22" fill="#fff"/><rect x="0" y="14" width="7" height="22" fill="#22d3ee"/><rect x="14" y="20" width="76" height="5" rx="2" fill="#0f172a"/><rect x="14" y="28" width="50" height="4" rx="2" fill="#94a3b8"/><circle cx="296" cy="18" r="5" fill="#ef4444" class="rec"/></svg>`},
+numbers:()=>{const u='n'+(uid++);return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs><rect width="320" height="180" fill="url(#${u})"/><g stroke="#fff" opacity=".07">${Array.from({length:9},(_,i)=>`<path d="M${i*40} 0v180"/>`).join('')}${Array.from({length:5},(_,i)=>`<path d="M0 ${i*40}h320"/>`).join('')}</g><text x="14" y="62" font-family="Pretendard" font-weight="900" font-size="58" fill="none" stroke="#a78bfa" stroke-width="2" opacity=".9">2025</text>${[50,80,64,110,92,130].map((h,i)=>`<rect class="grow" style="animation-delay:-${i*.4}s" x="${180+i*22}" y="${160-h}" width="14" height="${h}" rx="2" fill="${i%2?'#22d3ee':'#8b5cf6'}"/>`).join('')}<path d="M0 160h320" stroke="#fff" opacity=".3"/></svg>`}
+};
+const VIDEOS=[
+ {id:'food',title:'퇴근길 한 끼 시즌2 | 12화 · 야근 끝나고 먹는 국밥이 제일 맛있다',ttx:'퇴근길<br><em>한 끼</em> S2',dur:'18:42',views:8200000,viewsT:'조회수 820만회',date:'2023-05-12',ago:'3년 전',role:'연출 · 편집 총괄',org:'사아자스튜디오',period:'2023.03 – 2023.09',team:'PD 3명 · 편집 2명',
+  stats:[['820만','누적 조회수'],['12부작','시즌2'],['61%','평균 시청 지속률']],
+  did:['직장인 출연자 섭외 기준과 회차 구성안 작성','현장 연출과 2캠 촬영 동선 설계','편집 톤 가이드(자막 색, 효과음 규칙) 정리'],
+  out:['시즌1 대비 회당 평균 조회수 2.3배','채널 구독자 시즌 중 9만 명 증가'],tags:['#웹예능','#연출','#편집']},
+ {id:'hands',title:'손의 기록 | 40년 도자기 장인의 하루 (브랜드 다큐 1부)',ttx:'손의<br><em>기록</em>',hl:'#fff1c1',dur:'9:15',views:2140000,viewsT:'조회수 214만회',date:'2021-10-20',ago:'5년 전',role:'기획 · 촬영 구성',org:'라마바컴퍼니',period:'2021.07 – 2021.10',team:'PD 2명 · 촬영 2명',
+  stats:[['214만','3부작 합계 조회수'],['3부작','브랜드 다큐'],['4.6%','댓글·공유 참여율']],
+  did:['장인 인터뷰 사전 조사와 질문지 작성','하루를 따라가는 촬영 구성표 작성','브랜드 메시지를 내레이션 없이 장면으로 풀어냄'],
+  out:['브랜드 캠페인 영상 중 역대 최고 조회수','사내 우수 콘텐츠상 수상'],tags:['#브랜드필름','#다큐','#촬영구성']},
+ {id:'map',title:'1분 동네 지도 | 망원동 편 · 40년 된 국밥집부터 골목 빵집까지',ttx:'1분<br><em>동네 지도</em>',hl:'#ffe066',dur:'0:59',views:15300000,viewsT:'시리즈 누적 1,530만회',date:'2025-03-04',ago:'1년 전',role:'채널 운영 리드 · 기획',org:'파하미디어',period:'2024.07 – 현재',team:'PD 4명 · 편집 3명',
+  stats:[['1,530만','시리즈 누적 조회수'],['60편','숏폼 시리즈'],['21만','채널 구독자']],
+  did:['첫 3초 훅 문구 유형 12가지 정리와 A/B 테스트','주 3편 제작 일정과 편집 가이드 운영','지역 상점과의 촬영 협조 절차 마련'],
+  out:['채널 구독자 3.1만 → 21만 명','평균 시청 완료율 48% → 71%'],tags:['#숏폼','#채널운영','#기획']},
+ {id:'live',title:'금요일 밤 언박싱 LIVE | 신제품 12종 한 번에 열어 봤습니다',ttx:'금요일 밤<br><em>언박싱</em>',hl:'#f9a8d4',dur:'1:02:10',views:960000,viewsT:'조회수 96만회',date:'2025-11-21',ago:'1년 전',role:'라이브 연출',org:'파하미디어',period:'2025.09 – 2025.12',team:'PD 2명 · 기술 2명',
+  stats:[['1.2만','최대 동시 시청'],['8회','라이브 진행'],['96만','다시보기 조회수']],
+  did:['라이브 큐시트와 돌발 상황 대응표 작성','3캠 스위칭 연출과 실시간 채팅 하이라이트 운영','라이브 후 24시간 안에 하이라이트 숏폼 발행'],
+  out:['회차 평균 동시 시청 7,800명','하이라이트 숏폼 누적 210만 회'],tags:['#라이브','#연출','#큐시트']},
+ {id:'interview',title:'일하는 사람들 #18 | 새벽 4시에 문을 여는 꽃집 사장님',ttx:'일하는<br><em>사람들</em>',hl:'#7dd3fc',dur:'14:20',views:960000,viewsT:'시리즈 누적 96만회',date:'2024-02-08',ago:'2년 전',role:'기획 · 인터뷰 · 편집 (1인 제작)',org:'개인 채널 길동필름',period:'2021.01 – 현재',team:'1인 제작',
+  stats:[['96만','시리즈 누적 조회수'],['24편','인터뷰 시리즈'],['62%','평균 시청 지속률']],
+  did:['섭외부터 인터뷰, 촬영, 편집까지 1인 제작','인물별 하루 동선을 따라가는 구성 실험','댓글로 다음 인물을 추천받는 참여형 운영'],
+  out:['채널 첫 10만 구독 달성의 계기가 된 시리즈','지역 문화재단 영상 공모 우수상'],tags:['#인터뷰','#1인제작','#다큐']},
+ {id:'numbers',title:'숫자로 보는 2025 | 1년 동안 우리 회사에 생긴 일 (모션그래픽)',ttx:'숫자로 보는<br><em>2025</em>',hl:'#c4b5fd',dur:'3:30',views:410000,viewsT:'조회수 41만회',date:'2021-12-28',ago:'5년 전',role:'모션 디자인 · 편집',org:'라마바컴퍼니',period:'2021.11 – 2021.12',team:'PD 1명 · 디자이너 1명',
+  stats:[['41만','조회수'],['3주','제작 기간'],['38개','애니메이션 차트']],
+  did:['연간 데이터를 장면 단위 스토리보드로 재구성','차트 애니메이션 템플릿 제작','사내 발표 버전과 SNS 버전 동시 제작'],
+  out:['연말 사내 영상 중 공유 수 1위','이후 분기 리포트 영상 템플릿으로 재사용'],tags:['#모션그래픽','#데이터','#편집']}
+];
+const SHORTS=[['map','여기 국밥집,<br>40년 됐대요','망원동 국밥집 40년의 비밀','조회수 312만회','0:58'],['food','퇴근길<br>순댓국 한 그릇','야근러의 국밥 루틴','조회수 188만회','0:45'],['hands','흙이 그릇이<br>되기까지','도자기 1분 요약','조회수 97만회','0:59'],['live','상자 안에<br>뭐가 있게요?','언박싱 하이라이트','조회수 210만회','0:39'],['interview','새벽 4시,<br>꽃집의 시작','꽃집 사장님의 첫 손님','조회수 64만회','0:52']];
+
+/* fill art */
+document.querySelectorAll('[data-art]').forEach(el=>{el.insertAdjacentHTML('afterbegin',ART[el.dataset.art]())});
+
+/* player */
+const CH=[['0:00','인트로','6년 동안 만든 장면들을 14초에 담았습니다','intro'],['0:03','웹예능 「퇴근길 한 끼」','웹예능 「퇴근길 한 끼」 시즌2 · 연출과 편집 총괄','food'],['0:07','브랜드 다큐 「손의 기록」','브랜드 다큐 「손의 기록」 · 기획과 촬영 구성','hands'],['0:10','숏폼 「1분 동네 지도」','숏폼 「1분 동네 지도」 · 시리즈 누적 1,530만 회','map']];
+const chEl=document.getElementById('chapters');
+chEl.innerHTML=CH.map((c,i)=>`<button type="button" data-i="${i}"><span class="mini">${c[3]==='intro'?'<span style="position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,#8b5cf6,#120b2a 70%);display:grid;place-items:center;font:900 11px Pretendard">SHOWREEL</span>':ART[c[3]]()}</span><span class="ct"><small>${c[0]}</small>${c[1]}</span></button>`).join('');
+const scenes=[...document.querySelectorAll('.scene')],segs=[...document.querySelectorAll('.prog .seg i')],knob=document.getElementById('knob'),tc=document.getElementById('tc'),cap=document.getElementById('cap'),chapName=document.getElementById('chapName');
+const SEG=3500,TOTAL=14000;let t=0,playing=false,last=0,curS=-1;
+function setScene(i){if(i===curS)return;curS=i;scenes.forEach((s,k)=>s.classList.toggle('on',k===i));
+  cap.style.opacity=0;setTimeout(()=>{cap.textContent=CH[i][2];cap.style.opacity=1},250);chapName.textContent=CH[i][1];
+  [...chEl.children].forEach((b,k)=>b.classList.toggle('on',k===i));
+  if(i===3){const sc=document.getElementById('shortcap');sc.style.animation='none';void sc.offsetWidth;sc.style.animation=''}
+}
+function fmt(ms){const s=Math.floor(ms/1000);return `0:${String(s).padStart(2,'0')}`}
+function render(){const i=Math.max(0,Math.min(3,Math.floor(t/SEG)));setScene(i);
+  segs.forEach((g,k)=>g.style.width=(k<i?100:k>i?0:((t-i*SEG)/SEG*100))+'%');
+  knob.style.left=(t/TOTAL*100)+'%';tc.textContent=`${fmt(t)} / 0:14`;}
+function loop(){const now=performance.now();if(playing){t+=Math.max(0,Math.min(60,now-last));if(t>=TOTAL)t=0;try{render()}catch(e){}}last=now;requestAnimationFrame(loop)}
+const pp=document.getElementById('ppIco'),bp=document.getElementById('bigplay'),bpIco=document.getElementById('bpIco');
+function setPlay(v){playing=v;pp.innerHTML=v?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';bpIco.innerHTML=v?'<path d="M8 5v14l11-7z"/>':'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';bp.classList.remove('show');void bp.offsetWidth;bp.classList.add('show')}
+document.getElementById('player').addEventListener('click',()=>setPlay(!playing));
+chEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t=+b.dataset.i*SEG+1;curS=-1;render();if(!playing)setPlay(true)});
+render();last=performance.now();requestAnimationFrame(loop);
+setTimeout(()=>{document.getElementById('spin').style.opacity=0;setTimeout(()=>document.getElementById('spin').remove(),300);playing=true;last=performance.now()},300);
+
+/* grid */
+const grid=document.getElementById('grid');
+function card(v){return `<div class="card" data-id="${v.id}" tabindex="0"><div class="thumb" style="--hl:${v.hl||'#ffe14d'}">${ART[v.id]()}<div class="ttx">${v.ttx}</div><span class="dur ${v.id==='live'?'live':''}">${v.id==='live'?'다시보기 ':''}${v.dur}</span><span class="hoverbar"></span></div><div class="cmeta2"><span class="av">길동</span><div><h4>${v.title}</h4><p>${v.viewsT} · ${v.ago}</p><span class="role">${v.org} · ${v.role}</span></div></div></div>`}
+function renderGrid(sort){const list=[...VIDEOS];if(sort==='pop')list.sort((a,b)=>b.views-a.views);if(sort==='new')list.sort((a,b)=>b.date.localeCompare(a.date));if(sort==='old')list.sort((a,b)=>a.date.localeCompare(b.date));grid.innerHTML=list.map(card).join('')}
+renderGrid('pop');
+document.getElementById('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));renderGrid(b.dataset.sort)};
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openV(c.dataset.id)});
+grid.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.card');if(c)openV(c.dataset.id)}});
+document.getElementById('shortsGrid').innerHTML=SHORTS.map(s=>`<div class="short" data-id="${s[0]}"><div class="sthumb">${ART[s[0]]()}<div class="stx">${s[1]}</div><span class="dur">${s[4]}</span></div><h4>${s[2]}</h4><p>${s[3]}</p></div>`).join('');
+document.getElementById('shortsGrid').addEventListener('click',e=>{const c=e.target.closest('.short');if(c)openV(c.dataset.id)});
+
+/* modal */
+const modal=document.getElementById('modal');
+function openV(id){const v=VIDEOS.find(x=>x.id===id);
+  document.getElementById('mart').innerHTML=`<div style="position:absolute;inset:0;--hl:${v.hl||'#ffe14d'}">${ART[v.id]()}<div class="ttx">${v.ttx}</div></div><div class="mprog"><i></i></div><button class="mclose" id="mclose" aria-label="닫기">×</button>`;
+  document.getElementById('mbody').innerHTML=`<h3>${v.title}</h3><div class="mstat">${v.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div><dl class="mdl"><dt>역할</dt><dd><b>${v.role}</b></dd><dt>소속</dt><dd>${v.org}</dd><dt>기간</dt><dd>${v.period} · ${v.team}</dd><dt>한 일</dt><dd><ul>${v.did.map(x=>`<li>${x}</li>`).join('')}</ul></dd><dt>결과</dt><dd><ul>${v.out.map(x=>`<li>${x}</li>`).join('')}</ul></dd></dl><div class="mtags">${v.tags.map(t=>`<span>${t}</span>`).join('')}</div>`;
+  modal.classList.add('on');document.getElementById('mclose').onclick=closeM;}
+function closeM(){modal.classList.remove('on')}
+modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+
+/* subscribe */
+const subBtn=document.getElementById('subBtn'),toast=document.getElementById('toast');
+subBtn.onclick=()=>{const on=subBtn.classList.toggle('on');subBtn.querySelector('span').textContent=on?'구독중':'구독';document.getElementById('subs').textContent=on?'12.8만':'12.8만';toast.textContent=on?'구독했습니다. 새 영상 알림을 받습니다.':'구독을 취소했습니다.';toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1800)};
+
+/* skills */
+const SK=[['기획·구성안 작성','6년'],['촬영 연출 (멀티캠)','5년'],['컷 편집·자막 리듬','6년'],['컬러 보정','4년'],['모션그래픽','3년'],['썸네일·제목 테스트','3년'],['라이브 연출','1년']],PCT=[95,85,95,75,65,85,60];
+document.getElementById('skills').innerHTML=SK.map((s,i)=>`<div><div class="r">${s[0]}<small>${s[1]}</small></div><div class="b"><i data-w="${PCT[i]}"></i></div></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  if(e.target.id==='skills')e.target.querySelectorAll('i').forEach(i=>i.style.width=i.dataset.w+'%');
+  if(e.target.id==='totalViews'){const t0=performance.now(),end=48120000;const st=n=>{const k=Math.min(1,(n-t0)/1600),v=end*(1-Math.pow(1-k,3));e.target.textContent=Math.round(v).toLocaleString('ko-KR')+'회';if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+  io.unobserve(e.target)}),{threshold:.4});
+io.observe(document.getElementById('skills'));io.observe(document.getElementById('totalViews'));
+
+/* tabs highlight */
+const tabLinks=[...document.querySelectorAll('#tabs a')];const secIds=['home','videos','shorts','about'];
+addEventListener('scroll',()=>{let cur=0;secIds.forEach((id,i)=>{if(document.getElementById(id).getBoundingClientRect().top<200)cur=i});tabLinks.forEach((a,i)=>a.classList.toggle('on',i===cur))},{passive:true});
+</script>
+<a href="../../" style="position:fixed;left:14px;bottom:14px;z-index:99999;background:#111;color:#fff;font:700 12px/1 Pretendard,system-ui,sans-serif;padding:10px 14px;border-radius:99px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3)">DEMO · 가상 인물 홍길동 · FOLIOFIT로 돌아가기</a>
+</body>
+</html>
