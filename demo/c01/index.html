@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>홍길동 · 백엔드 개발자 — ~/portfolio</title>
+<meta name="description" content="백엔드 개발자 홍길동의 터미널 포트폴리오 (가상 인물 데모)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#06080c;--win:#0c1016;--bar:#151a21;--bar2:#11161c;--line:#232a33;
+  --fg:#d3dae3;--dim:#5d6672;--mute:#8b949e;
+  --green:#7ee787;--blue:#79c0ff;--cyan:#56d4dd;--yellow:#e3b341;--orange:#ffa657;--red:#ff7b72;--purple:#d2a8ff;--pink:#f778ba;
+  --mono:'JetBrains Mono',Pretendard,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--mono);overflow:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background:
+   radial-gradient(900px 520px at 18% 8%,rgba(126,231,135,.10),transparent 60%),
+   radial-gradient(800px 600px at 92% 96%,rgba(121,192,255,.10),transparent 60%),
+   radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px) 0 0/22px 22px;}
+.stage{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 28px 22px;gap:12px}
+.win{position:relative;width:min(1240px,100%);height:min(780px,calc(100vh - 92px));display:flex;flex-direction:column;background:var(--win);
+  border:1px solid #2b333d;border-radius:12px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 30px 80px -10px rgba(0,0,0,.75),0 0 120px -30px rgba(126,231,135,.25);
+  animation:winIn .7s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes winIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+/* title bar */
+.titlebar{flex:none;height:40px;display:flex;align-items:center;gap:14px;padding:0 14px;background:linear-gradient(#1b2129,#151a20);border-bottom:1px solid #0a0d11;position:relative;user-select:none}
+.lights{display:flex;gap:8px;z-index:1}
+.lights i{width:12px;height:12px;border-radius:50%;display:block;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.35)}
+.lights .r{background:#ff5f57}.lights .y{background:#febc2e}.lights .g{background:#28c840}
+.lights:hover i{background-image:radial-gradient(circle,rgba(0,0,0,.45) 0 1.5px,transparent 2px)}
+.title{position:absolute;left:0;right:0;text-align:center;font:500 12.5px/1 var(--mono);color:#9aa4af;pointer-events:none;letter-spacing:.01em}
+.title b{color:#c9d1d9;font-weight:700}
+.tbadge{margin-left:auto;z-index:1;font-size:11px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.tbadge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+/* body */
+.body{flex:1;min-height:0;display:flex}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.screen{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 10px;font-size:14px;line-height:1.62;cursor:text;scrollbar-width:thin;scrollbar-color:#2b333d transparent}
+.screen::-webkit-scrollbar{width:8px}.screen::-webkit-scrollbar-thumb{background:#2b333d;border-radius:8px}
+.ln{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;min-height:1.62em}
+.cv{display:grid;grid-template-columns:auto 1fr;column-gap:14px;white-space:normal}
+.cv .dt{color:var(--mute)}.cv .dt::before{content:"- ";color:var(--dim)}
+.ln.cmdline{margin-top:10px}
+.ps1 .u{color:var(--green);font-weight:700}.ps1 .h{color:var(--green)}.ps1 .d{color:var(--dim)}.ps1 .p{color:var(--blue);font-weight:700}.ps1 .g{color:var(--purple)}
+.c{color:#f0f6fc}
+.dim{color:var(--dim)}.mute{color:var(--mute)}.gr{color:var(--green)}.bl{color:var(--blue)}.cy{color:var(--cyan)}.ye{color:var(--yellow)}.or{color:var(--orange)}.rd{color:var(--red)}.pu{color:var(--purple)}.pk{color:var(--pink)}
+.b{font-weight:700}
+.h1{color:var(--purple);font-weight:800;font-size:1.08em}
+.h2{color:var(--blue);font-weight:700}
+.promptline{white-space:pre-wrap;word-break:break-all;margin-top:10px}
+.cur{display:inline-block;width:.62em;height:1.2em;background:var(--green);vertical-align:-.22em;margin-left:1px;animation:blink 1.05s steps(1) infinite;box-shadow:0 0 10px rgba(126,231,135,.55)}
+body.typing .cur{animation:none}
+@keyframes blink{50%{opacity:0}}
+#cmd{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;border:0;font-size:16px;pointer-events:none}
+a{color:inherit}
+.run{color:var(--blue);text-decoration:underline;text-decoration-color:rgba(121,192,255,.35);text-underline-offset:3px;cursor:pointer;border-radius:3px}
+.run:hover{background:rgba(121,192,255,.14);text-decoration-color:var(--blue)}
+kbd{font-family:var(--mono);font-size:.92em;color:var(--yellow);background:rgba(227,179,65,.1);border:1px solid rgba(227,179,65,.28);border-radius:4px;padding:0 5px}
+/* neofetch */
+.neo{display:flex;gap:30px;align-items:flex-start;margin:6px 0 4px;white-space:normal}
+.art{--px:13px;display:grid;grid-template-columns:repeat(12,var(--px));grid-auto-rows:var(--px);gap:2px;padding:8px 6px 0 2px;filter:drop-shadow(0 0 16px rgba(86,212,221,.28))}
+.art i{display:block;border-radius:2px}
+.art i.on{background:linear-gradient(160deg,#a6f7ad,#56d4dd 60%,#79c0ff);box-shadow:3px 3px 0 rgba(86,212,221,.22);animation:pxIn .4s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pxIn{from{transform:scale(0);opacity:0}}
+.kv{display:grid;grid-template-columns:auto 1fr;column-gap:18px;line-height:1.62}
+.kv .k{color:var(--cyan);font-weight:700}
+.kv .t{grid-column:1/-1}
+.swatch{grid-column:1/-1;display:flex;gap:0;margin-top:6px}
+.swatch i{width:26px;height:14px;display:block}
+/* ls */
+.ls{display:flex;flex-wrap:wrap;gap:4px 28px;white-space:normal}
+.ls .run{color:var(--blue);font-weight:700;text-decoration:none}
+.ls .run:hover{text-decoration:underline}
+/* table */
+.tbl{display:grid;grid-template-columns:auto minmax(0,1.6fr) minmax(0,1fr) auto minmax(0,1fr);column-gap:22px;white-space:normal;margin:4px 0}
+.tbl > div{padding:2px 0}
+.tbl .th{color:var(--dim);border-bottom:1px dashed #2b333d;margin-bottom:4px}
+.tbl .row{display:contents;cursor:pointer}
+.tbl .row:hover > div{background:rgba(121,192,255,.07)}
+.tbl .row > div{padding:3px 0}
+/* project detail */
+.card{border:1px solid #2b333d;border-radius:8px;margin:6px 0 4px;max-width:860px;overflow:hidden;white-space:normal;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent)}
+.card .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 14px;background:#121820;border-bottom:1px solid #232a33}
+.card .hd .ttl{color:#f0f6fc;font-weight:800}
+.card .bd{padding:10px 14px 12px}
+.meta{display:grid;grid-template-columns:auto 1fr;column-gap:16px;margin-bottom:8px}
+.meta .k{color:var(--dim)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;color:var(--cyan);border:1px solid rgba(86,212,221,.35);border-radius:4px;padding:0 6px;line-height:1.6}
+.sec{color:var(--blue);font-weight:700;margin-top:8px}
+.li{display:flex;gap:10px}.li::before{content:"+";color:var(--green)}
+.res{display:grid;grid-template-columns:minmax(120px,auto) 1fr;column-gap:16px;row-gap:2px;margin-top:4px;align-items:center}
+.res .lab{color:var(--mute)}
+.bars{display:flex;flex-direction:column;line-height:1.35;font-size:13px}
+.bars .bb{color:#3a434e;white-space:pre}
+.bars .ab{color:var(--green);white-space:pre}
+.bars em{font-style:normal;color:var(--fg);margin-left:8px}
+.bars .ab em{color:var(--green);font-weight:700}
+.delta{color:var(--yellow);font-weight:700}
+/* skills */
+.sk{display:grid;grid-template-columns:150px auto auto;column-gap:14px;white-space:pre;line-height:1.55}
+.sk .grp{grid-column:1/-1;color:var(--blue);font-weight:700;margin-top:6px}
+.sk .meter{color:var(--green);letter-spacing:-.5px}
+.sk .meter .off{color:#29313b}
+.sk .lv{color:var(--mute)}
+/* contact */
+.mailbtn{display:inline-block;margin-top:8px;padding:6px 14px;border:1px solid var(--green);color:var(--green);border-radius:6px;text-decoration:none;font-weight:700;background:rgba(126,231,135,.08)}
+.mailbtn:hover{background:var(--green);color:#06110a}
+/* dock */
+.dock{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--bar2);overflow-x:auto;scrollbar-width:none}
+.dock::-webkit-scrollbar{display:none}
+.dock .lab{font-size:11.5px;color:var(--dim);white-space:nowrap;margin-right:2px}
+.dock button{flex:none;font:600 13px/1 var(--mono);color:var(--fg);background:#1a2028;border:1px solid #2d3540;border-radius:7px;padding:8px 12px;cursor:pointer;display:flex;gap:7px;align-items:center;transition:.15s}
+.dock button .pfx{color:var(--green)}
+.dock button:hover{border-color:var(--green);background:#16221a;transform:translateY(-1px)}
+.dock button:active{transform:none}
+.dock button.hot{border-color:var(--green);box-shadow:0 0 0 3px rgba(126,231,135,.18)}
+/* side panes */
+.side{flex:none;width:34%;max-width:400px;min-width:300px;border-left:1px solid var(--line);display:flex;flex-direction:column;background:#0a0d12}
+.pane{display:flex;flex-direction:column;min-height:0}
+.pane + .pane{border-top:1px solid var(--line)}
+.phd{flex:none;display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);padding:7px 12px;background:#0e1218;border-bottom:1px solid #161b22}
+.phd b{color:var(--mute);font-weight:500}
+.stats{padding:12px 14px 12px;font-size:12.5px;line-height:1.75}
+.stat{display:flex;justify-content:space-between;gap:10px}
+.stat .v{color:#f0f6fc;font-weight:700;font-variant-numeric:tabular-nums}
+.stat .v.g{color:var(--green)}
+.spark{margin-top:10px;font-size:11.5px;color:var(--dim)}
+.spark .sl{display:block;font-size:20px;line-height:1.1;letter-spacing:1px;color:var(--cyan);white-space:pre;overflow:hidden;margin-top:2px}
+.logs{flex:1;overflow:hidden;padding:10px 12px;font-size:11.5px;line-height:1.7;display:flex;flex-direction:column;justify-content:flex-end;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
+.logs div{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:logIn .35s ease both}
+@keyframes logIn{from{opacity:0;transform:translateY(6px)}}
+/* status bar */
+.status{flex:none;height:26px;display:flex;align-items:center;gap:0;background:#0f2a17;color:#a7f0b0;font-size:11.5px;border-top:1px solid #12331c;white-space:nowrap;overflow:hidden}
+.status span{padding:0 10px;height:100%;display:flex;align-items:center}
+.status .s0{background:var(--green);color:#06110a;font-weight:800}
+.status .on{color:#fff;font-weight:700}
+.status .r{margin-left:auto;background:#123620}
+.status .r2{background:var(--green);color:#06110a;font-weight:700}
+.tips{font-size:12px;color:var(--dim);text-align:center}
+.tips kbd{color:var(--mute);background:transparent;border-color:#2b333d}
+@media (max-width:1100px){.side{display:none}}
+@media (max-width:720px){
+  .stage{padding:10px 8px 64px;justify-content:flex-start;gap:0}
+  .win{height:calc(100svh - 74px);border-radius:10px}
+  .title{font-size:11px}.title .xs{display:none}
+  .tbadge{display:none}
+  .screen{font-size:12.5px;padding:12px 12px 8px}
+  .neo{flex-direction:column;gap:10px}
+  .art{--px:8px;gap:1px}
+  .tbl{grid-template-columns:auto minmax(0,1fr);row-gap:0}
+  .tbl .hide-m{display:none}
+  .meta{grid-template-columns:1fr}.meta .k{margin-top:4px}
+  .res{grid-template-columns:1fr}.res .lab{margin-top:6px}
+  .bars{font-size:11px}
+  .sk{grid-template-columns:104px auto;font-size:12px}.sk .lv{display:none}
+  .dock{padding:8px 10px}.dock .lab{display:none}
+  .dock button{padding:9px 11px;font-size:12.5px}
+  .status .hide-m{display:none}
+  .ps1 .g,.ps1 .xs{display:none}
+  .cv{grid-template-columns:1fr}.cv .dt{margin-top:4px;font-size:.92em}
+  .tips{display:none}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="win" id="win" aria-label="홍길동 포트폴리오 터미널">
+    <div class="titlebar">
+      <div class="lights" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+      <div class="title"><b>hong@gildong</b> — ~/portfolio — zsh<span class="xs"> — 120×36</span></div>
+      <div class="tbadge"><span class="dot"></span>open to work</div>
+    </div>
+    <div class="body">
+      <div class="main">
+        <div class="screen" id="screen">
+          <div id="out" aria-live="polite"></div>
+          <div class="promptline" id="pl"><span class="ps1" id="ps1"></span> <span class="c" id="typed"></span><span class="cur"></span></div>
+          <input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="명령어 입력">
+        </div>
+        <nav class="dock" aria-label="빠른 명령">
+          <span class="lab">빠른 명령 ›</span>
+          <button data-cmd="about"><span class="pfx">$</span>about</button>
+          <button data-cmd="projects"><span class="pfx">$</span>projects</button>
+          <button data-cmd="skills"><span class="pfx">$</span>skills</button>
+          <button data-cmd="contact"><span class="pfx">$</span>contact</button>
+          <button data-cmd="help"><span class="pfx">$</span>help</button>
+          <button data-cmd="clear"><span class="pfx">$</span>clear</button>
+        </nav>
+      </div>
+      <aside class="side" aria-hidden="true">
+        <div class="pane">
+          <div class="phd"><span>watch -n1 ./stats.sh</span><b id="clock2">--:--:--</b></div>
+          <div class="stats">
+            <div class="stat"><span class="mute">경력</span><span class="v" data-count="6" data-suf="년차">0</span></div>
+            <div class="stat"><span class="mute">커밋 · 최근 12개월</span><span class="v" data-count="1284">0</span></div>
+            <div class="stat"><span class="mute">코드 리뷰 · 최근 12개월</span><span class="v" data-count="412">0</span></div>
+            <div class="stat"><span class="mute">장애 대응 평균 시간</span><span class="v" data-count="18" data-suf="분">0</span></div>
+            <div class="stat"><span class="mute">담당 서비스 가용성</span><span class="v g" data-count="99.98" data-dec="2" data-suf="%">0</span></div>
+            <div class="spark">commits / week (최근 24주)<span class="sl" id="spark"></span></div>
+          </div>
+        </div>
+        <div class="pane" style="flex:1">
+          <div class="phd"><span>tail -f deploy.log</span><b>● live</b></div>
+          <div class="logs" id="logs"></div>
+        </div>
+      </aside>
+    </div>
+    <div class="status">
+      <span class="s0">[portfolio]</span>
+      <span class="on">0:zsh*</span><span class="hide-m">1:stats</span><span class="hide-m">2:logs</span>
+      <span class="r hide-m">"hong@gildong" · UTF-8</span>
+      <span class="r2" id="clock">--:--</span>
+    </div>
+  </section>
+  <p class="tips"><kbd>Tab</kbd> 자동완성 · <kbd>↑</kbd><kbd>↓</kbd> 이전 명령 · <kbd>Ctrl</kbd>+<kbd>L</kbd> 화면 지우기 · 아무 곳이나 클릭하고 바로 입력하세요</p>
+</main>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const out=$('#out'),typed=$('#typed'),cmd=$('#cmd'),screen=$('#screen');
+const PS1='<span class="u">hong</span><span class="d">@</span><span class="h">gildong</span> <span class="p">~/portfolio</span><span class="g"> git:(main)</span> <span class="d">$</span>';
+$('#ps1').innerHTML=PS1;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let fast=false,busy=false;const queue=[];const hist=[];let hi=0;
+const wait=ms=>new Promise(r=>setTimeout(r,fast?0:ms));
+const scrollEnd=()=>{screen.scrollTop=screen.scrollHeight};
+
+/* ---------- data ---------- */
+const P=[
+ {slug:'settlement-rebuild',title:'결제 정산 시스템 재설계',co:'가나다테크 · 결제플랫폼팀',period:'2023.06 – 2024.08 (15개월)',role:'백엔드 리드 · 팀 4명 중 설계와 배치 담당',stack:['Kotlin','Spring Batch','PostgreSQL','Kafka'],short:'6h 10m → 38m',
+  problem:'하루 40만 건의 거래를 새벽에 한꺼번에 정산하다 보니 배치가 6시간을 넘겼고, 중간에 한 번 실패하면 처음부터 다시 돌려야 했습니다.',
+  did:['가맹점 단위로 파티션을 나눠 24개 작업으로 병렬 처리','거래 이벤트를 실시간으로 받아 당일 금액을 미리 누적 집계','실패한 구간만 다시 도는 체크포인트와 재처리 도구 도입'],
+  res:[['정산 배치 시간','6시간 10분','38분',370,38],['정산 오류 문의 (월)','120건','15건',120,15]]},
+ {slug:'order-api-latency',title:'주문 API 응답 속도 개선',co:'가나다테크 · 결제플랫폼팀',period:'2024.10 – 2025.03 (6개월)',role:'성능 개선 담당 · 2인 TF',stack:['Kotlin','Redis','PostgreSQL','부하 테스트'],short:'p95 820ms → 160ms',
+  problem:'할인 행사 때마다 주문 API 응답이 p95 기준 800ms를 넘어 결제 단계 이탈이 늘었습니다.',
+  did:['쿼리 N+1 문제 제거와 인덱스 재설계 (느린 쿼리 37개 정리)','상품·쿠폰 조회에 캐시를 붙이고 만료 정책 정리','조회 트래픽을 읽기 전용 복제 DB로 분리'],
+  res:[['주문 API p95','820ms','160ms',820,160],['행사 피크 DB CPU','78%','41%',78,41]]},
+ {slug:'deploy-pipeline',title:'무중단 배포 파이프라인 구축',co:'라마바컴퍼니 · 플랫폼팀',period:'2021.04 – 2021.12 (9개월)',role:'설계·구축 · 이후 사내 표준으로 확산',stack:['Docker','Kubernetes','Shell','블루그린 배포'],short:'40m → 8m',
+  problem:'배포 한 번에 40분이 걸리고 서비스를 잠시 멈춰야 해서, 점검 공지를 띄우고 새벽에 몰아서 배포했습니다.',
+  did:['서비스별로 달랐던 빌드 이미지를 표준화하고 캐시 적용','블루그린 방식으로 무중단 배포와 3분 롤백 지원','테스트를 통과해야만 배포되는 자동 게이트 추가'],
+  res:[['배포 소요 시간','40분','8분',40,8],['배포 횟수','주 2회','하루 평균 5회',2,25,1]]},
+ {slug:'notification-platform',title:'알림 발송 플랫폼 구축',co:'라마바컴퍼니 · 플랫폼팀',period:'2022.03 – 2023.01 (11개월)',role:'백엔드 개발 · 3인 중 큐와 재시도 설계',stack:['Java','Spring Boot','Kafka','Redis'],short:'성공률 99.6%',
+  problem:'서비스마다 알림을 따로 보내 중복·누락이 잦았고, 대량 발송 날에는 외부 발송 서버가 자주 막혔습니다.',
+  did:['흩어진 발송 요청을 한 곳으로 모으는 공통 API 설계','우선순위 큐와 채널별 발송량 제한 적용','실패 건 자동 재시도와 별도 보관함으로 누락 방지'],
+  res:[['발송 성공률','97.1%','99.6%',97.1,99.6,1],['하루 처리량','80만 건','280만 건',80,280,1]]},
+];
+const CMDS=['help','whoami','about','cat about.md','ls','ls projects/','projects','open 1','open 2','open 3','open 4','skills','career','contact','clear','history','date'];
+
+/* ---------- printing ---------- */
+function line(html,cls){const d=document.createElement('div');d.className='ln'+(cls?' '+cls:'');d.innerHTML=html;out.appendChild(d);scrollEnd();return d}
+async function lines(arr,gap=22){for(const h of arr){line(h);await wait(gap)}}
+function block(html){const d=document.createElement('div');d.className='ln';d.innerHTML=html;out.appendChild(d);scrollEnd();return d}
+const runLink=(c,label)=>`<span class="run" data-cmd="${esc(c)}">${label??esc(c)}</span>`;
+
+async function animBars(root){
+  const els=[...root.querySelectorAll('[data-bar]')];
+  const steps=16;
+  for(let s=1;s<=steps;s++){
+    els.forEach(el=>{const n=+el.dataset.bar,of=+el.dataset.of;const k=Math.round(n*s/steps);
+      if(el.dataset.mode==='meter'){el.innerHTML='█'.repeat(k)+'<span class="off">'+'░'.repeat(of-k)+'</span>'}
+      else el.firstChild.nodeValue='█'.repeat(Math.max(1,k)).padEnd(of,' ')});
+    await wait(28);
+  }
+}
+
+/* ---------- commands ---------- */
+const ARTMAP=['1...1...111.','1...1..1...1','1...1..1....','11111..1.111','1...1..1...1','1...1..1...1','1...1...111.'];
+const ART=ARTMAP.map((r,y)=>[...r].map((c,x)=>c==='1'?`<i class="on" style="animation-delay:${(x+y)*22}ms"></i>`:'<i></i>').join('')).join('');
+async function whoami(){
+  const sw=['#ff7b72','#ffa657','#e3b341','#7ee787','#56d4dd','#79c0ff','#d2a8ff','#f778ba'].map(c=>`<i style="background:${c}"></i>`).join('');
+  const d=block(`<div class="neo"><div class="art">${ART}</div><div class="kv">
+<span class="t"><span class="gr b">hong</span><span class="dim">@</span><span class="gr b">gildong</span></span>
+<span class="t dim">─────────────────────────</span>
+<span class="k">이름</span><span>홍길동</span>
+<span class="k">직무</span><span>백엔드 개발자</span>
+<span class="k">경력</span><span>6년 <span class="dim">(2020.09 – 현재)</span></span>
+<span class="k">회사</span><span>가나다테크 · 결제플랫폼팀</span>
+<span class="k">주력</span><span>Kotlin · Spring · Kafka · PostgreSQL</span>
+<span class="k">위치</span><span>서울 <span class="dim">(하이브리드 가능)</span></span>
+<span class="k">상태</span><span class="gr">● 새로운 기회에 열려 있음</span>
+<span class="swatch">${sw}</span></div></div>`);
+  d.style.opacity=0;d.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:fast?1:380,fill:'forwards'});
+  await wait(380);
+}
+async function about(){
+  await lines([
+   '<span class="dim">#</span> <span class="h1">홍길동 · 백엔드 개발자</span>',
+   '',
+   '결제와 정산처럼 <span class="ye">틀리면 안 되는 서버</span>를 6년째 만들고 있습니다.',
+   '트래픽이 몰리는 날에도 조용히 돌아가는 시스템을 좋아하고,',
+   '장애가 나면 원인을 끝까지 찾아 <span class="gr">재발 방지 문서</span>로 남깁니다.',
+   '',
+   '<span class="dim">##</span> <span class="h2">경력</span>',
+  ],40);
+  block('<div class="cv"><span class="dt">2023.03 – 현재</span><span>가나다테크 · 결제플랫폼팀 · 시니어 백엔드 개발자</span><span class="dt">2020.09 – 2023.02</span><span>라마바컴퍼니 · 플랫폼팀 · 백엔드 개발자</span><span class="dt">2020.02</span><span>가나대학교 컴퓨터공학과 졸업</span></div>');
+  await wait(60);
+}
+async function ls(){
+  block('<div class="ls">'+P.map((p,i)=>runLink('open '+(i+1),`0${i+1}-${p.slug}/`)).join('')+'<span class="mute">README.md</span></div>');
+  await wait(120);
+}
+async function projects(){
+  const rows=P.map((p,i)=>`<div class="row" data-cmd="open ${i+1}"><div class="ye">0${i+1}</div><div class="c b">${p.title}</div><div class="mute hide-m">${p.co.split(' · ')[0]}</div><div class="dim hide-m">${p.period.slice(0,7)}</div><div class="gr hide-m">${p.short}</div></div>`).join('');
+  block(`<div class="tbl"><div class="th">#</div><div class="th">프로젝트</div><div class="th hide-m">회사</div><div class="th hide-m">시작</div><div class="th hide-m">핵심 결과</div>${rows}</div>`);
+  await wait(60);
+  line(`<span class="dim">›</span> <span class="mute">행을 클릭하거나</span> <kbd>open 1</kbd> <span class="mute">처럼 번호로 상세를 여세요.</span>`);
+}
+async function openP(n){
+  const p=P[n-1];
+  if(!p){line(`<span class="rd">open: 프로젝트 번호는 1~${P.length} 사이입니다.</span>`);return}
+  const W=matchMedia('(max-width:720px)').matches?14:22;
+  const res=p.res.map(r=>{const[lab,b,a,bv,av,up]=r;const mx=Math.max(bv,av);
+     const bn=Math.max(1,Math.round(bv/mx*W)),an=Math.max(1,Math.round(av/mx*W));
+     const pct=up?('+'+Math.round((av-bv)/bv*100)+'%'):('-'+Math.round((bv-av)/bv*100)+'%');
+     const pctTxt=up&&av/bv>=3?('×'+(Math.round(av/bv*10)/10)):pct;
+     return `<span class="lab">${lab} <span class="delta">${pctTxt}</span></span><span class="bars"><span class="bb">${'█'.repeat(bn).padEnd(W,' ')}<em>${b}</em></span><span class="ab"><span data-bar="${an}" data-of="${W}">${' '.repeat(W)}</span><em>${a}</em></span></span>`}).join('');
+  const d=block(`<div class="card"><div class="hd"><span class="ttl"><span class="ye">0${n}</span> ${p.title}</span><span class="dim">${p.slug}/</span></div><div class="bd">
+<div class="meta"><span class="k">회사</span><span>${p.co}</span><span class="k">기간</span><span>${p.period}</span><span class="k">역할</span><span>${p.role}</span><span class="k">기술</span><span class="tags">${p.stack.map(s=>'<span>'+s+'</span>').join('')}</span></div>
+<div class="sec">## 문제</div><div>${p.problem}</div>
+<div class="sec">## 한 일</div>${p.did.map(x=>'<div class="li"><span>'+x+'</span></div>').join('')}
+<div class="sec">## 결과 <span class="dim" style="font-weight:400">(위: 이전 · 아래: 이후)</span></div><div class="res">${res}</div>
+</div></div>`);
+  await animBars(d);
+  const nx=n<P.length?n+1:1;
+  line(`<span class="dim">›</span> ${runLink('open '+nx,'다음 프로젝트 (open '+nx+')')}  <span class="dim">·</span>  ${runLink('projects','목록으로')}`);
+}
+async function skills(){
+  const S=[['언어 · 프레임워크',[['Kotlin',18,'능숙'],['Java',17,'능숙'],['Spring Boot',18,'능숙'],['Go',9,'업무 경험']]],
+           ['데이터 · 메시징',[['PostgreSQL',16,'능숙'],['Redis',15,'능숙'],['Kafka',15,'능숙']]],
+           ['인프라 · 운영',[['Docker · K8s',13,'실무'],['모니터링',15,'실무'],['장애 대응',17,'능숙']]]];
+  const W=20;
+  const html=S.map(([g,arr])=>`<span class="grp"># ${g}</span>`+arr.map(([n,v,l])=>`<span>  ${n}</span><span class="meter" data-mode="meter" data-bar="${v}" data-of="${W}"><span class="off">${'░'.repeat(W)}</span></span><span class="lv">${l}</span>`).join('')).join('');
+  const d=block(`<div class="sk">${html}</div>`);
+  await animBars(d);
+  await lines(['',
+   '<span class="h2">## 강점</span>',
+   '<span class="gr">✓</span> 숫자로 확인합니다. 개선 전후를 부하 테스트로 재고, 결과를 팀에 공유합니다.',
+   '<span class="gr">✓</span> 장애는 끝까지 추적합니다. 지금까지 쓴 장애 회고 문서 38건.',
+   '<span class="gr">✓</span> 리뷰를 잘 남기고 잘 받습니다. 최근 12개월 코드 리뷰 412건.'],40);
+}
+async function career(){
+  await lines(['<span class="h2">## 경력 타임라인</span>',
+   '<span class="ye">●</span> <span class="b">2023.03 – 현재</span>   가나다테크 · 결제플랫폼팀 · 시니어 백엔드 개발자',
+   '<span class="dim">│</span>   정산 시스템 재설계, 주문 API 성능 개선, 신입 온보딩 담당',
+   '<span class="ye">●</span> <span class="b">2020.09 – 2023.02</span> 라마바컴퍼니 · 플랫폼팀 · 백엔드 개발자',
+   '<span class="dim">│</span>   배포 파이프라인, 알림 발송 플랫폼, 사내 공통 라이브러리',
+   '<span class="ye">●</span> <span class="b">2020.02</span>           가나대학교 컴퓨터공학과 졸업'],40);
+}
+async function contact(){
+  await lines([
+   '<span class="h2">## 연락처</span>',
+   '<span class="cy b">email </span>  <a class="run" href="mailto:hong.gildong@example.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%5D%20%EB%AC%B8%EC%9D%98">hong.gildong@example.com</a>',
+   '<span class="cy b">응답  </span>  보통 하루 안에 답장드립니다.',
+   '<span class="cy b">관심  </span>  결제·정산, 대용량 트래픽, 플랫폼 백엔드',
+   '<span class="cy b">상태  </span>  <span class="gr">● 새로운 기회에 열려 있음</span>'],40);
+  block('<a class="mailbtn" href="mailto:hong.gildong@example.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%5D%20%EB%AC%B8%EC%9D%98">$ mail hong.gildong@example.com ↗</a>');
+}
+async function help(){
+  const H=[['about','소개와 경력'],['projects','프로젝트 목록'],['open <번호>','프로젝트 상세 (예: open 1)'],['skills','기술 스택과 강점'],['career','경력 타임라인'],['contact','연락처'],['whoami','프로필 요약'],['ls','파일 목록'],['history','입력한 명령'],['clear','화면 지우기']];
+  await lines(['<span class="mute">사용할 수 있는 명령어</span>',...H.map(([c,d])=>`  ${runLink(c.replace(' <번호>',' 1'),esc(c.padEnd(13,' ')))} <span class="mute">${d}</span>`)],16);
+}
+
+async function exec(raw){
+  const c=raw.trim().replace(/\s+/g,' ');const lc=c.toLowerCase();
+  if(!c)return;
+  let m;
+  if(lc==='help'||lc==='?'||lc==='man')return help();
+  if(lc==='whoami'||lc==='neofetch')return whoami();
+  if(lc==='about'||lc==='cat about.md'||lc==='cat readme.md')return about();
+  if(lc==='ls'||lc==='ls projects'||lc==='ls projects/'||lc==='ls -l'||lc==='ll')return ls();
+  if(lc==='projects'||lc==='ls -l projects/')return projects();
+  if((m=lc.match(/^(?:open|cat|cd)\s+(?:projects\/)?0?(\d)/)))return openP(+m[1]);
+  if((m=lc.match(/^(?:open|cd|cat)\s+(?:projects\/)?(?:0\d-)?([a-z-]+)/))){const i=P.findIndex(p=>p.slug.startsWith(m[1]));if(i>=0)return openP(i+1)}
+  if(lc==='skills'||lc==='stack')return skills();
+  if(lc==='career'||lc==='experience')return career();
+  if(lc==='contact'||lc==='mail'||lc==='email')return contact();
+  if(lc==='clear'||lc==='cls'){out.innerHTML='';return}
+  if(lc==='history'){return lines(hist.map((h,i)=>`<span class="dim">${String(i+1).padStart(4,' ')}</span>  ${esc(h)}`),10)}
+  if(lc==='date'){return line(new Date().toLocaleString('ko-KR',{dateStyle:'full',timeStyle:'medium'}))}
+  if(lc==='pwd')return line('/home/hong/portfolio');
+  if(lc.startsWith('echo '))return line(esc(c.slice(5)));
+  if(lc.startsWith('sudo')){await lines(['<span class="mute">[sudo] password for recruiter: ********</span>','<span class="gr">✓ 인증되었습니다.</span> 채용 제안은 '+runLink('contact')+' 로 보내 주세요.'],200);return}
+  if(lc==='exit'||lc==='logout'){return line('<span class="mute">이 창은 닫히지 않아요. 대신 </span>'+runLink('contact')+'<span class="mute"> 로 이야기 나눠요.</span>')}
+  line(`<span class="rd">zsh: command not found:</span> ${esc(c.split(' ')[0])}  <span class="dim">·</span> ${runLink('help')} <span class="mute">를 입력해 보세요</span>`);
+}
+
+/* ---------- queue ---------- */
+async function typeOut(s,speed){document.body.classList.add('typing');typed.textContent='';for(const ch of s){typed.textContent+=ch;scrollEnd();await wait(speed+Math.random()*speed*.7)}await wait(180);document.body.classList.remove('typing')}
+function enqueue(c,speed=38){queue.push({c,speed});pump()}
+async function pump(){
+  if(busy)return;busy=true;
+  while(queue.length){
+    const {c,speed}=queue.shift();
+    if(speed)await typeOut(c,speed);
+    typed.textContent='';cmd.value='';
+    line(`<span class="ps1">${PS1}</span> <span class="c">${esc(c)}</span>`,'cmdline');
+    if(c.trim()){hist.push(c);hi=hist.length}
+    await exec(c);
+    scrollEnd();
+  }
+  busy=false;fast=false;
+}
+
+/* ---------- input ---------- */
+const focusCmd=()=>{if(!matchMedia('(hover:none)').matches||document.activeElement===cmd)cmd.focus({preventScroll:true})};
+screen.addEventListener('click',e=>{
+  const r=e.target.closest('[data-cmd]');
+  if(r){enqueue(r.dataset.cmd,14);return}
+  if(e.target.closest('a'))return;
+  if(String(getSelection())==='')cmd.focus({preventScroll:true});
+});
+document.querySelectorAll('.dock button').forEach(b=>b.addEventListener('click',()=>{if(busy)fast=true;enqueue(b.dataset.cmd,22)}));
+cmd.addEventListener('input',()=>{if(busy){cmd.value='';return}typed.textContent=cmd.value;scrollEnd()});
+document.addEventListener('keydown',e=>{
+  if(e.target!==cmd&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&(e.key.length===1||e.key==='Enter'||e.key==='ArrowUp'||e.key==='Tab')){cmd.focus({preventScroll:true})}
+  if(busy){if(e.key.length===1||e.key==='Enter'){fast=true}return}
+  if(e.ctrlKey&&e.key.toLowerCase()==='l'){e.preventDefault();out.innerHTML='';return}
+  if(e.target!==cmd&&document.activeElement!==cmd)return;
+  if(e.key==='Enter'){e.preventDefault();const v=cmd.value;cmd.value='';typed.textContent='';enqueue(v,0)}
+  else if(e.key==='ArrowUp'){e.preventDefault();if(hi>0){hi--;cmd.value=hist[hi];typed.textContent=cmd.value}}
+  else if(e.key==='ArrowDown'){e.preventDefault();if(hi<hist.length-1){hi++;cmd.value=hist[hi]}else{hi=hist.length;cmd.value=''}typed.textContent=cmd.value}
+  else if(e.key==='Tab'){e.preventDefault();const v=cmd.value.toLowerCase();if(!v)return;const hits=CMDS.filter(x=>x.startsWith(v));
+    if(hits.length===1){cmd.value=hits[0];typed.textContent=cmd.value}else if(hits.length>1){line(`<span class="ps1">${PS1}</span> <span class="c">${esc(cmd.value)}</span>`,'cmdline');line(hits.map(h=>'<span class="bl">'+esc(h)+'</span>').join('   '))}}
+});
+
+/* ---------- side panes ---------- */
+const hms=()=>{const d=new Date();return [d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':')};
+function clock(){const t=hms();$('#clock').textContent=t.slice(0,5)+' KST';$('#clock2').textContent=t}
+clock();setInterval(clock,1000);
+const side=$('.side');
+if(getComputedStyle(side).display!=='none'){
+  document.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';const t0=performance.now()+300,D=1600;
+    (function f(now){const k=Math.min(1,Math.max(0,(now-t0)/D));const e=1-Math.pow(1-k,3);el.textContent=(to*e).toLocaleString('ko-KR',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;if(k<1)requestAnimationFrame(f)})(performance.now())});
+  const B='▁▂▃▄▅▆▇█';let sv=Array.from({length:24},(_,i)=>2+Math.round(3*Math.sin(i/2.3)+Math.random()*3));
+  const sp=$('#spark');const draw=()=>sp.textContent=sv.map(v=>B[Math.max(0,Math.min(7,v))]).join('');draw();
+  setInterval(()=>{sv.shift();sv.push(Math.max(1,Math.min(7,sv[sv.length-1]+Math.round(Math.random()*4-2))));draw()},700);
+  const logs=$('#logs');
+  const svc=['settlement-api','order-api','notify-worker','batch-runner','gateway'];
+  const tpl=[
+   ()=>`<span class="gr">INFO </span> <span class="cy">${pick(svc)}</span> GET /v1/orders/${rnd(1000,9999)} <span class="gr">200</span> <span class="mute">${rnd(38,190)}ms</span>`,
+   ()=>`<span class="gr">INFO </span> <span class="cy">batch-runner</span> partition ${String(rnd(1,24)).padStart(2,'0')}/24 done <span class="mute">${(Math.random()*2+0.6).toFixed(1)}s</span>`,
+   ()=>`<span class="gr">INFO </span> <span class="cy">notify-worker</span> sent=${rnd(800,2400)} retry=${rnd(0,4)} <span class="gr">ok</span>`,
+   ()=>`<span class="bl">DEPLOY</span> <span class="cy">${pick(svc)}</span> v3.${rnd(10,19)}.${rnd(0,9)} <span class="gr">✓ blue→green</span>`,
+   ()=>`<span class="ye">WARN </span> <span class="cy">gateway</span> slow upstream <span class="mute">${rnd(300,480)}ms → retry ok</span>`,
+   ()=>`<span class="gr">INFO </span> <span class="cy">settlement-api</span> POST /v1/settle <span class="gr">201</span> <span class="mute">${rnd(60,140)}ms</span>`];
+  const w=[5,4,3,1,1,4];
+  function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+  function pick(a){return a[Math.floor(Math.random()*a.length)]}
+  function wpick(){let s=w.reduce((a,b)=>a+b),r=Math.random()*s;for(let i=0;i<w.length;i++){r-=w[i];if(r<0)return tpl[i]}return tpl[0]}
+  function addLog(){const d=hms();const el=document.createElement('div');el.innerHTML=`<span class="dim">${d}</span> `+wpick()();logs.appendChild(el);while(logs.children.length>40)logs.firstChild.remove()}
+  for(let i=0;i<24;i++)addLog();
+  (function loop(){addLog();setTimeout(loop,450+Math.random()*700)})();
+}
+
+/* ---------- boot ---------- */
+setTimeout(()=>{
+  enqueue('whoami',60);
+  queue.push({c:'cat about.md',speed:48});
+  queue.push({c:'ls projects/',speed:48});
+  const after=setInterval(()=>{if(!busy&&!queue.length){clearInterval(after);
+    line('');
+    line(`<span class="dim">›</span> <span class="mute">폴더 이름을 클릭하거나 아래 버튼을 누르세요. 직접 입력도 됩니다:</span> <kbd>help</kbd> <kbd>projects</kbd> <kbd>open 1</kbd>`);
+    document.querySelector('.dock button[data-cmd="projects"]').classList.add('hot');
+    setTimeout(()=>document.querySelector('.dock .hot')?.classList.remove('hot'),2600);
+    focusCmd();
+  }},100);
+},450);
+})();
+</script>
+<a href="../../" style="position:fixed;left:14px;bottom:14px;z-index:99999;background:#111;color:#fff;font:700 12px/1 Pretendard,system-ui,sans-serif;padding:10px 14px;border-radius:99px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3)">DEMO · 가상 인물 홍길동 · FOLIOFIT로 돌아가기</a>
+</body>
+</html>
