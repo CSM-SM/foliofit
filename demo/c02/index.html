@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>홍길동 · 프로덕트 디자이너</title>
+<meta name="description" content="프로덕트 디자이너 홍길동의 벤토 그리드 포트폴리오 (가상 인물 데모)">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#f1f1f4;--card:#fff;--ink:#111114;--sub:#6b6b76;--line:rgba(17,17,20,.08);--r:28px;--gap:16px;--row:200px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;max-width:1232px;margin:0 auto;padding:18px 16px 14px;backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);background:rgba(241,241,244,.72)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.logo i{width:26px;height:26px;border-radius:9px;background:conic-gradient(from 200deg,#ff7a59,#ffc23d,#4fd1a5,#5b8cff,#b06bff,#ff7a59);display:block;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nav ul{display:flex;gap:6px;list-style:none;background:#fff;border-radius:99px;padding:5px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 1px var(--line)}
+.nav ul a{display:block;padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600;color:#3b3b44}
+.nav ul a:hover{background:#f1f1f4}
+.nav .cta{padding:10px 16px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:14px}
+.nav .cta:hover{background:#2c2c33}
+
+.grid{max-width:1232px;margin:0 auto;padding:6px 16px 90px;display:grid;gap:var(--gap);grid-template-columns:repeat(4,1fr);grid-auto-rows:var(--row);
+  grid-template-rows:repeat(4,var(--row)) 236px;grid-template-areas:"intro intro ava exp" "intro intro p2 how" "p1 p1 p2 p3" "skill p4 p4 p3" "career career contact contact"}
+.card:focus{outline:none}.card:focus-visible{outline:3px solid #5b5bff;outline-offset:3px}
+.tile{position:relative;opacity:0;transform:translateY(26px) scale(.86)}
+.tile.in{animation:pop .75s cubic-bezier(.3,1.5,.55,1) both;animation-delay:var(--d,0ms)}
+@keyframes pop{0%{opacity:0;transform:translateY(26px) scale(.86)}60%{opacity:1}100%{opacity:1;transform:none}}
+.tile.done{opacity:1;transform:none;animation:none}
+.card{position:relative;height:100%;border-radius:var(--r);background:var(--card);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 1px var(--line);
+  transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s;will-change:transform}
+.card.tilting{transition:transform .08s linear,box-shadow .3s}
+.card:hover{box-shadow:0 30px 60px -24px rgba(30,30,60,.35),0 0 0 1px var(--line)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.45),transparent 45%);mix-blend-mode:soft-light;z-index:5}
+.card:hover::after{opacity:1}
+.pad{padding:24px 26px}
+.eyebrow{font-size:12.5px;font-weight:700;color:var(--sub);letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:99px;background:#f1f1f4;color:#33333b}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(34,197,94,.04)}}
+
+/* swap (hover content change) */
+.swap .front,.swap .back{position:absolute;inset:0;transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.swap .back{opacity:0;transform:translateY(16px)}
+.swap:hover .front,.swap.flip .front{opacity:0;transform:translateY(-16px)}
+.swap:hover .back,.swap.flip .back{opacity:1;transform:none}
+
+/* intro */
+.a-intro{grid-area:intro}
+.intro{display:flex;flex-direction:column;justify-content:space-between;background:#fff}
+.intro h1{font-size:clamp(34px,3.6vw,52px);line-height:1.12;letter-spacing:-.035em;font-weight:800;margin-top:18px;position:relative;z-index:2}
+.intro h1 .grad{background:linear-gradient(90deg,#ff6a3d,#c94bff 50%,#4b7bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{font-size:17px;line-height:1.6;color:#4a4a55;max-width:30em;position:relative;z-index:2}
+.intro .row{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:2}
+.orbs{position:absolute;right:-60px;top:-60px;width:360px;height:360px;z-index:1;filter:blur(36px);opacity:.75;pointer-events:none}
+.orbs i{position:absolute;border-radius:50%;display:block}
+.orbs i:nth-child(1){width:200px;height:200px;background:#ffb199;left:60px;top:40px;animation:o1 9s ease-in-out infinite}
+.orbs i:nth-child(2){width:180px;height:180px;background:#c9a7ff;left:140px;top:120px;animation:o2 11s ease-in-out infinite}
+.orbs i:nth-child(3){width:150px;height:150px;background:#9fd8ff;left:40px;top:160px;animation:o3 10s ease-in-out infinite}
+@keyframes o1{50%{transform:translate(40px,50px) scale(1.15)}}
+@keyframes o2{50%{transform:translate(-60px,-30px) scale(.9)}}
+@keyframes o3{50%{transform:translate(50px,-40px) scale(1.1)}}
+.typed{color:#111;border-right:2px solid #111;padding-right:2px;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{border-color:transparent}}
+
+/* avatar */
+.a-ava{grid-area:ava}
+.ava{background:linear-gradient(160deg,#ffe2d4,#ffc6b0)}
+.ava svg{position:absolute;inset:0;width:100%;height:100%}
+.ava .eye{transform-box:fill-box;transform-origin:center;animation:blinkEye 4.2s infinite}
+@keyframes blinkEye{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.ava .smile{opacity:0;transition:opacity .25s}
+.ava .mouth{transition:opacity .25s}
+.ava .head{transition:transform .5s cubic-bezier(.3,1.5,.5,1);transform-origin:50% 80%;transform-box:fill-box}
+.ava:hover .head{transform:rotate(-8deg)}
+.ava:hover .eye{animation:none;opacity:0}
+.ava:hover .smile{opacity:1}
+.ava .bub{position:absolute;right:16px;top:16px;background:#111;color:#fff;font-size:13px;font-weight:700;padding:8px 12px;border-radius:14px 14px 4px 14px;transform:scale(0);transform-origin:100% 100%;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.ava:hover .bub{transform:scale(1)}
+.ava .cap{position:absolute;left:18px;bottom:16px;font-size:12.5px;font-weight:700;color:#7a3b25;background:rgba(255,255,255,.6);padding:6px 10px;border-radius:99px;backdrop-filter:blur(6px)}
+
+/* exp */
+.a-exp{grid-area:exp}
+.exp .front,.exp .back{padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between}
+.big{font-size:84px;font-weight:800;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.big small{font-size:22px;letter-spacing:-.02em;margin-left:4px;font-weight:700}
+.exp .back{background:#111;color:#fff}
+.mini-stats{display:grid;gap:10px}
+.mini-stats div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:8px;font-size:14px;color:#bbb}
+.mini-stats b{font-size:22px;color:#fff;letter-spacing:-.03em}
+.hint{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.hint::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;display:inline-block;background:radial-gradient(circle,currentColor 0 2px,transparent 2.5px)}
+
+/* project cards */
+.proj{cursor:pointer}
+.proj .thumb{position:absolute;inset:0;overflow:hidden}
+.proj .meta{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;z-index:3}
+.proj .lbl{background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;padding:10px 14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.proj .lbl small{display:block;font-size:11.5px;font-weight:700;color:var(--sub);margin-bottom:2px}
+.proj .lbl b{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.proj .go{flex:none;width:42px;height:42px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:18px;transform:scale(.6) rotate(-45deg);opacity:0;transition:.4s cubic-bezier(.3,1.5,.5,1)}
+.proj:hover .go{transform:none;opacity:1}
+.proj .kpi{position:absolute;right:18px;top:16px;z-index:3;font-size:12.5px;font-weight:800;padding:7px 11px;border-radius:99px;background:#111;color:#fff;transform:translateY(-8px);opacity:0;transition:.35s}
+.proj:hover .kpi{transform:none;opacity:1}
+.dark .lbl{background:rgba(20,20,26,.72);color:#fff}.dark .lbl small{color:#aaa}
+.dark .go{background:#fff;color:#111}
+
+/* p1 phones */
+.a-p1{grid-area:p1}
+.th1{background:linear-gradient(135deg,#dff7ec,#b7ead8 55%,#94dcc8)}
+.phones{position:absolute;left:50%;top:22px;width:0;height:0}
+.ph{position:absolute;width:104px;height:206px;margin-left:-52px;border-radius:22px;background:#fff;box-shadow:0 22px 40px -16px rgba(16,90,66,.45);padding:12px 10px;transition:transform .6s cubic-bezier(.3,1.4,.5,1);display:flex;flex-direction:column;gap:7px}
+.ph::before{content:"";width:30px;height:5px;border-radius:9px;background:#e8e8ee;align-self:center;margin-bottom:2px}
+.ph.l{transform:translateX(-118px) translateY(34px) rotate(-10deg)}
+.ph.r{transform:translateX(118px) translateY(34px) rotate(10deg)}
+.ph.c{z-index:2}
+.a-p1:hover .ph.l{transform:translateX(-160px) translateY(20px) rotate(-16deg)}
+.a-p1:hover .ph.r{transform:translateX(160px) translateY(20px) rotate(16deg)}
+.a-p1:hover .ph.c{transform:translateY(-10px)}
+.donut{width:62px;height:62px;border-radius:50%;align-self:center;background:conic-gradient(#1fb58a 0 62%,#ffcd4d 0 80%,#ff7a59 0 92%,#e9edf0 0);-webkit-mask:radial-gradient(circle,transparent 18px,#000 19px);mask:radial-gradient(circle,transparent 18px,#000 19px);animation:spin 14s linear infinite}
+.bar{height:8px;border-radius:9px;background:#eef0f3}
+.bar.g{background:#1fb58a}.bar.y{background:#ffcd4d}.bar.o{background:#ff7a59}
+.blk{height:34px;border-radius:10px;background:linear-gradient(90deg,#1fb58a,#5fd3ab)}
+.row2{display:flex;gap:6px}.row2 i{flex:1;height:36px;border-radius:10px;background:#f1f3f5;display:block}
+.cols{display:flex;align-items:flex-end;gap:5px;height:60px}
+.cols i{flex:1;border-radius:4px 4px 2px 2px;background:#cfeee2;display:block;animation:grow 2.4s ease-in-out infinite alternate}
+.cols i:nth-child(2n){background:#1fb58a}
+@keyframes grow{from{transform:scaleY(.55)}to{transform:none}}
+.cols i{transform-origin:bottom}
+
+/* p2 tiles */
+.a-p2{grid-area:p2}
+.th2{background:radial-gradient(120% 80% at 20% 0%,#3b3ad6,#1c1b6b 60%,#121042)}
+.tiles{position:absolute;left:22px;right:22px;top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tl{aspect-ratio:1;border-radius:16px;background:rgba(255,255,255,.08);display:grid;place-items:center;transition:transform .6s cubic-bezier(.3,1.4,.5,1),background .4s;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.tl i{display:block;transition:transform .6s cubic-bezier(.3,1.4,.5,1),border-radius .5s}
+.s-c{width:44%;height:44%;border-radius:50%;background:#ffcf4a}
+.s-s{width:42%;height:42%;border-radius:8px;background:#ff7a8a}
+.s-p{width:64%;height:26%;border-radius:99px;background:#78e0c5}
+.s-t{width:64%;height:24px;border-radius:99px;background:#fff;position:relative}
+.s-t::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#3b3ad6;animation:tog 2.6s ease-in-out infinite}
+@keyframes tog{0%,40%{left:3px}50%,90%{left:calc(100% - 21px)}100%{left:3px}}
+.s-r{width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:28px solid #9db7ff}
+.s-l{width:60%;height:6px;border-radius:9px;background:rgba(255,255,255,.7);box-shadow:0 10px 0 rgba(255,255,255,.35),0 -10px 0 rgba(255,255,255,.35)}
+.a-p2:hover .tl:nth-child(odd){transform:rotate(-8deg) scale(.92);background:rgba(255,255,255,.14)}
+.a-p2:hover .tl:nth-child(even){transform:rotate(8deg) scale(1.06)}
+.a-p2:hover .tl i{transform:rotate(90deg)}
+.a-p2:hover .s-c{border-radius:10px}
+
+/* p3 dashboard */
+.a-p3{grid-area:p3}
+.th3{background:linear-gradient(170deg,#fff3e6,#ffe0c2)}
+.dash{position:absolute;left:20px;right:20px;top:22px;background:#fff;border-radius:18px;padding:14px;box-shadow:0 20px 40px -20px rgba(150,80,20,.4);transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.a-p3:hover .dash{transform:translateY(-6px) rotate(-1.5deg)}
+.dash .t{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dash .t i{display:block;height:8px;border-radius:9px;background:#efe6dc}
+.dash .num{font-size:26px;font-weight:800;letter-spacing:-.04em;color:#2b1d10}
+.dash .num small{font-size:12px;color:#22a06b;margin-left:6px;font-weight:800}
+.dash svg{width:100%;height:auto;display:block;margin-top:6px}
+.dash .ln{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.8s .9s cubic-bezier(.6,0,.3,1) forwards}
+.a-p3:hover .dash .ln{animation:draw2 1.4s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes draw2{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+.kv3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.kv3 div{background:#fbf6f0;border-radius:12px;padding:10px}
+.kv3 i{display:block;height:6px;width:50%;border-radius:9px;background:#e8dccd;margin-bottom:8px}
+.kv3 b{display:block;height:12px;border-radius:9px;background:#ff9a4d;width:80%}
+.kv3 div:nth-child(2) b{background:#22a06b;width:60%}
+
+/* p4 brand */
+.a-p4{grid-area:p4}
+.th4{background:#121216}
+.blobs{position:absolute;inset:0}
+.blobs i{position:absolute;border-radius:50%;mix-blend-mode:screen;filter:blur(1px);display:block;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.blobs i:nth-child(1){width:190px;height:190px;background:#ff5d3d;left:8%;top:-30px;animation:f1 7s ease-in-out infinite}
+.blobs i:nth-child(2){width:150px;height:150px;background:#ffb13d;left:30%;top:50px;animation:f2 8s ease-in-out infinite}
+.blobs i:nth-child(3){width:130px;height:130px;background:#ff3d8b;left:58%;top:-10px;animation:f1 9s ease-in-out infinite reverse}
+.blobs i:nth-child(4){width:70px;height:70px;background:#fff;left:78%;top:70px;mix-blend-mode:normal;animation:f2 6s ease-in-out infinite}
+@keyframes f1{50%{transform:translate(30px,24px)}}
+@keyframes f2{50%{transform:translate(-26px,-18px) scale(1.1)}}
+.a-p4:hover .blobs i:nth-child(1){transform:translate(-40px,20px) scale(1.2)}
+.a-p4:hover .blobs i:nth-child(3){transform:translate(40px,30px) scale(1.25)}
+.stripe{position:absolute;left:0;right:0;bottom:84px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+
+/* how */
+.a-how{grid-area:how}
+.how{background:#f7f7fa}
+.steps{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.step{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:700;color:#9a9aa5;transition:.35s}
+.step i{width:26px;height:26px;border-radius:9px;background:#e6e6ee;display:grid;place-items:center;font-style:normal;font-size:12px;color:#888;transition:.35s}
+.step.on{color:#111}
+.step.on i{background:#5b5bff;color:#fff;transform:scale(1.1)}
+.step span{font-weight:500;font-size:12.5px;color:#9a9aa5;margin-left:auto}
+
+/* skill */
+.a-skill{grid-area:skill}
+.skill{background:#e9f0ff}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chips span{font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:99px;background:#fff;color:#2f3a63;transition:transform .5s cubic-bezier(.3,1.5,.5,1),background .3s;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.skill:hover .chips span{background:#2f49ff;color:#fff}
+.skill:hover .chips span:nth-child(3n){transform:translateY(-6px) rotate(-4deg)}
+.skill:hover .chips span:nth-child(3n+1){transform:translateY(4px) rotate(3deg)}
+.skill:hover .chips span:nth-child(3n+2){transform:rotate(-2deg) scale(1.06)}
+
+/* career */
+.a-career{grid-area:career}
+.career .tlx{position:relative;margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.career .tlx::before{content:"";position:absolute;left:6px;right:6px;top:6px;height:3px;border-radius:9px;background:#ececf2}
+.career .tlx::after{content:"";position:absolute;left:6px;top:6px;height:3px;border-radius:9px;background:linear-gradient(90deg,#ff7a59,#b06bff);width:0;transition:width 1.2s cubic-bezier(.6,0,.3,1)}
+.tile.done .career .tlx::after{width:calc(100% - 12px)}
+.career .pt{position:relative;padding-top:24px}
+.career .pt::before{content:"";position:absolute;left:0;top:0;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid #b06bff;z-index:2}
+.career .pt.now::before{background:#b06bff;box-shadow:0 0 0 6px rgba(176,107,255,.2)}
+.career .pt small{display:block;font-size:12.5px;color:var(--sub);font-weight:700}
+.career .pt b{display:block;font-size:17px;margin-top:4px;letter-spacing:-.02em}
+.career .pt span{display:block;font-size:13.5px;color:#55555f;margin-top:2px}
+
+/* contact */
+.a-contact{grid-area:contact}
+.contact{background:#111;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.contact h2{font-size:30px;line-height:1.2;letter-spacing:-.03em;font-weight:800;margin-top:10px;position:relative;z-index:2}
+.contact .eyebrow{color:#9a9aa5;position:relative;z-index:2}
+.mail{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;color:#111;border-radius:18px;padding:14px 14px 14px 20px;font-weight:800;font-size:16px}
+.mail .arr{width:40px;height:40px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.contact:hover .arr{transform:rotate(-45deg) scale(1.08)}
+.ring{position:absolute;right:-80px;top:-90px;width:300px;height:300px;border-radius:50%;background:conic-gradient(from 0deg,#ff7a59,#ffc23d,#4fd1a5,#5b8cff,#b06bff,#ff7a59);filter:blur(30px);opacity:.55;animation:spin 10s linear infinite}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(12,12,18,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.sheet{width:min(920px,100%);max-height:calc(100vh - 48px);overflow:auto;background:#fff;border-radius:32px;transform:translateY(30px) scale(.96);transition:transform .5s cubic-bezier(.2,1.2,.3,1);box-shadow:0 40px 100px -30px rgba(0,0,0,.5)}
+.modal.open .sheet{transform:none}
+.sheet .hero{position:relative;height:300px;border-radius:32px 32px 0 0;overflow:hidden}
+.sheet .hero .thumb{position:absolute;inset:0}
+.sheet .x{position:absolute;right:18px;top:18px;z-index:5;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.9);font-size:20px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.sheet .body{padding:28px 34px 34px}
+.sheet .tag{font-size:13px;font-weight:700;color:var(--sub)}
+.sheet h3{font-size:32px;letter-spacing:-.035em;margin:6px 0 16px;font-weight:800}
+.sheet .metas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.sheet .metas span{font-size:13px;font-weight:600;background:#f1f1f4;border-radius:99px;padding:7px 12px;color:#3b3b44}
+.sheet .cols2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.sheet h4{font-size:13px;font-weight:800;color:#5b5bff;margin-bottom:8px;letter-spacing:.02em}
+.sheet p,.sheet li{font-size:15.5px;line-height:1.7;color:#33333b}
+.sheet ul{list-style:none;display:grid;gap:6px}
+.sheet li{padding-left:18px;position:relative}
+.sheet li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:#111}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.res div{background:#f6f6f9;border-radius:20px;padding:18px}
+.res b{display:block;font-size:28px;letter-spacing:-.04em;font-weight:800}
+.res span{font-size:13px;color:var(--sub);font-weight:600}
+.sheet .navs{display:flex;justify-content:space-between;margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.sheet .navs button{font-weight:700;font-size:14px;padding:10px 14px;border-radius:99px;background:#f1f1f4}
+.sheet .navs button:hover{background:#e6e6ec}
+
+footer{max-width:1232px;margin:-60px auto 0;padding:0 16px 90px;color:var(--sub);font-size:13px;display:flex;justify-content:flex-end}
+
+@media (max-width:1100px){:root{--row:180px}.intro h1{font-size:38px}}
+@media (max-width:760px){
+  :root{--r:24px;--gap:12px;--row:auto}
+  .nav{padding:14px 14px 10px}.nav ul{display:none}.nav .cta{padding:9px 14px;font-size:13px}
+  .grid{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:minmax(168px,auto);padding:4px 12px 80px;
+    grid-template-areas:"intro intro" "ava exp" "p1 p1" "p2 how" "p2 skill" "p3 p3" "p4 p4" "career career" "contact contact"}
+  .a-intro .card{min-height:350px}
+  .intro h1{font-size:33px}
+  .intro p{font-size:15.5px}
+  .pad{padding:20px}
+  .a-ava,.a-exp{height:178px}.a-how .card,.a-skill .card{min-height:178px}
+  .ava .cap{left:10px;bottom:10px;font-size:11px;padding:5px 8px}
+  .proj .meta{left:12px;right:12px;bottom:12px}.proj .lbl{padding:8px 11px;border-radius:13px}.proj .lbl b{font-size:14px}.proj .lbl small{font-size:10.5px}
+  .proj .go{display:none}
+  .big{font-size:64px}
+  .exp .front,.exp .back{padding:18px}
+  .mini-stats b{font-size:18px}.mini-stats div{font-size:12.5px}
+  .a-p1{height:230px}.a-p3{height:300px}.a-p4{height:210px}
+  .a-p2 .card{min-height:368px}
+  .phones{top:18px}.ph{width:88px;height:176px;margin-left:-44px}
+  .ph.l{transform:translateX(-96px) translateY(30px) rotate(-10deg)}.ph.r{transform:translateX(96px) translateY(30px) rotate(10deg)}
+  .tiles{left:16px;right:16px;top:18px;gap:8px}
+  .steps{margin-top:10px;gap:6px}.step{font-size:13.5px}.step span{display:none}
+  .chips{gap:5px;margin-top:10px}.chips span{font-size:11.5px;padding:6px 9px}
+  .career .tlx{grid-template-columns:1fr;gap:16px;margin-top:18px}
+  .career .tlx::before,.career .tlx::after{display:none}
+  .career .pt{padding:0 0 0 28px}.career .pt::before{top:3px}
+  .a-career .card{min-height:250px}
+  .a-contact .card{min-height:240px}
+  .contact h2{font-size:26px}
+  .mail{font-size:14px}
+  .modal{padding:10px;align-items:end}
+  .sheet{border-radius:26px;max-height:calc(100svh - 20px)}
+  .sheet .hero{height:210px;border-radius:26px 26px 0 0}
+  .sheet .body{padding:22px 20px 26px}
+  .sheet h3{font-size:25px}
+  .sheet .cols2{grid-template-columns:1fr;gap:18px}
+  .res{grid-template-columns:1fr 1fr 1fr;gap:8px}.res div{padding:12px}.res b{font-size:20px}.res span{font-size:11.5px}
+  footer{margin-top:-50px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#"><i></i>홍길동</a>
+  <ul><li><a href="#work">작업</a></li><li><a href="#about">소개</a></li><li><a href="#contact">연락</a></li></ul>
+  <a class="cta" href="mailto:hong.gildong@example.com">작업 문의</a>
+</header>
+
+<main class="grid" id="grid">
+  <!-- intro -->
+  <div class="tile a-intro" id="about"><div class="card intro pad">
+    <div class="orbs"><i></i><i></i><i></i></div>
+    <div>
+      <div class="row"><span class="chip"><span class="dot"></span>새 프로젝트 이야기 환영</span><span class="chip">서울 · 원격 가능</span></div>
+      <h1>복잡한 흐름을<br><span class="grad">단순한 화면</span>으로<br>정리합니다.</h1>
+    </div>
+    <p>안녕하세요, 5년차 프로덕트 디자이너 홍길동입니다. 지금은 차카타랩에서 <span class="typed" id="typed"></span></p>
+  </div></div>
+
+  <!-- avatar -->
+  <div class="tile a-ava"><div class="card ava">
+    <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" aria-label="홍길동 아바타 일러스트">
+      <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9bf"/><stop offset="1" stop-color="#f6b994"/></linearGradient></defs>
+      <path d="M40 200c0-40 26-62 60-62s60 22 60 62z" fill="#2d2a5a"/>
+      <path d="M86 140h28v14c0 8-28 8-28 0z" fill="#f2b08b"/>
+      <g class="head">
+        <ellipse cx="100" cy="98" rx="40" ry="44" fill="url(#sk)"/>
+        <path d="M58 92c-4-34 22-52 46-50 26 2 44 18 40 50-6-14-16-22-30-24-10 10-30 16-56 24z" fill="#1d1b3a"/>
+        <ellipse class="eye" cx="86" cy="102" rx="4" ry="5" fill="#1d1b3a"/>
+        <ellipse class="eye" cx="116" cy="102" rx="4" ry="5" fill="#1d1b3a"/>
+        <g class="smile" fill="none" stroke="#1d1b3a" stroke-width="3.2" stroke-linecap="round"><path d="M80 103q6-7 12 0"/><path d="M110 103q6-7 12 0"/></g>
+        <circle cx="78" cy="116" r="6" fill="#ff9e8a" opacity=".55"/><circle cx="124" cy="116" r="6" fill="#ff9e8a" opacity=".55"/>
+        <path class="mouth" d="M93 120q7 6 14 0" fill="none" stroke="#a2553a" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <circle cx="168" cy="40" r="10" fill="#fff" opacity=".6"/><circle cx="30" cy="60" r="6" fill="#fff" opacity=".5"/>
+    </svg>
+    <span class="bub">반가워요!</span>
+    <span class="cap">Product Designer</span>
+  </div></div>
+
+  <!-- exp -->
+  <div class="tile a-exp"><div class="card exp swap" id="exp">
+    <div class="front"><span class="eyebrow">경력</span><div><div class="big"><span data-count="5">0</span><small>년차</small></div><div class="hint" style="margin-top:12px">올려 보면 숫자가 더 있어요</div></div></div>
+    <div class="back"><span class="eyebrow" style="color:#9a9aa5">5년 동안</span>
+      <div class="mini-stats"><div>출시한 화면<b>340+</b></div><div>함께한 프로젝트<b>18개</b></div><div>진행한 사용자 인터뷰<b>96명</b></div></div></div>
+  </div></div>
+
+  <!-- p2 design system -->
+  <div class="tile a-p2" id="work"><div class="card proj dark" data-p="1" tabindex="0" role="button" aria-label="디자인 시스템 모아 자세히 보기">
+    <div class="thumb th2"><div class="tiles">
+      <div class="tl"><i class="s-c"></i></div><div class="tl"><i class="s-t"></i></div><div class="tl"><i class="s-s"></i></div>
+      <div class="tl"><i class="s-p"></i></div><div class="tl"><i class="s-l"></i></div><div class="tl"><i class="s-r"></i></div>
+      <div class="tl"><i class="s-s"></i></div><div class="tl"><i class="s-c"></i></div><div class="tl"><i class="s-p"></i></div>
+      <div class="tl"><i class="s-r"></i></div><div class="tl"><i class="s-p"></i></div><div class="tl"><i class="s-t"></i></div>
+    </div></div>
+    <span class="kpi">제작 시간 -40%</span>
+    <div class="meta"><div class="lbl"><small>02 · 디자인 시스템</small><b>디자인 시스템 '모아'</b></div><span class="go">→</span></div>
+  </div></div>
+
+  <!-- how -->
+  <div class="tile a-how"><div class="card how pad">
+    <span class="eyebrow">일하는 방식</span>
+    <div class="steps" id="steps">
+      <div class="step"><i>1</i>듣기<span>인터뷰·데이터</span></div>
+      <div class="step"><i>2</i>그리기<span>흐름·프로토타입</span></div>
+      <div class="step"><i>3</i>확인하기<span>테스트·지표</span></div>
+      <div class="step"><i>4</i>다듬기<span>출시 후 개선</span></div>
+    </div>
+  </div></div>
+
+  <!-- p1 app -->
+  <div class="tile a-p1"><div class="card proj" data-p="0" tabindex="0" role="button" aria-label="가계부 앱 리디자인 자세히 보기">
+    <div class="thumb th1"><div class="phones">
+      <div class="ph l"><div class="blk"></div><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div><div class="row2"><i></i><i></i></div><div class="bar g" style="width:70%"></div><div class="bar" style="width:90%"></div></div>
+      <div class="ph c"><div class="bar" style="width:46%"></div><div class="donut"></div><div class="bar g" style="width:84%"></div><div class="bar y" style="width:58%"></div><div class="bar o" style="width:34%"></div><div class="row2"><i></i><i></i></div></div>
+      <div class="ph r"><div class="bar" style="width:60%"></div><div class="cols"><i style="height:40%"></i><i style="height:70%"></i><i style="height:52%;animation-delay:.4s"></i><i style="height:90%;animation-delay:.8s"></i><i style="height:64%;animation-delay:.2s"></i></div><div class="bar" style="width:80%"></div><div class="bar g" style="width:50%"></div></div>
+    </div></div>
+    <span class="kpi">첫 주 이탈 48% → 29%</span>
+    <div class="meta"><div class="lbl"><small>01 · 모바일 앱</small><b>가계부 앱 리디자인</b></div><span class="go">→</span></div>
+  </div></div>
+
+  <!-- p3 dashboard -->
+  <div class="tile a-p3"><div class="card proj" data-p="2" tabindex="0" role="button" aria-label="정산 대시보드 자세히 보기">
+    <div class="thumb th3"><div class="dash">
+      <div class="t"><i style="width:40%"></i><i style="width:18%"></i></div>
+      <div class="num">₩ <span data-count="1284" data-sep="1">0</span>만<small>▲ 12%</small></div>
+      <svg viewBox="0 0 220 90"><defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a4d" stop-opacity=".35"/><stop offset="1" stop-color="#ff9a4d" stop-opacity="0"/></linearGradient></defs>
+        <g stroke="#f2e9df" stroke-width="1"><line x1="0" y1="22" x2="220" y2="22"/><line x1="0" y1="46" x2="220" y2="46"/><line x1="0" y1="70" x2="220" y2="70"/></g>
+        <path d="M0 70 C20 66 30 50 50 54 S80 72 100 52 S130 20 150 30 S190 40 220 12 L220 90 L0 90Z" fill="url(#ar)"/>
+        <path class="ln" d="M0 70 C20 66 30 50 50 54 S80 72 100 52 S130 20 150 30 S190 40 220 12" fill="none" stroke="#ff7a1a" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="150" cy="30" r="5" fill="#fff" stroke="#ff7a1a" stroke-width="3"/>
+      </svg>
+      <div class="kv3"><div><i></i><b></b></div><div><i></i><b></b></div></div>
+    </div></div>
+    <span class="kpi">정산 문의 -35%</span>
+    <div class="meta"><div class="lbl"><small>03 · B2B 웹</small><b>정산 대시보드</b></div><span class="go">→</span></div>
+  </div></div>
+
+  <!-- skill -->
+  <div class="tile a-skill"><div class="card skill pad">
+    <span class="eyebrow">잘하는 일</span>
+    <div class="chips"><span>UX 리서치</span><span>정보 구조</span><span>인터랙션</span><span>디자인 시스템</span><span>프로토타이핑</span><span>UX 라이팅</span><span>지표 기반 개선</span></div>
+  </div></div>
+
+  <!-- p4 brand -->
+  <div class="tile a-p4"><div class="card proj dark" data-p="3" tabindex="0" role="button" aria-label="브랜드 웹사이트 리뉴얼 자세히 보기">
+    <div class="thumb th4"><div class="blobs"><i></i><i></i><i></i><i></i></div><div class="stripe"></div></div>
+    <span class="kpi" style="background:#fff;color:#111">로딩 4.2초 → 1.6초</span>
+    <div class="meta"><div class="lbl"><small>04 · 브랜드 웹</small><b>브랜드 웹사이트 리뉴얼</b></div><span class="go">→</span></div>
+  </div></div>
+
+  <!-- career -->
+  <div class="tile a-career"><div class="card career pad">
+    <span class="eyebrow">경력</span>
+    <div class="tlx">
+      <div class="pt"><small>2021.02</small><b>가나대학교</b><span>시각디자인학과 졸업</span></div>
+      <div class="pt"><small>2021.03 – 2022.12</small><b>사아자스튜디오</b><span>UI 디자이너 · 브랜드 웹·앱</span></div>
+      <div class="pt now"><small>2023.01 – 현재</small><b>차카타랩</b><span>프로덕트 디자이너 · 금융 서비스</span></div>
+    </div>
+  </div></div>
+
+  <!-- contact -->
+  <div class="tile a-contact" id="contact"><div class="card contact pad">
+    <div class="ring"></div>
+    <div><span class="eyebrow">연락하기</span><h2>다음 화면,<br>같이 고민해 볼까요?</h2></div>
+    <a class="mail" href="mailto:hong.gildong@example.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EB%AC%B8%EC%9D%98">hong.gildong@example.com<span class="arr">↗</span></a>
+  </div></div>
+</main>
+<footer>© 2026 홍길동 · 모든 그래픽은 직접 그린 추상 이미지입니다.</footer>
+
+<div class="modal" id="modal" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="hero"><div class="thumb" id="mThumb"></div><button class="x" id="mClose" aria-label="닫기">✕</button></div>
+  <div class="body">
+    <div class="tag" id="mTag"></div><h3 id="mTitle"></h3>
+    <div class="metas" id="mMeta"></div>
+    <div class="cols2"><div><h4>문제</h4><p id="mProb"></p></div><div><h4>한 일</h4><ul id="mDid"></ul></div></div>
+    <div class="res" id="mRes"></div>
+    <div class="navs"><button id="mPrev">← 이전 작업</button><button id="mNext">다음 작업 →</button></div>
+  </div>
+</div></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* pop-in */
+const order=['.a-intro','.a-ava','.a-exp','.a-p2','.a-how','.a-p1','.a-p3','.a-skill','.a-p4','.a-career','.a-contact'];
+order.forEach((s,i)=>{const t=$(s);t.style.setProperty('--d',(150+i*110)+'ms');});
+requestAnimationFrame(()=>$$('.tile').forEach(t=>{t.classList.add('in');t.addEventListener('animationend',e=>{if(e.target===t)t.classList.add('done')},{once:false})}));
+/* count-up */
+function countUp(el,delay=0){const to=+el.dataset.count;const t0=performance.now()+delay,D=1300;
+  (function f(now){const k=Math.min(1,Math.max(0,(now-t0)/D)),e=1-Math.pow(1-k,4);el.textContent=Math.round(to*e).toLocaleString('ko-KR');if(k<1)requestAnimationFrame(f)})(performance.now())}
+$$('[data-count]').forEach((el,i)=>countUp(el,500+i*250));
+/* typing */
+const words=['금융 앱을 만들고 있어요.','디자인 시스템을 가꾸고 있어요.','사용자 인터뷰를 하고 있어요.'];
+const ty=$('#typed');let wi=0;
+(async function loop(){await new Promise(r=>setTimeout(r,900));
+  while(true){const w=words[wi%words.length];for(let i=1;i<=w.length;i++){ty.textContent=w.slice(0,i);await new Promise(r=>setTimeout(r,55))}
+    await new Promise(r=>setTimeout(r,2200));for(let i=w.length;i>=0;i--){ty.textContent=w.slice(0,i);await new Promise(r=>setTimeout(r,22))}wi++;await new Promise(r=>setTimeout(r,250))}})();
+/* steps loop */
+const steps=$$('#steps .step');let si=0;setInterval(()=>{steps.forEach((s,i)=>s.classList.toggle('on',i<=si));si=(si+1)%(steps.length+1)},700);
+/* auto flip exp card once (shows hover content) */
+setTimeout(()=>$('#exp').classList.add('flip'),2900);setTimeout(()=>$('#exp').classList.remove('flip'),5600);
+/* tilt */
+const canHover=matchMedia('(hover:hover)').matches;
+if(canHover&&!reduce)$$('.card').forEach(c=>{
+  const big=c.offsetWidth>420||c.offsetHeight>320;const M=big?5:9;
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.classList.add('tilting');c.style.transform=`perspective(900px) rotateX(${(.5-y)*M}deg) rotateY(${(x-.5)*M}deg) scale(1.015)`;
+    c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+  c.addEventListener('pointerleave',()=>{c.classList.remove('tilting');c.style.transform=''})});
+/* projects */
+const P=[
+ {tag:'01 · 모바일 앱 · 차카타랩',title:'가계부 앱 리디자인',meta:['2024.03 – 2024.11','리드 디자이너','디자이너 2 · PM 1 · 개발 6'],
+  prob:'가입한 사용자의 절반 가까이가 첫 주 안에 앱을 떠났습니다. 인터뷰해 보니 첫 화면에 기능이 너무 많아 무엇부터 해야 할지 모르겠다는 답이 가장 많았습니다.',
+  did:['사용자 14명을 인터뷰하고 이탈 구간을 화면 단위로 분석','온보딩을 7단계에서 3단계로 줄이고 카드 연결은 나중으로','홈 화면을 "이번 달 남은 돈" 하나로 정리'],
+  res:[['48% → 29%','첫 주 이탈률'],['3.9 → 4.6','앱 평점'],['+32%','월 활성 사용자']],th:'.a-p1 .thumb'},
+ {tag:'02 · 디자인 시스템 · 차카타랩',title:"디자인 시스템 '모아' 구축",meta:['2023.04 – 2024.01','시스템 담당','디자이너 4 · 프론트엔드 3'],
+  prob:'화면마다 버튼 모양이 23종이나 됐고, 같은 화면을 디자이너마다 다르게 그려 개발과 QA에서 시간이 계속 새고 있었습니다.',
+  did:['색·간격·글자 크기를 토큰으로 정리하고 컴포넌트 120개 정비','사용 예시가 담긴 문서와 체크리스트 제작','매주 한 번 오피스아워를 열어 팀의 질문을 바로 반영'],
+  res:[['-40%','새 화면 제작 시간'],['-55%','디자인 QA 이슈'],['23 → 4종','버튼 스타일']],th:'.a-p2 .thumb'},
+ {tag:'03 · B2B 웹 · 차카타랩',title:'정산 대시보드',meta:['2025.02 – 2025.08','프로덕트 디자이너','PM 1 · 개발 4'],
+  prob:'가맹점 사장님들이 정산 금액이 왜 이렇게 나왔는지 알기 어려워, 고객센터 문의의 3분의 1이 정산 관련이었습니다.',
+  did:['정산 문의 300건을 유형별로 분류해 헷갈리는 지점 정리','입금까지의 흐름을 한 줄 타임라인으로 시각화','숫자마다 계산 근거를 보여 주는 설명과 내려받기 기능 추가'],
+  res:[['-35%','정산 관련 문의'],['2.1배','주간 방문'],['4.4 / 5','만족도 조사']],th:'.a-p3 .thumb'},
+ {tag:'04 · 브랜드 웹 · 사아자스튜디오',title:'브랜드 웹사이트 리뉴얼',meta:['2022.05 – 2022.10','UI 디자이너','클라이언트 파하물산'],
+  prob:'방문자의 70%가 모바일인데 사이트는 PC 화면만 고려돼 있었고, 제품을 찾기까지 클릭이 너무 많았습니다.',
+  did:['모바일 우선으로 레이아웃과 내비게이션 재설계','제품 카테고리를 12개에서 5개로 묶어 다시 구성','브랜드 톤에 맞춘 모션 가이드 작성'],
+  res:[['1.8배','평균 체류 시간'],['+26%','문의 전환'],['4.2 → 1.6초','페이지 로딩']],th:'.a-p4 .thumb'}];
+const modal=$('#modal');let cur=0;
+function openP(i){cur=(i+P.length)%P.length;const p=P[cur];
+  $('#mTag').textContent=p.tag;$('#mTitle').textContent=p.title;
+  $('#mMeta').innerHTML=p.meta.map(m=>`<span>${m}</span>`).join('');
+  $('#mProb').textContent=p.prob;$('#mDid').innerHTML=p.did.map(d=>`<li>${d}</li>`).join('');
+  $('#mRes').innerHTML=p.res.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+  const src=$(p.th);const th=$('#mThumb');th.className=src.className;th.innerHTML=src.innerHTML;
+  th.parentElement.className='hero '+(src.closest('.tile').className.match(/a-p\d/)[0]);
+  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function closeM(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+$$('.proj').forEach(c=>{c.addEventListener('click',()=>openP(+c.dataset.p));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openP(+c.dataset.p)}})});
+$('#mClose').onclick=closeM;modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
+$('#mPrev').onclick=()=>openP(cur-1);$('#mNext').onclick=()=>openP(cur+1);
+addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')closeM();if(e.key==='ArrowRight')openP(cur+1);if(e.key==='ArrowLeft')openP(cur-1)});
+})();
+</script>
+<a href="../../" style="position:fixed;left:14px;bottom:14px;z-index:99999;background:#111;color:#fff;font:700 12px/1 Pretendard,system-ui,sans-serif;padding:10px 14px;border-radius:99px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3)">DEMO · 가상 인물 홍길동 · FOLIOFIT로 돌아가기</a>
+</body>
+</html>
