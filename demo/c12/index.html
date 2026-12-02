@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>홍길동 · 건축 설계·인테리어 엔지니어 | BLUEPRINT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bp:#0f4688;--bp2:#0b3870;--bp3:#082c59;
+  --ln:#eaf3ff;--ln2:rgba(234,243,255,.62);--ln3:rgba(234,243,255,.28);
+  --grid:rgba(190,220,255,.07);--grid2:rgba(190,220,255,.14);
+  --mk:#ffd166;--mk2:#ff8a5b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans KR',Pretendard,system-ui,sans-serif;color:var(--ln);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6;
+  background:
+    linear-gradient(var(--grid2) 1px,transparent 1px) 0 0/120px 120px,
+    linear-gradient(90deg,var(--grid2) 1px,transparent 1px) 0 0/120px 120px,
+    linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,
+    radial-gradient(1400px 900px at 60% 20%,#1557a3 0%,var(--bp) 45%,var(--bp3) 100%);
+  background-attachment:fixed}
+.mono{font-family:'IBM Plex Mono','IBM Plex Sans KR',ui-monospace,monospace}
+.wrap{width:min(1240px,94vw);margin:0 auto}
+a{color:inherit}
+
+/* top strip */
+.strip{position:sticky;top:0;z-index:30;background:rgba(8,44,89,.82);backdrop-filter:blur(6px);border-bottom:1px solid var(--ln3)}
+.strip .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 13px/1 'IBM Plex Mono','IBM Plex Sans KR',monospace;letter-spacing:.12em}
+.logo i{width:26px;height:26px;border:1.5px solid var(--ln);display:grid;place-items:center;font-style:normal;font-size:11px;position:relative}
+.logo i:after{content:"";position:absolute;inset:4px;border:1px dashed var(--ln2)}
+.strip nav{display:flex;gap:22px}
+.strip nav a{font:500 12.5px/1 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--ln2);text-decoration:none;letter-spacing:.06em}
+.strip nav a b{color:var(--mk);font-weight:600;margin-right:5px}
+.strip nav a:hover{color:var(--ln)}
+
+/* sheet */
+.sheet{position:relative;margin:26px auto 0;border:2px solid var(--ln2);padding:6px}
+.sheet>.inner{border:1px solid var(--ln3);position:relative;padding:34px 34px 26px}
+.zones{position:absolute;display:flex;justify-content:space-around;font:500 10px/1 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--ln3)}
+.zones.t{left:6px;right:6px;top:-1px;height:6px;align-items:center}
+.zones.l{top:6px;bottom:6px;left:-1px;width:6px;flex-direction:column;align-items:center}
+.zones span{transform:translateY(-12px)}
+.zones.l span{transform:translateX(-12px)}
+.hero{display:grid;grid-template-columns:.78fr 1.22fr;gap:34px;align-items:start}
+.tag{font:600 11.5px/1 'IBM Plex Mono','IBM Plex Sans KR',monospace;letter-spacing:.18em;color:var(--mk)}
+.hero h1{font-size:clamp(32px,3.5vw,50px);line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:18px 0 16px}
+.hero h1 u{text-decoration:none;color:var(--mk)}
+.hero .lead{color:var(--ln2);font-size:16px;max-width:430px}
+.meta{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ln3)}
+.meta div{padding:12px 14px;border-right:1px solid var(--ln3);font:500 10px/1.3 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--ln2);letter-spacing:.12em}
+.meta div:last-child{border-right:0}
+.meta b{display:block;font:600 22px/1.2 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--ln);letter-spacing:0;margin-top:6px}
+.btns{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;font:600 13.5px/1 'IBM Plex Mono','IBM Plex Sans KR',monospace;letter-spacing:.04em;text-decoration:none;border:1.5px solid var(--ln);transition:all .2s}
+.btn.solid{background:var(--ln);color:var(--bp2)}
+.btn:hover{background:var(--mk);border-color:var(--mk);color:var(--bp3)}
+.hint{display:flex;align-items:center;gap:10px;margin-top:22px;font:500 12px/1.4 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--mk)}
+.hint:before{content:"";width:22px;height:22px;border:1.5px dashed var(--mk);border-radius:50%;animation:spin 6s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* plan */
+.planbox{position:relative}
+.plan{width:100%;display:block;overflow:visible}
+.plan .dr{fill:none;stroke:var(--ln);stroke-linecap:square}
+.plan .w{stroke-width:7}
+.plan .p{stroke-width:4}
+.plan .t{stroke-width:1.2;stroke:var(--ln2)}
+.plan .f{stroke-width:1.1;stroke:var(--ln2)}
+.plan .d{stroke-width:.9;stroke:var(--ln2)}
+.plan .ax{stroke-width:.8;stroke:var(--ln3);stroke-dasharray:14 4 2 4}
+.plan text{fill:var(--ln);font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace}
+.plan .fade{opacity:0;transition:opacity .6s}
+.plan.done .fade{opacity:1}
+.plan .dimtx{font-size:11px;fill:var(--ln2)}
+.plan .bub{font-size:12px;font-weight:600}
+.room{fill:transparent;cursor:pointer;transition:fill .25s}
+.room:hover,.room:focus,.room.flash{fill:url(#hatch);outline:none}
+.rl .rid{font-size:13px;font-weight:700;font-family:'IBM Plex Sans KR',sans-serif;letter-spacing:-.01em}
+.rl .ra{font-size:10px;fill:var(--ln2)}
+.rl rect{fill:var(--bp2);stroke:var(--ln2);stroke-width:.8}
+.rgroup:hover .rl rect,.rgroup.flash .rl rect{fill:var(--mk);stroke:var(--mk)}
+.rgroup:hover .rl text,.rgroup.flash .rl text{fill:var(--bp3)}
+.plotter{position:absolute;top:0;bottom:0;width:2px;left:0;background:linear-gradient(transparent,var(--mk),transparent);box-shadow:0 0 18px 3px rgba(255,209,102,.45);opacity:0;pointer-events:none}
+.plotter.run{animation:plot 3.2s .1s cubic-bezier(.45,.1,.4,1) forwards}
+@keyframes plot{0%{left:0;opacity:0}6%{opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+.coords{text-align:right;margin:-8px 0 4px;font:500 10.5px/1 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--mk);letter-spacing:.06em}
+
+/* title block */
+.tb{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr .7fr;border:1.5px solid var(--ln2);margin-top:18px}
+.tb div{padding:9px 12px;border-right:1px solid var(--ln3);font:500 9.5px/1.3 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--ln2);letter-spacing:.12em}
+.tb div:last-child{border-right:0}
+.tb b{display:block;font:600 14px/1.35 'IBM Plex Sans KR',sans-serif;color:var(--ln);letter-spacing:0;margin-top:3px}
+.tb .mono b{font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace}
+
+/* sections */
+section{padding:90px 0 0}
+.sh{display:flex;align-items:flex-end;gap:18px;margin-bottom:30px;border-bottom:1px solid var(--ln3);padding-bottom:14px;flex-wrap:wrap}
+.sh .no{font:600 44px/1 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:transparent;-webkit-text-stroke:1.2px var(--ln)}
+.sh h2{font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.sh h2 small{display:block;font:500 11.5px/1 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--mk);letter-spacing:.18em;margin-bottom:8px}
+.sh p{margin-left:auto;color:var(--ln2);font-size:14px;max-width:380px}
+
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.about h3{font-size:clamp(21px,2.2vw,26px);line-height:1.45;font-weight:600}
+.about p{color:var(--ln2);margin-top:14px;font-size:15.5px}
+.elev{border:1px solid var(--ln3);padding:14px;background:rgba(8,44,89,.35)}
+.elev svg{width:100%;display:block}
+.elev .dr{fill:none;stroke:var(--ln);stroke-width:1.4}
+.elev .thin{stroke:var(--ln2);stroke-width:.9}
+.elev text{fill:var(--ln2);font:500 10px 'IBM Plex Mono','IBM Plex Sans KR',monospace}
+.elev .fade{opacity:0;transition:opacity .6s}
+.elev.done .fade{opacity:1}
+.cap{display:flex;justify-content:space-between;font:500 10.5px/1 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--ln2);letter-spacing:.1em;margin-top:10px}
+
+/* schedule */
+.sched{width:100%;border-collapse:collapse;font-size:14.5px}
+.sched th{font:500 10.5px/1 'IBM Plex Mono','IBM Plex Sans KR',monospace;letter-spacing:.14em;color:var(--ln2);text-align:left;padding:10px 14px;border-bottom:1.5px solid var(--ln2);border-top:1.5px solid var(--ln2)}
+.sched td{padding:16px 14px;border-bottom:1px solid var(--ln3);vertical-align:top}
+.sched tr.r{cursor:pointer;transition:background .2s}
+.sched tr.r:hover,.sched tr.r:focus{background:rgba(255,209,102,.1);outline:none}
+.sched .id{font:700 14px 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--mk)}
+.sched .nm{font-weight:600}
+.sched .nm small{display:block;color:var(--ln2);font-weight:400;font-size:13px}
+.sched .go{font:600 12px 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--ln2);white-space:nowrap}
+.sched tr.r:hover .go{color:var(--mk)}
+
+/* revisions */
+.revs{display:grid;gap:0;border:1.5px solid var(--ln2)}
+.rev{display:grid;grid-template-columns:90px 150px 1fr 1.2fr;border-bottom:1px solid var(--ln3)}
+.rev:last-child{border-bottom:0}
+.rev>div{padding:18px 16px;border-right:1px solid var(--ln3)}
+.rev>div:last-child{border-right:0}
+.rev .rn{display:grid;place-items:center}
+.rev .tri{width:44px;height:40px;position:relative;display:grid;place-items:center;font:700 13px 'IBM Plex Mono','IBM Plex Sans KR',monospace;padding-top:10px}
+.rev .tri svg{position:absolute;inset:0}
+.rev .dt{font:500 13px/1.5 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--ln2)}
+.rev .co b{display:block;font-size:17px}
+.rev .co span{font-size:13.5px;color:var(--ln2)}
+.rev ul{list-style:none;display:grid;gap:5px;font-size:14px;color:var(--ln)}
+.rev li{padding-left:16px;position:relative}
+.rev li:before{content:"";position:absolute;left:0;top:10px;width:8px;border-top:1px solid var(--mk)}
+.rev.cur{background:rgba(255,209,102,.06)}
+
+/* legend */
+.legend{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+.skill{margin-bottom:20px}
+.skill .top{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600;margin-bottom:6px}
+.skill .top span{font:600 12px 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--mk)}
+.dimbar{position:relative;height:16px}
+.dimbar .rail{position:absolute;left:0;right:0;top:7px;border-top:1px dashed var(--ln3)}
+.dimbar .v{position:absolute;left:0;top:0;height:16px;width:0;transition:width 1.4s cubic-bezier(.3,.8,.3,1)}
+.dimbar .v:before{content:"";position:absolute;left:0;right:0;top:7px;border-top:1.5px solid var(--ln)}
+.dimbar .v:after{content:"";position:absolute;right:-1px;top:1px;height:13px;border-right:1.5px solid var(--ln)}
+.dimbar .s{position:absolute;left:0;top:1px;height:13px;border-left:1.5px solid var(--ln)}
+.dimbar .v i{position:absolute;right:0;top:3px;width:9px;height:9px;border-top:1.5px solid var(--ln);transform:rotate(45deg) translate(-2px,0);transform-origin:center}
+.certs{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cert{border:1px solid var(--ln2);padding:14px 16px;display:flex;gap:12px;align-items:center}
+.cert svg{width:30px;height:30px;flex:none}
+.cert b{display:block;font-size:15px}
+.cert span{font:500 11.5px 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--ln2)}
+.notes{border:1.5px solid var(--ln2);padding:22px 24px}
+.notes h4{font:600 12px/1 'IBM Plex Mono','IBM Plex Sans KR',monospace;letter-spacing:.16em;color:var(--mk);margin-bottom:16px}
+.notes ol{list-style:none;counter-reset:n;display:grid;gap:18px}
+.notes li{counter-increment:n;padding-left:40px;position:relative}
+.notes li:before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:1px;font:700 13px 'IBM Plex Mono','IBM Plex Sans KR',monospace;border:1px solid var(--ln2);padding:3px 5px}
+.notes li b{display:block;font-size:16px}
+.notes li span{color:var(--ln2);font-size:14px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.3fr 1fr;border:2px solid var(--ln2);margin-top:6px}
+.contact>div{padding:40px 40px}
+.contact>div+div{border-left:1px solid var(--ln3);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
+.contact h3{font-size:clamp(26px,3vw,38px);line-height:1.25}
+.contact p{color:var(--ln2);margin-top:12px}
+.stamp{border:3px double var(--mk);color:var(--mk);padding:10px 16px;font:700 14px/1.3 'IBM Plex Mono','IBM Plex Sans KR',monospace;letter-spacing:.14em;transform:rotate(-4deg);text-align:center}
+.stamp small{display:block;font-size:10px;letter-spacing:.2em;font-weight:500}
+footer{padding:50px 0 90px;text-align:center;font:500 11.5px/1.6 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--ln3)}
+
+/* detail drawer */
+.scrim{position:fixed;inset:0;background:rgba(4,20,44,.55);z-index:60;opacity:0;visibility:hidden;transition:all .3s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);z-index:61;background:var(--bp2);
+  background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);background-size:24px 24px;
+  border-left:2px solid var(--ln2);transform:translateX(102%);transition:transform .5s cubic-bezier(.2,.9,.25,1);overflow-y:auto;padding:26px 30px 40px}
+.open .scrim{opacity:1;visibility:visible}
+.open .drawer{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--ln2);padding-bottom:12px}
+.dhead .no{font:600 12px 'IBM Plex Mono','IBM Plex Sans KR',monospace;letter-spacing:.16em;color:var(--mk)}
+.x{width:38px;height:38px;border:1.5px solid var(--ln);background:transparent;color:var(--ln);font:400 20px/1 'IBM Plex Mono','IBM Plex Sans KR',monospace;cursor:pointer}
+.x:hover{background:var(--mk);color:var(--bp3);border-color:var(--mk)}
+.zoom{margin-top:18px;border:1px solid var(--ln3);background:rgba(8,44,89,.5);position:relative}
+.zoom svg{width:100%;height:220px;display:block;overflow:hidden}
+.zoom .lab{position:absolute;left:10px;top:8px;font:500 10px 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--ln2);letter-spacing:.12em}
+.drawer h3{font-size:24px;line-height:1.35;margin-top:20px}
+.drawer .sub{font:500 13px 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--ln2);margin-top:6px}
+.spec{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ln3);margin-top:18px}
+.spec div{padding:10px 12px;border-bottom:1px solid var(--ln3);font:500 10px/1.3 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--ln2);letter-spacing:.12em}
+.spec div:nth-child(odd){border-right:1px solid var(--ln3)}
+.spec div:nth-last-child(-n+2){border-bottom:0}
+.spec b{display:block;font:600 14px/1.4 'IBM Plex Sans KR',sans-serif;color:var(--ln);letter-spacing:0;margin-top:3px}
+.drawer h5{font:600 11px 'IBM Plex Mono','IBM Plex Sans KR',monospace;letter-spacing:.16em;color:var(--mk);margin:22px 0 10px}
+.drawer ul{list-style:none;display:grid;gap:7px}
+.drawer li{padding-left:18px;position:relative;font-size:14.5px}
+.drawer li:before{content:"";position:absolute;left:0;top:10px;width:9px;border-top:1.5px solid var(--mk)}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kp div{border:1px solid var(--ln2);padding:12px;text-align:center}
+.kp b{display:block;font:700 20px/1.2 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:var(--mk)}
+.kp span{font-size:12px;color:var(--ln2)}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr}
+  .about,.legend{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr}
+  .contact>div+div{border-left:0;border-top:1px solid var(--ln3)}
+  .rev{grid-template-columns:70px 1fr}
+  .rev>div:nth-child(3){grid-column:2}
+  .rev>div:nth-child(4){grid-column:2}
+  .rev .rn{grid-row:span 3;border-right:1px solid var(--ln3)}
+  .rev>div{border-right:0}
+}
+@media (max-width:640px){
+  .strip nav{display:none}
+  .sheet{margin-top:14px;padding:4px}
+  .sheet>.inner{padding:22px 16px 18px}
+  .zones{display:none}
+  .hero .lead{font-size:15px}
+  .meta b{font-size:18px}
+  .tb{grid-template-columns:1fr 1fr}
+  .tb div{border-bottom:1px solid var(--ln3)}
+  .tb div:first-child{grid-column:span 2}
+  .tb div:nth-child(2n){border-right:1px solid var(--ln3)}
+  .tb div:nth-child(odd):not(:first-child){border-right:0}
+  .plan .rl .ra{display:none}
+  .plan .rl .rid{font-size:22px}
+  .plan .dimtx{font-size:15px}
+  .plan .bub{font-size:15px}
+  section{padding-top:64px}
+  .sh .no{font-size:34px}
+  .sh p{margin-left:0}
+  .sched thead{display:none}
+  .sched tr.r{display:grid;grid-template-columns:56px 1fr;padding:12px 0;border-bottom:1px solid var(--ln3)}
+  .sched td{border:0;padding:4px 8px}
+  .sched td.id{grid-row:span 4}
+  .sched .go{display:none}
+  .certs{grid-template-columns:1fr}
+  .contact>div{padding:28px 22px}
+  .drawer{padding:20px 18px 40px}
+  .zoom svg{height:180px}
+  .kp b{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<header class="strip">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>HG</i>HONG GIL-DONG · A-001</a>
+    <nav>
+      <a href="#plan"><b>00</b>평면</a><a href="#general"><b>01</b>개요</a><a href="#schedule"><b>02</b>실 목록</a><a href="#revision"><b>03</b>개정 이력</a><a href="#legend"><b>04</b>범례</a><a href="#contact"><b>05</b>검토 요청</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <div class="sheet" id="plan">
+    <div class="zones t"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+    <div class="zones l"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+    <div class="inner">
+      <div class="hero">
+        <div>
+          <div class="tag">DWG A-001 · FLOOR PLAN · 1:100</div>
+          <h1>치수 하나까지<br>시공을 생각하며<br><u>도면을 그립니다</u></h1>
+          <p class="lead">건축 설계와 인테리어를 오가며 7년 동안 일한 엔지니어 홍길동입니다. 신축 실시설계부터 리모델링 BIM까지, 도면이 현장에서 그대로 지어지게 만드는 일을 합니다.</p>
+          <div class="meta">
+            <div>EXP.<b>7 YRS</b></div>
+            <div>PROJECTS<b>40+</b></div>
+            <div>DRAWINGS<b>1,200+</b></div>
+          </div>
+          <div class="btns">
+            <a class="btn solid" href="#schedule">실 목록 보기 ↓</a>
+            <a class="btn" href="#contact">검토 요청</a>
+          </div>
+          <div class="hint">평면의 방(ROOM)을 누르면 그 공간의 프로젝트 상세가 열립니다</div>
+        </div>
+
+        <div class="planbox">
+          <div class="coords" id="coords">X 0000 · Y 0000</div>
+          <svg class="plan" id="planSvg" viewBox="0 0 820 590" role="img" aria-label="건물 평면도. 방 4개에 프로젝트 4개가 배치되어 있습니다.">
+            <defs>
+              <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="rgba(255,209,102,.55)" stroke-width="2"/></pattern>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9" fill="none" stroke="#eaf3ff" stroke-width="1.4"/></marker>
+            </defs>
+            <g id="planArt">
+              <!-- axes -->
+              <g data-g="0">
+                <path class="dr ax" d="M80 22V560M380 22V560M760 22V560"/>
+                <path class="dr ax" d="M22 70H800M22 310H800M22 520H800"/>
+                <circle class="dr t" cx="80" cy="14" r="11"/><circle class="dr t" cx="380" cy="14" r="11"/><circle class="dr t" cx="760" cy="14" r="11"/>
+                <circle class="dr t" cx="14" cy="70" r="11"/><circle class="dr t" cx="14" cy="310" r="11"/><circle class="dr t" cx="14" cy="520" r="11"/>
+              </g>
+              <g class="fade bub" text-anchor="middle" dominant-baseline="central">
+                <text x="80" y="15">1</text><text x="380" y="15">2</text><text x="760" y="15">3</text>
+                <text x="14" y="71">A</text><text x="14" y="311">B</text><text x="14" y="521">C</text>
+              </g>
+              <!-- exterior walls -->
+              <g data-g="1">
+                <path class="dr w" d="M80 70H140M240 70H480M600 70H660M720 70H760"/>
+                <path class="dr w" d="M760 70V120M760 220V380M760 470V520"/>
+                <path class="dr w" d="M760 520H700M560 520H300M160 520H80"/>
+                <path class="dr w" d="M80 520V330M80 290V70"/>
+              </g>
+              <!-- partitions -->
+              <g data-g="2">
+                <path class="dr p" d="M80 290H300M340 290H420M460 290H760"/>
+                <path class="dr p" d="M80 330H120M160 330H600M640 330H760"/>
+                <path class="dr p" d="M380 70V290"/>
+                <path class="dr p" d="M470 330V520"/>
+              </g>
+              <!-- windows & doors -->
+              <g data-g="3">
+                <path class="dr t" d="M140 66.5H240M140 73.5H240M140 70H240M480 66.5H600M480 73.5H600M480 70H600M660 66.5H720M660 73.5H720M660 70H720"/>
+                <path class="dr t" d="M160 516.5H300M160 523.5H300M160 520H300M560 516.5H700M560 523.5H700M560 520H700"/>
+                <path class="dr t" d="M756.5 120V220M763.5 120V220M760 120V220M756.5 380V470M763.5 380V470M760 380V470"/>
+                <path class="dr t" d="M300 290L300 250A40 40 0 0 1 340 290"/>
+                <path class="dr t" d="M460 290L460 250A40 40 0 0 0 420 290"/>
+                <path class="dr t" d="M120 330L120 370A40 40 0 0 0 160 330"/>
+                <path class="dr t" d="M640 330L640 370A40 40 0 0 1 600 330"/>
+                <path class="dr t" d="M30 310H70" marker-end="url(#arr)"/>
+              </g>
+              <!-- furniture -->
+              <g data-g="4">
+                <!-- R1 office -->
+                <path class="dr f" d="M110 105h60v30h-60zM185 105h60v30h-60zM260 105h60v30h-60zM110 170h60v30h-60zM185 170h60v30h-60zM260 170h60v30h-60z"/>
+                <circle class="dr f" cx="140" cy="148" r="7"/><circle class="dr f" cx="215" cy="148" r="7"/><circle class="dr f" cx="290" cy="148" r="7"/>
+                <circle class="dr f" cx="140" cy="213" r="7"/><circle class="dr f" cx="215" cy="213" r="7"/><circle class="dr f" cx="290" cy="213" r="7"/>
+                <path class="dr f" d="M340 100v60"/>
+                <!-- R2 core -->
+                <path class="dr f" d="M620 90h50v50h-50zM620 90l50 50M670 90l-50 50"/>
+                <path class="dr f" d="M682 90h60v120h-60zM682 100h60M682 110h60M682 120h60M682 130h60M682 140h60M682 150h60M682 160h60M682 170h60M682 180h60M682 190h60M682 200h60"/>
+                <path class="dr f" d="M712 196V100" marker-end="url(#arr)"/>
+                <path class="dr f" d="M462 172h16v16h-16zM562 172h16v16h-16z"/>
+                <!-- R3 coliving -->
+                <path class="dr f" d="M100 420h110v70h-110zM100 425h22v60h-22zM250 420h110v70h-110zM250 425h22v60h-22z"/>
+                <path class="dr f" d="M360 345h95v28h-95zM360 345l95 28M455 345l-95 28M218 470h22v20h-22z"/>
+                <!-- R4 cafe -->
+                <path class="dr f" d="M490 350h90v28h-90z"/>
+                <circle class="dr f" cx="505" cy="393" r="6"/><circle class="dr f" cx="535" cy="393" r="6"/><circle class="dr f" cx="565" cy="393" r="6"/>
+                <circle class="dr f" cx="540" cy="465" r="16"/><circle class="dr f" cx="620" cy="465" r="16"/><circle class="dr f" cx="700" cy="465" r="16"/>
+                <circle class="dr f" cx="540" cy="441" r="5"/><circle class="dr f" cx="540" cy="489" r="5"/><circle class="dr f" cx="620" cy="441" r="5"/><circle class="dr f" cx="620" cy="489" r="5"/><circle class="dr f" cx="700" cy="441" r="5"/><circle class="dr f" cx="700" cy="489" r="5"/>
+              </g>
+              <!-- dimensions -->
+              <g data-g="5">
+                <path class="dr d" d="M80 44H760M80 36V52M380 36V52M760 36V52M74 50L86 38M374 50L386 38M754 50L766 38"/>
+                <path class="dr d" d="M44 70V520M36 70H52M36 290H52M36 330H52M36 520H52M38 76L50 64M38 296L50 284M38 336L50 324M38 526L50 514"/>
+                <path class="dr d" d="M80 556H760M80 548V564M760 548V564M74 562L86 550M754 562L766 550"/>
+              </g>
+              <g class="fade dimtx" text-anchor="middle">
+                <text x="230" y="38">6,000</text><text x="570" y="38">7,600</text>
+                <text x="420" y="580">13,600</text>
+                <text transform="translate(38 180) rotate(-90)">4,400</text>
+                <text transform="translate(38 310) rotate(-90)" font-size="9">800</text>
+                <text transform="translate(38 425) rotate(-90)">3,800</text>
+                <text x="42" y="304" font-size="9" text-anchor="end" opacity="0">.</text>
+              </g>
+              <g class="fade">
+                <text x="94" y="585" font-size="11" fill="#ffd166" letter-spacing="1.5">1F PLAN · S=1:100</text>
+                <text x="22" y="300" font-size="9" fill="rgba(234,243,255,.62)">ENT.</text>
+              </g>
+            </g>
+            <!-- rooms (interactive) -->
+            <g class="rgroup" data-p="0"><rect class="room" x="84" y="74" width="292" height="212" tabindex="0" role="button" aria-label="R-01 오피스 리모델링 상세 열기"/>
+              <g class="rl fade" pointer-events="none"><rect x="160" y="236" width="140" height="44" rx="2"/><text class="rid" x="230" y="256" text-anchor="middle">R-01 오피스</text><text class="ra" x="230" y="272" text-anchor="middle">A=1,850㎡ · 2022</text></g></g>
+            <g class="rgroup" data-p="1"><rect class="room" x="384" y="74" width="372" height="212" tabindex="0" role="button" aria-label="R-02 근린생활시설 신축 상세 열기"/>
+              <g class="rl fade" pointer-events="none"><rect x="440" y="214" width="160" height="44" rx="2"/><text class="rid" x="520" y="234" text-anchor="middle">R-02 근린생활시설</text><text class="ra" x="520" y="250" text-anchor="middle">A=2,960㎡ · 2020</text></g></g>
+            <g class="rgroup" data-p="2"><rect class="room" x="84" y="334" width="382" height="182" tabindex="0" role="button" aria-label="R-03 공유주거 리모델링 상세 열기"/>
+              <g class="rl fade" pointer-events="none"><rect x="170" y="364" width="150" height="44" rx="2"/><text class="rid" x="245" y="384" text-anchor="middle">R-03 공유주거</text><text class="ra" x="245" y="400" text-anchor="middle">84실 · 2024</text></g></g>
+            <g class="rgroup" data-p="3"><rect class="room" x="474" y="334" width="282" height="182" tabindex="0" role="button" aria-label="R-04 카페 플래그십 상세 열기"/>
+              <g class="rl fade" pointer-events="none"><rect x="600" y="372" width="140" height="44" rx="2"/><text class="rid" x="670" y="392" text-anchor="middle">R-04 카페</text><text class="ra" x="670" y="408" text-anchor="middle">A=220㎡ · 2021</text></g></g>
+            <!-- north arrow -->
+            <g class="fade" transform="translate(790 470)"><circle r="16" fill="none" stroke="#eaf3ff" stroke-width="1"/><path d="M0 -14L6 8L0 3L-6 8Z" fill="#eaf3ff"/><text y="-22" text-anchor="middle" font-size="11">N</text></g>
+          </svg>
+          <div class="plotter" id="plotter"></div>
+          <div class="tb">
+            <div>PROJECT<b>홍길동 포트폴리오 · 1층 평면</b></div>
+            <div>DRAWN BY<b>홍길동</b></div>
+            <div class="mono">SCALE<b>1:100</b></div>
+            <div class="mono">DATE<b>2026.11</b></div>
+            <div class="mono">REV<b>3</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="general">
+    <div class="sh rv"><span class="no">01</span><h2><small>GENERAL · 개요</small>도면 뒤에 있는 사람</h2><p>설계사무소, 인테리어 회사, 종합건설사의 설계팀을 차례로 거쳤습니다.</p></div>
+    <div class="about">
+      <div class="rv">
+        <h3>“그린 대로 지어지는 도면”이<br>제가 생각하는 좋은 도면입니다.</h3>
+        <p>설계사무소에서 근린생활시설과 공동주택 실시설계를 배웠고, 인테리어 회사에서 오피스와 상업 공간을 직접 설계하고 현장을 챙겼습니다. 지금은 종합건설사 설계팀에서 리모델링 프로젝트의 BIM 코디네이션을 맡고 있습니다.</p>
+        <p>현장에서 도면이 바뀌는 이유를 기록해 두고, 다음 도면에서는 그 이유가 생기지 않게 하는 데 시간을 씁니다.</p>
+      </div>
+      <div class="elev rv" id="elev">
+        <svg viewBox="0 0 520 300" aria-label="입면도">
+          <g>
+            <path class="dr" d="M10 260H510"/>
+            <path class="dr" d="M70 260V60H450V260"/>
+            <path class="dr" d="M62 60H458V48H62Z"/>
+            <path class="dr thin" d="M70 128H450M70 194H450"/>
+            <path class="dr thin" d="M95 80h60v32h-60zM180 80h60v32h-60zM280 80h60v32h-60zM365 80h60v32h-60zM95 146h60v32h-60zM180 146h60v32h-60zM280 146h60v32h-60zM365 146h60v32h-60z"/>
+            <path class="dr thin" d="M95 212h145v48M280 212h145v48H280z"/>
+            <path class="dr" d="M150 212h40v48M150 212v48"/>
+            <path class="dr thin" d="M130 206H210"/>
+            <path class="dr thin" d="M470 260V60M465 260h10M465 194h10M465 128h10M465 60h10"/>
+          </g>
+          <g class="fade">
+            <text x="482" y="230">4,200</text><text x="482" y="164">3,600</text><text x="482" y="98">3,600</text>
+            <text x="14" y="256">▽ 1FL ±0</text><text x="14" y="190">▽ 2FL</text><text x="14" y="124">▽ 3FL</text><text x="14" y="56">▽ RF</text>
+          </g>
+        </svg>
+        <div class="cap"><span>FRONT ELEVATION · 정면도</span><span>S=1:200</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="sh rv"><span class="no">02</span><h2><small>ROOM SCHEDULE · 실 목록표</small>방마다 하나의 프로젝트</h2><p>행을 누르거나 평면의 방을 누르면 상세 도면이 열립니다.</p></div>
+    <table class="sched rv">
+      <thead><tr><th>ROOM</th><th>프로젝트</th><th>용도 · 규모</th><th>역할</th><th>연도</th><th></th></tr></thead>
+      <tbody id="schedBody"></tbody>
+    </table>
+  </section>
+
+  <section id="revision">
+    <div class="sh rv"><span class="no">03</span><h2><small>REVISION HISTORY · 개정 이력</small>경력</h2><p>회사를 옮길 때마다 도면의 개정 번호가 하나씩 올라갔습니다.</p></div>
+    <div class="revs rv" id="revs"></div>
+  </section>
+
+  <section id="legend">
+    <div class="sh rv"><span class="no">04</span><h2><small>LEGEND &amp; NOTES · 범례 · 일반 주기</small>스킬과 일하는 원칙</h2></div>
+    <div class="legend">
+      <div class="rv">
+        <div id="skills"></div>
+        <div class="certs">
+          <div class="cert"><svg viewBox="0 0 30 30" fill="none" stroke="#ffd166" stroke-width="1.5"><rect x="3" y="3" width="24" height="24"/><path d="M8 20l5-10 4 7 3-4 3 7"/></svg><div><b>건축기사</b><span>국가기술자격 · 2020</span></div></div>
+          <div class="cert"><svg viewBox="0 0 30 30" fill="none" stroke="#ffd166" stroke-width="1.5"><circle cx="15" cy="15" r="12"/><path d="M9 15h12M15 9v12"/></svg><div><b>실내건축기사</b><span>국가기술자격 · 2019</span></div></div>
+        </div>
+      </div>
+      <div class="notes rv">
+        <h4>GENERAL NOTES · 일반 주기</h4>
+        <ol>
+          <li><b>모든 치수는 현장 실측을 기준으로 한다.</b><span>기존 건물 작업은 실측부터 시작합니다. 리모델링 도면 오차를 줄이는 가장 확실한 방법이었습니다.</span></li>
+          <li><b>간섭은 시공 전에 모델에서 해결한다.</b><span>구조·설비·마감을 BIM으로 겹쳐 보고, 현장에 나가기 전에 충돌을 정리합니다.</span></li>
+          <li><b>도면은 시공자가 읽기 쉽게 그린다.</b><span>상세도마다 주기와 치수 기준을 통일해 현장 질의를 줄입니다.</span></li>
+          <li><b>변경 사항은 반드시 기록한다.</b><span>설계 변경의 이유와 영향 범위를 개정 이력에 남겨 다음 프로젝트에 씁니다.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sh rv"><span class="no">05</span><h2><small>REQUEST FOR REVIEW · 검토 요청</small>연락하기</h2></div>
+    <div class="contact rv">
+      <div>
+        <h3>다음 도면을<br>함께 그릴 팀을 찾고 있습니다</h3>
+        <p>건축 설계, 인테리어 설계, BIM 코디네이션 관련 제안이나 협업 문의는 메일로 보내 주세요. 포트폴리오 원본 도면도 요청하시면 공유드립니다.</p>
+      </div>
+      <div>
+        <div class="stamp"><small>STATUS</small>OPEN FOR REVIEW</div>
+        <a class="btn solid" href="mailto:hong.gildong@example.com?subject=%EB%8F%84%EB%A9%B4%20%EA%B2%80%ED%86%A0%20%EC%9A%94%EC%B2%AD">검토 요청 메일 보내기 →</a>
+        <span class="mono" style="font-size:13px;color:var(--ln2)">hong.gildong@example.com</span>
+      </div>
+    </div>
+  </section>
+</div>
+<footer>이 도면의 인물·회사·프로젝트는 포트폴리오 예시를 위한 가상입니다 · DWG A-001 REV.3</footer>
+
+<div id="dwrap">
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <div class="dhead"><span class="no" id="dNo">DETAIL D-01</span><button class="x" id="dClose" aria-label="닫기">×</button></div>
+    <div class="zoom"><span class="lab" id="dLab">ENLARGED PLAN</span><svg id="dZoom" class="plan done" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <h3 id="dTitle"></h3>
+    <div class="sub" id="dSub"></div>
+    <div class="spec" id="dSpec"></div>
+    <h5>SCOPE · 맡은 일</h5><ul id="dScope"></ul>
+    <h5>RESULT · 성과</h5><div class="kp" id="dKp"></div>
+  </aside>
+</div>
+
+<script>
+const P=[
+ {id:'R-01',title:'성수동 오피스 리모델링',co:'라마바디자인',role:'인테리어 설계 담당',year:'2022',use:'업무시설 · 4개 층',area:'연면적 1,850㎡',period:'2022.02 — 2022.09',vb:[70,60,320,240],
+  scope:['기존 건물 실측과 현황도 작성','좌석 배치 3안 비교와 발표 자료 작성','공사 도면 64매와 물량 산출'],kp:[['+22%','같은 면적 좌석 수'],['-6%','예산 대비 공사비'],['8주','공기 준수']]},
+ {id:'R-02',title:'판교 근린생활시설 신축',co:'가나다건축사사무소',role:'실시설계 담당',year:'2020',use:'근린생활시설 · 지상 5층',area:'연면적 2,960㎡',period:'2019.10 — 2020.11',vb:[370,60,400,240],
+  scope:['평면·입면·단면 실시설계','일조·주차 등 법규 검토','구조·설비 도면 협의와 취합'],kp:[['120매','실시설계 도면'],['1회','인허가 보완 후 통과'],['5층','지상 규모']]},
+ {id:'R-03',title:'오피스텔 → 공유주거 리모델링',co:'사아자종합건설',role:'BIM 코디네이터',year:'2024',use:'공동주거 · 84실',area:'연면적 3,400㎡',period:'2023.09 — 2024.12',vb:[70,320,410,210],
+  scope:['BIM 모델 구축과 공종별 간섭 검토','공정별 물량 산출','현장 설계 변경 도면 관리'],kp:[['340건','사전 해결한 간섭'],['-40%','현장 재시공'],['±2%','물량 오차']]},
+ {id:'R-04',title:'카페 플래그십 스토어 인테리어',co:'라마바디자인',role:'인테리어 설계·감리',year:'2021',use:'근린생활시설 · 1층 68석',area:'면적 220㎡',period:'2021.06 — 2021.10',vb:[460,320,310,210],
+  scope:['주방·홀 동선 계획','바 카운터 상세도와 마감재 샘플 관리','공사 중 현장 감리와 변경 대응'],kp:[['45매','시공 상세도'],['D-0','오픈 일정 준수'],['68석','좌석 배치']]}
+];
+const REV=[
+ {n:'3',dt:'2023.05 —\n현재',co:'사아자종합건설',role:'설계팀 대리',items:['리모델링 프로젝트 BIM 코디네이션','공종별 간섭 검토와 물량 산출','협력사 도면 검토 기준 정리'],cur:true},
+ {n:'2',dt:'2021.04 —\n2023.04',co:'라마바디자인',role:'인테리어 설계 주임',items:['오피스·상업 공간 인테리어 설계','현장 감리와 마감재 관리','프로젝트 12건 참여']},
+ {n:'1',dt:'2019.03 —\n2021.03',co:'가나다건축사사무소',role:'설계 사원',items:['근린생활시설·공동주택 실시설계','법규 검토와 인허가 도서 작성','도면 표준 템플릿 정리']}
+];
+const SK=[['실시설계 도면 (CAD)',95],['BIM 모델링 · 간섭 검토',88],['물량 산출 · 공사비 검토',84],['3D 모델링 · 렌더링',80],['건축 법규 검토',78],['현장 감리 · 협의',76]];
+
+/* schedule */
+document.getElementById('schedBody').innerHTML=P.map((p,i)=>`<tr class="r" data-p="${i}" tabindex="0"><td class="id">${p.id}</td><td class="nm">${p.title}<small>${p.co}</small></td><td>${p.use}<br><span style="color:var(--ln2);font-size:13px">${p.area}</span></td><td>${p.role}</td><td class="mono">${p.year}</td><td class="go">DETAIL →</td></tr>`).join('');
+/* revisions */
+document.getElementById('revs').innerHTML=REV.map(r=>`<div class="rev${r.cur?' cur':''}"><div class="rn"><div class="tri"><svg viewBox="0 0 44 40"><path d="M22 3L41 37H3Z" fill="none" stroke="#ffd166" stroke-width="1.5"/></svg>${r.n}</div></div><div class="dt">${r.dt.replace('\n','<br>')}</div><div class="co"><b>${r.co}</b><span>${r.role}</span></div><div><ul>${r.items.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+/* skills */
+document.getElementById('skills').innerHTML=SK.map(s=>`<div class="skill"><div class="top">${s[0]}<span>${s[1]}</span></div><div class="dimbar"><div class="rail"></div><div class="s"></div><div class="v" data-w="${s[1]}"><i></i></div></div></div>`).join('');
+
+/* drawing animation */
+function prepDraw(root){const els=[...root.querySelectorAll('.dr')];els.forEach(el=>{const L=el.getTotalLength?el.getTotalLength():400;el.dataset.len=L;el.style.strokeDasharray=L+' '+L;el.style.strokeDashoffset=L});return els}
+const planSvg=document.getElementById('planSvg');
+const planEls=prepDraw(planSvg);
+const groups=[[0,0.1,0.8],[1,0.25,1.2],[2,0.9,0.9],[3,1.5,0.9],[4,1.9,1.1],[5,2.3,0.8]];
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  document.getElementById('plotter').classList.add('run');
+  groups.forEach(([g,delay,dur])=>{const els=planSvg.querySelectorAll(`[data-g="${g}"] .dr`);els.forEach((el,i)=>{const d=delay+i*(dur/Math.max(els.length,1))*0.6;
+    el.style.transition=`stroke-dashoffset ${dur}s cubic-bezier(.45,.05,.35,1) ${d}s`;el.style.strokeDashoffset=0;
+    el.addEventListener('transitionend',()=>{el.style.transition='none';el.style.strokeDasharray='';el.style.strokeDashoffset=''},{once:true});})});
+  setTimeout(()=>planSvg.classList.add('done'),2700);
+  // room flash sweep
+  setTimeout(()=>{document.querySelectorAll('.rgroup').forEach((g,i)=>{setTimeout(()=>{g.classList.add('flash');g.querySelector('.room').classList.add('flash');setTimeout(()=>{g.classList.remove('flash');g.querySelector('.room').classList.remove('flash')},520)},i*420)})},3200);
+}));
+/* coords readout */
+(function(){const c=document.getElementById('coords');let st=null;function f(ts){if(!st)st=ts;const k=Math.min(1,(ts-st)/3300);const x=Math.round(k*13600),y=Math.round(Math.abs(Math.sin(k*9))*9000);
+  c.textContent=`X ${String(x).padStart(5,'0')} · Y ${String(y).padStart(4,'0')}`;if(k<1)requestAnimationFrame(f);else c.textContent='DRAWING COMPLETE · 13,600 × 9,000'}requestAnimationFrame(f)})();
+
+/* elevation (on scroll) */
+const elevBox=document.getElementById('elev');const elevEls=prepDraw(elevBox);
+const eio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;elevEls.forEach((el,i)=>{el.style.transition=`stroke-dashoffset 1.2s ease ${0.1+i*0.12}s`;el.style.strokeDashoffset=0});setTimeout(()=>elevBox.classList.add('done'),1300);eio.disconnect()}),{threshold:.3});
+eio.observe(elevBox);
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.dimbar .v').forEach(v=>v.style.width=v.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* drawer */
+const dw=document.getElementById('dwrap');let lastF=null;
+function openP(i,src){const p=P[i];lastF=src;
+  dNo.textContent='DETAIL D-0'+(i+1)+' · '+p.id;dTitle.textContent=p.title;dSub.textContent=p.co+' · '+p.period;
+  dLab.textContent='ENLARGED PLAN · '+p.id;dZoom.setAttribute('viewBox',p.vb.join(' '));
+  const rr=document.querySelector('.rgroup[data-p="'+i+'"] .room');const cl=document.getElementById('planArt').cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('[style]').forEach(e=>e.removeAttribute('style'));
+  const hl=document.createElementNS('http://www.w3.org/2000/svg','rect');['x','y','width','height'].forEach(a=>hl.setAttribute(a,rr.getAttribute(a)));hl.setAttribute('fill','url(#hatch)');hl.setAttribute('opacity','.55');
+  dZoom.innerHTML='';dZoom.appendChild(hl);dZoom.appendChild(cl);
+  dSpec.innerHTML=`<div>ROLE<b>${p.role}</b></div><div>YEAR<b>${p.year}</b></div><div>USE<b>${p.use}</b></div><div>AREA<b>${p.area}</b></div>`;
+  dScope.innerHTML=p.scope.map(s=>`<li>${s}</li>`).join('');
+  dKp.innerHTML=p.kp.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  dw.classList.add('open');document.getElementById('dClose').focus()}
+function closeP(){dw.classList.remove('open');lastF&&lastF.focus({preventScroll:true})}
+document.querySelectorAll('.rgroup').forEach(g=>{const r=g.querySelector('.room');const i=+g.dataset.p;r.addEventListener('click',()=>openP(i,r));r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openP(i,r)}})});
+document.querySelectorAll('.sched tr.r').forEach(tr=>{const i=+tr.dataset.p;tr.addEventListener('click',()=>openP(i,tr));tr.addEventListener('keydown',e=>{if(e.key==='Enter'){openP(i,tr)}})});
+scrim.addEventListener('click',closeP);dClose.addEventListener('click',closeP);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
+</script>
+<a href="../../" style="position:fixed;left:14px;bottom:14px;z-index:99999;background:#111;color:#fff;font:700 12px/1 Pretendard,system-ui,sans-serif;padding:10px 14px;border-radius:99px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3)">DEMO · 가상 인물 홍길동 · FOLIOFIT로 돌아가기</a>
+</body>
+</html>
