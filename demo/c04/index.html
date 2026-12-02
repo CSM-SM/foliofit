@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>홍길동 · 퍼포먼스 마케터 성과 대시보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--line:#e5e8f0;--ink:#0f172a;--sub:#5b6478;--mute:#98a1b3;--acc:#4f46e5;--acc-soft:#eef0ff;--acc2:#0ea5b7;--good:#0f9f6e;--good-soft:#e6f7f0;--bad:#e5484d;--side:#0c1222}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Pretendard,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;letter-spacing:-.01em;word-break:keep-all}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.app{display:block;padding-left:240px;min-height:100vh}
+
+/* sidebar */
+.side{position:fixed;left:0;top:0;width:240px;height:100vh;background:var(--side);color:#aab3c5;padding:22px 14px 18px;display:flex;flex-direction:column;gap:26px;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px;color:#fff;font-weight:800;font-size:16px;letter-spacing:-.02em;text-decoration:none}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#22d3ee);display:grid;place-items:center}
+.brand small{display:block;font-size:11px;font-weight:500;color:#6f7a90;letter-spacing:0}
+.nav-t{font-size:11px;font-weight:700;color:#556078;letter-spacing:.08em;padding:0 10px 8px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:9px;text-decoration:none;font-size:14px;font-weight:600;transition:.2s}
+.nav a svg{width:17px;height:17px;flex:none;opacity:.75}
+.nav a:hover{background:#151d33;color:#fff}
+.nav a.on{background:#1b2440;color:#fff}
+.nav a.on svg{opacity:1;color:#8b93ff}
+.src{display:flex;flex-direction:column;gap:9px;padding:0 10px;font-size:13px}
+.src div{display:flex;align-items:center;gap:9px}
+.src b{width:8px;height:8px;border-radius:3px;flex:none}
+.src em{margin-left:auto;font-style:normal;font-size:11px;color:#556078}
+.me{margin-top:auto;margin-bottom:40px;display:flex;align-items:center;gap:10px;padding:12px 10px;border-top:1px solid #1b2440}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#0ea5b7);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex:none}
+.me p{font-size:13px;color:#fff;font-weight:700;line-height:1.3}
+.me span{font-size:11.5px;color:#6f7a90;font-weight:500}
+
+/* main */
+main{min-width:0;padding:0 28px 60px}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:16px 0;background:rgba(243,245,250,.86);backdrop-filter:blur(10px)}
+.crumb{font-size:13px;color:var(--mute);white-space:nowrap}
+.crumb b{color:var(--ink);font-weight:700}
+.search{flex:1;max-width:320px;margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.live{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(15,159,110,.5);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(15,159,110,0)}100%{box-shadow:0 0 0 0 rgba(15,159,110,0)}}
+.cta{background:var(--ink);color:#fff;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:14px 0 22px}
+.head h1{font-size:30px;line-height:1.3;font-weight:800;letter-spacing:-.035em}
+.head h1 span{color:var(--acc)}
+.head p{margin-top:8px;color:var(--sub);font-size:15px;line-height:1.6;max-width:640px}
+.ticker{text-align:right;flex:none}
+.ticker small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.ticker b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04);opacity:0;transform:translateY(14px);animation:up .6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ch h2{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.ch small{font-size:12px;color:var(--mute);font-weight:500}
+.tag{font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:6px;background:var(--acc-soft);color:var(--acc);white-space:nowrap}
+
+/* kpi */
+.kpi .lab{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);font-weight:600}
+.kpi .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center}
+.kpi .val{margin-top:14px;font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.kpi .val u{text-decoration:none;font-size:16px;font-weight:700;color:var(--sub);margin-left:3px;letter-spacing:-.01em}
+.kpi .foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:8px}
+.delta{font-style:normal;font-size:12px;font-weight:700;color:var(--good);background:var(--good-soft);padding:3px 7px;border-radius:6px;white-space:nowrap}
+.kpi .foot span{font-size:12px;color:var(--mute)}
+.spark{width:84px;height:28px;flex:none}
+
+/* campaign list */
+.camps{display:flex;flex-direction:column;gap:8px}
+.camp{display:grid;grid-template-columns:1fr auto;gap:4px 10px;text-align:left;padding:13px 14px;border:1px solid var(--line);border-radius:12px;transition:.2s;position:relative}
+.camp:hover{border-color:#c9cdf9;background:#fafaff}
+.camp.on{border-color:var(--acc);background:var(--acc-soft);box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+.camp .co{font-size:12px;color:var(--mute);font-weight:600}
+.camp .nm{grid-column:1;font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+.camp .rs{grid-row:1/3;grid-column:2;align-self:center;text-align:right}
+.camp .rs b{display:block;font-size:16px;font-weight:800;color:var(--acc)}
+.camp .rs span{font-size:11px;color:var(--mute);font-weight:600}
+.camp .st{position:absolute;top:13px;right:14px}
+.hint{font-size:12px;color:var(--mute);margin-top:10px;display:flex;align-items:center;gap:6px}
+
+/* charts */
+.legend{display:flex;gap:14px;font-size:12px;color:var(--sub);font-weight:600}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.legend i.d{background:repeating-linear-gradient(90deg,#a3abbd 0 4px,transparent 4px 7px)}
+.chartwrap{position:relative}
+.chartwrap svg{display:block;width:100%;height:auto;overflow:visible}
+.axis text{font-size:11px;fill:#98a1b3;font-family:Pretendard,system-ui,sans-serif}
+.grid-l{stroke:#eef0f5}
+.ln{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ln-b{fill:none;stroke:#a3abbd;stroke-width:2;stroke-dasharray:5 5}
+.area{opacity:0;transition:opacity .8s .9s}
+.drawn .area{opacity:1}
+.dot{fill:#fff;stroke:var(--acc);stroke-width:2.5;opacity:0;transition:opacity .3s}
+.drawn .dot{opacity:1}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:8px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-115%);opacity:0;transition:opacity .15s;line-height:1.5}
+.tip b{font-size:14px}
+.vline{stroke:#c9cdf9;stroke-width:1;opacity:0}
+.bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);animation:grow .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes grow{to{transform:scaleY(1)}}
+.bar-v{font-size:12px;font-weight:700;fill:var(--ink);opacity:0;animation:fade .4s forwards}
+@keyframes fade{to{opacity:1}}
+.bar-l{font-size:11.5px;fill:#5b6478;font-weight:600}
+
+/* detail */
+.dhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.dhead h3{font-size:19px;font-weight:800;letter-spacing:-.03em}
+.dhead p{font-size:13px;color:var(--sub);margin-top:4px}
+.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.mini{background:#f7f8fc;border-radius:12px;padding:12px 14px}
+.mini>span{font-size:12px;color:var(--sub);font-weight:600}
+.mini b{display:block;font-size:21px;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+.prr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.prr div{border-top:2px solid var(--line);padding-top:12px}
+.prr div:nth-child(3){border-color:var(--acc)}
+.prr h4{font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.06em;margin-bottom:8px}
+.prr div:nth-child(3) h4{color:var(--acc)}
+.prr p{font-size:14px;line-height:1.65;color:#2c3448}
+.swap{transition:opacity .25s,transform .25s}
+.swap.out{opacity:0;transform:translateY(6px)}
+
+/* about/skills */
+.about{display:flex;gap:18px;align-items:flex-start}
+.about .av{width:64px;height:64px;font-size:20px;border-radius:18px}
+.about h3{font-size:18px;font-weight:800;letter-spacing:-.03em}
+.about h3 small{font-size:13px;color:var(--sub);font-weight:600;margin-left:6px}
+.about p{font-size:14.5px;line-height:1.75;color:#2c3448;margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.facts div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.facts span{font-size:11.5px;color:var(--mute);font-weight:600}
+.facts b{display:block;font-size:14px;margin-top:2px}
+.sk{display:flex;flex-direction:column;gap:13px}
+.sk-r{display:grid;grid-template-columns:132px 1fr 38px;align-items:center;gap:12px;font-size:13.5px;font-weight:600}
+.sk-r .tr{height:8px;background:#eef0f5;border-radius:9px;overflow:hidden}
+.sk-r .tr i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#4f46e5,#0ea5b7);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.sk-r em{font-style:normal;font-size:12px;color:var(--mute);text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.chips span{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;background:#f3f5fa;color:#3b4459}
+
+/* contact */
+.contact{display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(120deg,#111733,#1e1b4b 55%,#0e3b4a);color:#fff;border:0;padding:30px 32px}
+.contact h2{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
+.contact p{color:#b7bfd6;font-size:14.5px;margin-top:8px;line-height:1.6}
+.contact a.btn{flex:none;background:#fff;color:var(--ink);font-weight:800;font-size:15px;padding:14px 20px;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .2s}
+.contact a.btn:hover{transform:translateY(-2px)}
+.mail{font-size:13px;color:#8f99b8;margin-top:10px}
+
+@media (max-width:1180px){.s3{grid-column:span 6}.s4,.s8,.s5,.s7{grid-column:span 12}.search{display:none}}
+@media (max-width:900px){
+ .app{padding-left:0}
+ .side{position:sticky;width:auto;height:auto;flex-direction:row;align-items:center;padding:10px 12px;gap:10px;overflow:hidden}
+ .brand small,.nav-t,.src,.me,.side .sec2{display:none}
+ .brand{padding:0;font-size:14px}.brand i{width:26px;height:26px}
+ .nav{flex-direction:row;overflow-x:auto;gap:2px;scrollbar-width:none;flex:1}
+ .nav::-webkit-scrollbar{display:none}
+ .nav a{padding:7px 9px;font-size:12.5px;white-space:nowrap}
+ .nav a svg{display:none}
+ main{padding:0 14px 80px}
+ .s6{grid-column:span 12}
+ .top{position:static;padding:14px 0 4px;flex-wrap:wrap}
+ .crumb{width:100%}
+ .top .pill.rng{margin-left:0}
+ .head{flex-direction:column;align-items:flex-start;padding-top:8px}
+ .head h1{font-size:24px}
+ .ticker{text-align:left}
+ .grid{gap:12px}
+ .card{padding:16px;border-radius:14px}
+ .kpi .val{font-size:25px}
+ .spark{display:none}
+ .minis{grid-template-columns:repeat(2,1fr)}
+ .prr{grid-template-columns:1fr}
+ .facts{grid-template-columns:1fr 1fr}
+ .about{flex-direction:column}
+ .sk-r{grid-template-columns:104px 1fr 34px;font-size:12.5px}
+ .contact{flex-direction:column;align-items:flex-start;padding:24px}
+ .contact h2{font-size:20px}
+ .dhead{flex-direction:column}
+ .legend{gap:10px;font-size:11px;width:100%}
+ .ch.wr{flex-wrap:wrap}
+ .brand>span{display:none}
+}
+@media (max-width:520px){.s3{grid-column:span 6}.kpi .lab .ic{display:none}.kpi .foot span{display:none}.top .cta{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="#top"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="#fff"><rect x="1" y="8" width="3" height="7" rx="1"/><rect x="6.5" y="4" width="3" height="11" rx="1"/><rect x="12" y="1" width="3" height="14" rx="1"/></svg></i><span>GROWTH BOARD<small>홍길동 성과 리포트</small></span></a>
+    <div>
+      <div class="nav-t">MENU</div>
+      <nav class="nav" id="nav">
+        <a href="#top" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>개요</a>
+        <a href="#campaigns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>캠페인</a>
+        <a href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>소개</a>
+        <a href="#skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>역량</a>
+        <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>연락하기</a>
+      </nav>
+    </div>
+    <div class="sec2">
+      <div class="nav-t">데이터 소스</div>
+      <div class="src">
+        <div><b style="background:#6366f1"></b>검색 광고<em>연결됨</em></div>
+        <div><b style="background:#0ea5b7"></b>SNS 피드 광고<em>연결됨</em></div>
+        <div><b style="background:#f59e0b"></b>동영상 광고<em>연결됨</em></div>
+        <div><b style="background:#ec4899"></b>CRM · 메시지<em>연결됨</em></div>
+      </div>
+    </div>
+    <div class="me"><div class="av">HG</div><div><p>홍길동</p><span>퍼포먼스 마케터 · 7년</span></div></div>
+  </aside>
+
+  <main id="top">
+    <div class="top">
+      <div class="crumb">워크스페이스 / 홍길동 / <b>커리어 성과 리포트</b></div>
+      <div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>캠페인, 지표 검색</div>
+      <span class="pill rng"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>2019.03 – 2026.11</span>
+      <span class="pill"><span class="live"></span>실시간</span>
+      <a class="cta" href="mailto:hong.gildong@example.com">연락하기</a>
+    </div>
+
+    <section class="head">
+      <div>
+        <h1>숫자로 설명하는 퍼포먼스 마케터, <span>홍길동</span></h1>
+        <p>7년 동안 검색·SNS·동영상 광고를 운영하며 예산을 성과가 나는 곳으로 옮겨 왔습니다. 아래 캠페인을 누르면 당시의 지표와 그래프를 볼 수 있습니다.</p>
+      </div>
+      <div class="ticker"><small>이번 달 관리 중인 광고 노출</small><b id="tick">0</b></div>
+    </section>
+
+    <div class="grid">
+      <div class="card kpi s3" style="animation-delay:.05s">
+        <div class="lab"><span class="ic" style="background:#eef0ff;color:#4f46e5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span>누적 운영 광고비</div>
+        <div class="val"><span class="cu" data-to="48" data-dec="0">0</span><u>억 원</u></div>
+        <div class="foot"><em class="delta">7년 누적</em><svg class="spark" viewBox="0 0 84 28"><polyline fill="none" stroke="#4f46e5" stroke-width="2" points="0,24 12,22 24,20 36,17 48,15 60,10 72,7 84,3"/></svg></div>
+      </div>
+      <div class="card kpi s3" style="animation-delay:.12s">
+        <div class="lab"><span class="ic" style="background:#e6f7f0;color:#0f9f6e"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/></svg></span>평균 ROAS</div>
+        <div class="val"><span class="cu" data-to="412" data-dec="0">0</span><u>%</u></div>
+        <div class="foot"><em class="delta">▲ 목표 300% 초과</em><span></span></div>
+      </div>
+      <div class="card kpi s3" style="animation-delay:.19s">
+        <div class="lab"><span class="ic" style="background:#e7f6f9;color:#0ea5b7"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 12H4M12 4l-8 8 8 8"/></svg></span>평균 고객 획득 비용 절감</div>
+        <div class="val"><span class="cu" data-to="35" data-dec="0">0</span><u>%</u></div>
+        <div class="foot"><em class="delta">▼ CAC 개선</em><svg class="spark" viewBox="0 0 84 28"><polyline fill="none" stroke="#0ea5b7" stroke-width="2" points="0,4 12,6 24,9 36,10 48,14 60,17 72,21 84,24"/></svg></div>
+      </div>
+      <div class="card kpi s3" style="animation-delay:.26s">
+        <div class="lab"><span class="ic" style="background:#fdf2e3;color:#d97706"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16v4H4zM4 12h10v8H4zM18 12h2v8h-2z"/></svg></span>운영한 캠페인</div>
+        <div class="val"><span class="cu" data-to="320" data-dec="0">0</span><u>개+</u></div>
+        <div class="foot"><em class="delta">A/B 테스트 900회+</em><span></span></div>
+      </div>
+
+      <div class="card s4" id="campaigns" style="animation-delay:.3s">
+        <div class="ch"><h2>대표 캠페인</h2><small>4개</small></div>
+        <div class="camps" id="camps"></div>
+        <div class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11V5a2 2 0 014 0v6m0-2a2 2 0 014 0v2m0 0a2 2 0 014 0v4a6 6 0 01-6 6h-2a6 6 0 01-5-2.7L5 15a2 2 0 013-2.6l1 1.1"/></svg>캠페인을 누르면 그래프와 성과가 바뀝니다</div>
+      </div>
+
+      <div class="card s8" style="animation-delay:.36s">
+        <div class="ch wr"><div><h2 id="lnTitle">주간 ROAS 추이</h2><small id="lnSub"></small></div><div class="legend"><span><i style="background:#4f46e5"></i>캠페인 적용 후</span><span><i class="d"></i>적용 전 기준선</span></div></div>
+        <div class="chartwrap" id="lnWrap"><svg id="ln" viewBox="0 0 680 290"></svg><div class="tip" id="tip"></div></div>
+      </div>
+
+      <div class="card s4" style="animation-delay:.42s">
+        <div class="ch"><h2>채널별 전환 기여</h2><small id="barSub">단위 %</small></div>
+        <div class="chartwrap"><svg id="bar" viewBox="0 0 360 250"></svg></div>
+      </div>
+
+      <div class="card s8" style="animation-delay:.48s">
+        <div class="swap" id="detail"></div>
+      </div>
+
+      <div class="card s6" id="about" style="animation-delay:.54s">
+        <div class="ch"><h2>소개</h2><span class="tag">About</span></div>
+        <div class="about">
+          <div class="av">HG</div>
+          <div>
+            <h3>홍길동<small>퍼포먼스 마케터 · 경력 7년</small></h3>
+            <p>광고는 결국 돈을 어디에 쓰느냐의 문제라고 생각합니다. 매주 채널별 성과를 쪼개 보고, 효율이 떨어지는 곳의 예산을 덜어 잘되는 곳에 옮깁니다. 구독 앱, 이커머스, 신규 브랜드까지 서로 다른 구조의 사업에서 획득 비용을 낮추고 매출을 키운 경험이 있습니다.</p>
+            <div class="facts">
+              <div><span>현재</span><b>가나다테크</b></div>
+              <div><span>주력 분야</span><b>앱 · 구독 그로스</b></div>
+              <div><span>일하는 방식</span><b>주간 실험 리뷰</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card s6" id="skills" style="animation-delay:.6s">
+        <div class="ch"><h2>역량 지표</h2><small>스스로 매긴 숙련도</small></div>
+        <div class="sk" id="sk"></div>
+        <div class="chips"><span>매체 입찰 전략</span><span>퍼널 분석</span><span>코호트 리텐션</span><span>SQL</span><span>대시보드 설계</span><span>소재 A/B 테스트</span><span>CRM 자동화</span><span>예산 시뮬레이션</span></div>
+      </div>
+
+      <div class="card contact s12" id="contact" style="animation-delay:.66s">
+        <div>
+          <h2>다음 캠페인의 숫자를 함께 만들어 보고 싶다면</h2>
+          <p>예산 규모와 목표 지표를 알려 주시면, 첫 미팅에서 바로 볼 수 있는 진단표를 준비해 가겠습니다.</p>
+          <div class="mail">hong.gildong@example.com</div>
+        </div>
+        <a class="btn" href="mailto:hong.gildong@example.com">메일 보내기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const C=[
+ {co:'가나다테크',nm:'구독 전환 퍼널 재설계',pd:'2024.03 – 2024.12',role:'퍼포먼스 마케팅 리드',st:'진행 중',
+  head:'ROAS',headSub:'적용 전 대비',headVal:'460%',
+  metric:'주간 ROAS',unit:'%',x:['W1','W2','W3','W4','W5','W6','W7','W8','W9','W10','W11','W12'],
+  base:[182,178,185,180,176,184,181,179,183,180,182,178],
+  act:[184,196,231,262,248,301,338,355,392,418,441,460],
+  bar:[['검색',34],['SNS 피드',27],['동영상',14],['리타겟팅',16],['CRM',9]],
+  minis:[['ROAS',460,'%',0],['CAC 절감',38,'%',0],['결제 전환율',5.4,'%',1],['월 운영 예산',1.8,'억',1]],
+  p:'무료 체험 가입은 많았지만 유료 전환이 2%대에 머물렀고, 광고 예산이 가입 수만 보고 배분되고 있었습니다.',
+  r:'최적화 목표를 가입에서 결제로 바꾸고, 체험 3일·7일차 이탈 고객에게 맞춤 소재와 메시지를 붙였습니다. 매주 채널별 예산을 다시 나눴습니다.',
+  o:'12주 만에 ROAS가 182%에서 460%로 올랐고, 결제 전환율은 3.1%에서 5.4%로, 고객 획득 비용은 38% 낮아졌습니다.'},
+ {co:'가나다테크',nm:'앱 설치 캠페인 자동화',pd:'2023.01 – 2023.12',role:'퍼포먼스 마케터',st:'완료',
+  head:'설치당 비용',headSub:'',headVal:'-41%',
+  metric:'월별 설치당 비용(CPI)',unit:'원',x:['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+  base:[4200,4260,4180,4310,4250,4220,4280,4300,4240,4270,4230,4260],
+  act:[4180,4020,3760,3540,3380,3210,3050,2920,2810,2700,2640,2480],
+  bar:[['검색',18],['SNS 피드',36],['동영상',29],['리타겟팅',11],['CRM',6]],
+  minis:[['CPI 절감',41,'%',0],['월 설치',12,'만 건',0],['7일 잔존율',9,'%p↑',0],['자동 생성 소재',1200,'개',0]],
+  p:'소재를 사람이 하나씩 만들고 교체하다 보니 피로도가 빨리 쌓였고, 설치당 비용이 4천 원대에서 내려오지 않았습니다.',
+  r:'소재 요소(문구·화면·색상)를 조합해 자동으로 만드는 규칙을 짜고, 성과 하위 20% 소재는 매일 자동으로 끄도록 운영 방식을 바꿨습니다.',
+  o:'설치당 비용이 4,200원에서 2,480원으로 41% 줄었고, 월 설치 12만 건을 유지하면서 7일 잔존율도 9%p 올랐습니다.'},
+ {co:'라마바컴퍼니',nm:'시즌 프로모션 통합 운영',pd:'2021.04 – 2022.12',role:'그로스 마케터',st:'완료',
+  head:'시즌 매출',headSub:'',headVal:'2.3배',
+  metric:'프로모션 기간 일 매출',unit:'백만 원',x:['D-7','D-6','D-5','D-4','D-3','D-2','D-1','D-DAY','D+1','D+2','D+3','D+4'],
+  base:[38,40,41,43,45,48,52,71,58,49,44,41],
+  act:[42,47,55,63,74,88,104,162,131,98,81,72],
+  bar:[['검색',29],['SNS 피드',22],['동영상',9],['리타겟팅',24],['CRM',16]],
+  minis:[['시즌 매출',2.3,'배',1],['ROAS',380,'%',0],['신규 구매자',4.2,'만 명',1],['재구매율',12,'%p↑',0]],
+  p:'시즌 행사 때마다 채널별 담당자가 따로 광고를 집행해 같은 고객에게 중복 노출되고, 예산이 행사 당일에만 몰렸습니다.',
+  r:'행사 2주 전부터 사전 알림 신청자를 모으고, 채널 간 노출 빈도를 하나의 표로 관리했습니다. 당일에는 재고와 연동해 품절 상품 광고를 바로 껐습니다.',
+  o:'행사 기간 매출이 직전 시즌의 2.3배가 됐고, ROAS 380%를 기록했습니다. 신규 구매자 4.2만 명 중 상당수가 다음 시즌에도 다시 구매했습니다.'},
+ {co:'사아자스튜디오',nm:'신규 브랜드 런칭',pd:'2019.03 – 2021.03',role:'디지털 마케터',st:'완료',
+  head:'가입 단가',headSub:'',headVal:'-48%',
+  metric:'월별 신규 회원 수',unit:'명',x:['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+  base:[800,900,950,1000,1050,1100,1150,1180,1200,1240,1260,1300],
+  act:[820,1400,2600,3900,4800,5600,6100,6900,7400,8100,8700,9300],
+  bar:[['검색',21],['SNS 피드',38],['동영상',17],['리타겟팅',8],['CRM',16]],
+  minis:[['가입 단가 절감',48,'%',0],['첫해 신규 회원',5,'만 명',0],['브랜드 검색량',6,'배',0],['제작 콘텐츠',220,'개',0]],
+  p:'인지도가 전혀 없는 신생 브랜드였고, 첫 분기 예산은 작았습니다. 어떤 메시지가 통하는지도 알 수 없는 상태였습니다.',
+  r:'적은 예산을 메시지 12개에 나눠 2주 단위로 테스트하고, 반응이 좋은 메시지만 남겨 예산을 키웠습니다. 후기 콘텐츠를 광고 소재로 다시 활용했습니다.',
+  o:'회원 1명을 모으는 비용이 9,800원에서 5,100원으로 48% 줄었고, 첫해 신규 회원 5만 명, 브랜드 검색량 6배 성장을 만들었습니다.'}
+];
+const $=s=>document.querySelector(s);
+const fmt=(v,d=0)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function countUp(el,to,dec=0,dur=1400,delay=0){
+  const t0=performance.now()+delay;
+  const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/dur));const e=1-Math.pow(1-k,3);el.textContent=fmt(to*e,dec);if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+// KPI count-up
+document.querySelectorAll('.cu').forEach((el,i)=>countUp(el,+el.dataset.to,+el.dataset.dec,1500,250+i*120));
+// ticker
+let tk=1284000;const tEl=$('#tick');countUp(tEl,tk,0,1600,200);
+setTimeout(()=>setInterval(()=>{tk+=Math.floor(80+Math.random()*420);tEl.textContent=fmt(tk)},700),1900);
+
+// campaign list
+const camps=$('#camps');
+C.forEach((c,i)=>{
+  const b=document.createElement('button');b.className='camp';b.dataset.i=i;
+  b.innerHTML=`<span class="co">${c.co} · ${c.pd}</span><span class="nm">${c.nm}</span><span class="rs"><b>${c.headVal}</b><span>${c.head}</span></span>`;
+  b.onclick=()=>select(i,true);camps.appendChild(b);
+});
+
+// smooth path
+function path(pts){let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];d+=` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}return d}
+function nice(max){const p=Math.pow(10,Math.floor(Math.log10(max)));const n=max/p;const s=n<=2?2:n<=5?5:10;return s*p}
+let W=680,H=290;const L=46,R=14,T=14,B=32;
+let cur=-1,ptsCache=[];
+function drawLine(c){
+  const svg=$('#ln');svg.classList.remove('drawn');const sm=$('#lnWrap').clientWidth<560;W=sm?360:680;H=sm?250:290;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const all=[...c.base,...c.act];const mx=nice(Math.max(...all)*1.08);const mn=0;
+  const X=i=>L+i*(W-L-R)/(c.x.length-1),Y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
+  let g='<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f46e5" stop-opacity=".22"/><stop offset="1" stop-color="#4f46e5" stop-opacity="0"/></linearGradient></defs><g class="axis">';
+  for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4,y=Y(v);g+=`<line class="grid-l" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text x="${L-10}" y="${y+4}" text-anchor="end">${fmt(v)}</text>`}
+  c.x.forEach((l,i)=>{if(W<500&&i%2)return;g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${l}</text>`});
+  g+='</g>';
+  const pa=c.act.map((v,i)=>[X(i),Y(v)]),pb=c.base.map((v,i)=>[X(i),Y(v)]);ptsCache=pa;
+  const dA=path(pa);
+  g+=`<path class="area" d="${dA} L${X(c.x.length-1)},${Y(mn)} L${X(0)},${Y(mn)} Z" fill="url(#ag)"/>`;
+  g+=`<path class="ln-b" id="pb" d="${path(pb)}"/><path class="ln" id="pa" d="${dA}"/>`;
+  g+=`<line class="vline" id="vl" x1="0" x2="0" y1="${T}" y2="${H-B}"/>`;
+  pa.forEach((p,i)=>g+=`<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="${i===pa.length-1?5:3.5}" style="transition-delay:${(.9+i*.06).toFixed(2)}s"/>`);
+  svg.innerHTML=g;
+  ['#pa','#pb'].forEach((s,j)=>{const p=svg.querySelector(s);const len=p.getTotalLength();p.style.strokeDasharray=j?'5 5':len;if(!j){p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.5s cubic-bezier(.4,.1,.2,1)';p.style.strokeDashoffset=0}else{p.style.opacity=0;p.style.transition='opacity .6s .2s';requestAnimationFrame(()=>p.style.opacity=1)}});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.add('drawn')));
+  $('#lnTitle').textContent=c.metric;$('#lnSub').textContent=`${c.co} · ${c.nm} · 단위 ${c.unit}`;
+}
+// tooltip
+const wrap=$('#lnWrap'),tip=$('#tip');
+wrap.addEventListener('mousemove',e=>{
+  if(cur<0)return;const r=wrap.getBoundingClientRect();const sx=(e.clientX-r.left)*W/r.width;
+  let i=0,dm=1e9;ptsCache.forEach((p,k)=>{const d=Math.abs(p[0]-sx);if(d<dm){dm=d;i=k}});
+  const c=C[cur],p=ptsCache[i];const vl=$('#vl');vl.setAttribute('x1',p[0]);vl.setAttribute('x2',p[0]);vl.style.opacity=1;
+  tip.style.left=p[0]*r.width/W+'px';tip.style.top=p[1]*r.width/W+'px';tip.style.opacity=1;
+  tip.innerHTML=`${c.x[i]}<br><b>${fmt(c.act[i])}${c.unit==='%'?'%':' '+c.unit}</b> <span style="color:#98a1b3">기준 ${fmt(c.base[i])}</span>`;
+});
+wrap.addEventListener('mouseleave',()=>{tip.style.opacity=0;const vl=$('#vl');if(vl)vl.style.opacity=0});
+
+function drawBar(c){
+  const svg=$('#bar'),w=360,h=250,l=8,r=8,t=26,b=34;const n=c.bar.length;const bw=(w-l-r)/n;const mx=40;
+  const colors=['#4f46e5','#0ea5b7','#f59e0b','#8b5cf6','#ec4899'];
+  let g=`<line x1="${l}" x2="${w-r}" y1="${h-b}" y2="${h-b}" stroke="#e5e8f0"/>`;
+  const top=Math.max(...c.bar.map(x=>x[1]));
+  c.bar.forEach(([nm,v],i)=>{const bh=(h-t-b)*v/mx,x=l+i*bw+bw*.2,y=h-b-bh,ww=bw*.6;
+    g+=`<rect x="${l+i*bw+bw*.2}" y="${t}" width="${ww}" height="${h-t-b}" rx="8" fill="#f3f5fa"/>`;
+    g+=`<rect class="bar" x="${x}" y="${y}" width="${ww}" height="${bh}" rx="8" fill="${colors[i]}" ${v===top?'':'fill-opacity=".85"'} style="animation-delay:${.15+i*.09}s"/>`;
+    g+=`<text class="bar-v" x="${x+ww/2}" y="${y-8}" text-anchor="middle" style="animation-delay:${.7+i*.09}s">${v}%</text>`;
+    g+=`<text class="bar-l" x="${x+ww/2}" y="${h-12}" text-anchor="middle">${nm}</text>`;});
+  svg.innerHTML=g;
+}
+function drawDetail(c){
+  const d=$('#detail');
+  d.innerHTML=`<div class="dhead"><div><h3>${c.nm}</h3><p>${c.co} · ${c.role} · ${c.pd}</p></div><span class="tag">${c.st}</span></div>
+  <div class="minis">${c.minis.map(m=>`<div class="mini"><span>${m[0]}</span><b><span class="mc" data-to="${m[1]}" data-dec="${m[3]}">0</span>${m[2]}</b></div>`).join('')}</div>
+  <div class="prr"><div><h4>문제</h4><p>${c.p}</p></div><div><h4>실행</h4><p>${c.r}</p></div><div><h4>결과</h4><p>${c.o}</p></div></div>`;
+  d.querySelectorAll('.mc').forEach((el,i)=>countUp(el,+el.dataset.to,+el.dataset.dec,1100,100+i*80));
+}
+function select(i,user){
+  if(i===cur)return;cur=i;
+  document.querySelectorAll('.camp').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  const c=C[i];drawLine(c);drawBar(c);
+  const d=$('#detail');
+  if(user){d.classList.add('out');setTimeout(()=>{drawDetail(c);d.classList.remove('out')},200)}else drawDetail(c);
+}
+// skills
+const SK=[['매체 운영·입찰',95],['데이터 분석(SQL)',85],['퍼널·코호트 분석',90],['소재 기획·테스트',80],['CRM 자동화',75]];
+$('#sk').innerHTML=SK.map(s=>`<div class="sk-r"><span>${s[0]}</span><div class="tr"><i data-w="${s[1]}"></i></div><em>${s[1]}</em></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.tr i').forEach((x,k)=>setTimeout(()=>x.style.width=x.dataset.w+'%',k*90));io.unobserve(e.target)}}),{threshold:.3});
+io.observe($('#skills'));
+// nav active
+const links=[...document.querySelectorAll('#nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<160)k=i});if(innerHeight+scrollY>=document.body.scrollHeight-4)k=links.length-1;links.forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true});
+let rw=innerWidth;addEventListener('resize',()=>{if((rw<600)!==(innerWidth<600)&&cur>=0){rw=innerWidth;const c=C[cur];drawLine(c)}});
+setTimeout(()=>select(0,false),350);
+</script>
+<a href="../../" style="position:fixed;left:14px;bottom:14px;z-index:99999;background:#111;color:#fff;font:700 12px/1 Pretendard,system-ui,sans-serif;padding:10px 14px;border-radius:99px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3)">DEMO · 가상 인물 홍길동 · FOLIOFIT로 돌아가기</a>
+</body>
+</html>
