@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FOLIOFIT · 이력서 한 장으로 만드는 나만의 포트폴리오 사이트</title>
+<meta name="description" content="컨셉을 고르고, 이력서(PDF·워드)를 올리면 AI가 나만의 인터랙티브 포트폴리오 사이트를 만들어 드립니다. 수정 2회 포함.">
+<meta property="og:title" content="FOLIOFIT · 이력서 한 장이면, 포트폴리오 사이트가 됩니다">
+<meta property="og:description" content="컨셉 선택 → 이력서 첨부 → 강점 한 줄. 나머지는 AI가 만듭니다.">
+<meta property="og:image" content="thumbs/v7.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#111216;--bg:#f7f6f2;--card:#fff;--line:#e7e5de;--acc:#4f46e5;--acc2:#7c74ff;--soft:#eeedff;--mut:#6b6a73;--ok:#16a34a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea{font:inherit;color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+/* top */
+.tb{position:sticky;top:0;z-index:50;background:rgba(247,246,242,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tb .w{height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:400 20px 'Archivo Black';letter-spacing:.02em;text-decoration:none}.logo b{color:var(--acc);font-weight:400}
+.tb nav{display:flex;gap:4px;align-items:center}
+.tb nav a{text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:99px;color:#3b3a42}
+.tb nav a:hover{background:#ecebe5}
+.tb nav a.cta{background:var(--ink);color:#fff}
+/* hero */
+.hero{padding:80px 0 40px;overflow:hidden}
+.hero .ey{display:inline-flex;gap:8px;align-items:center;font:700 12px 'JetBrains Mono';letter-spacing:.14em;color:var(--acc);background:var(--soft);padding:7px 12px;border-radius:99px}
+.hero h1{font:900 clamp(36px,5.6vw,76px)/1.1 Pretendard;letter-spacing:-.035em;margin-top:22px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),#c026d3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:clamp(16px,1.5vw,19px);color:#45444c;margin-top:20px;max-width:680px;line-height:1.7}
+.hero .btns{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 24px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;transition:.2s}
+.btn.p{background:var(--acc);color:#fff;box-shadow:0 10px 30px rgba(79,70,229,.3)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(79,70,229,.38)}
+.btn.g{background:#fff;border:1px solid var(--line)}
+.steps3{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
+.steps3 div{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:700;font-size:14.5px}
+.steps3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 12px 'JetBrains Mono'}
+.steps3 small{display:block;font-weight:500;color:var(--mut);font-size:12.5px}
+.marq{margin-top:56px;display:grid;gap:14px;transform:rotate(-2deg);width:120%;margin-left:-10%}
+.marq .row{display:flex;gap:14px;width:max-content;animation:mq 60s linear infinite}
+.marq .row.r2{animation-direction:reverse;animation-duration:70s}
+.marq img{width:300px;aspect-ratio:16/10;object-fit:cover;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.12);border:1px solid rgba(0,0,0,.06)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+.sec{padding:90px 0}
+.k{font:700 12px 'JetBrains Mono';letter-spacing:.2em;color:var(--acc)}
+.sec h2{font:900 clamp(28px,3.4vw,44px)/1.2 Pretendard;letter-spacing:-.03em;margin-top:10px}
+.lead{color:#4b4a52;font-size:16px;line-height:1.75;margin-top:12px;max-width:760px}
+/* order flow */
+.flow{display:grid;grid-template-columns:1fr 330px;gap:30px;margin-top:36px;align-items:start}
+.stepbar{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.stepbar button{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px;color:#77767e}
+.stepbar button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#e6e5ee;display:grid;place-items:center;font:700 11px 'JetBrains Mono'}
+.stepbar button.on{color:var(--ink);border-color:var(--ink)}
+.stepbar button.on i{background:var(--ink);color:#fff}
+.stepbar button.done i{background:var(--ok);color:#fff}
+.pane{display:none}.pane.on{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{padding:8px 13px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:13px;color:#55545c}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:2px solid transparent;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 6px 20px rgba(20,20,40,.05);transition:.2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(20,20,40,.12)}
+.card.sel{border-color:var(--acc);box-shadow:0 0 0 4px rgba(79,70,229,.15),0 16px 40px rgba(79,70,229,.18)}
+.card .th{position:relative;aspect-ratio:16/10;overflow:hidden;background:#ddd;cursor:pointer}
+.card .th img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .th img{transform:scale(1.05)}
+.card .no{position:absolute;left:12px;top:12px;font:700 11px 'JetBrains Mono';background:rgba(17,18,22,.85);color:#fff;padding:5px 9px;border-radius:99px;letter-spacing:.08em}
+.card .ck{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:none;place-items:center;font-weight:900}
+.card.sel .ck{display:grid}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font:800 18px Pretendard;letter-spacing:-.01em}
+.card h3 small{font:700 11px 'JetBrains Mono';color:var(--mut);letter-spacing:.1em;margin-left:6px}
+.card p{font-size:14px;color:#55545c;line-height:1.6;flex:1}
+.card .tg{display:flex;gap:5px;flex-wrap:wrap}
+.card .tg span{font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:6px;background:#f2f1ec;color:#5b5a62}
+.card .ac{display:flex;gap:8px;margin-top:6px}
+.card .ac a,.card .ac button{flex:1;text-align:center;padding:11px 10px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none}
+.card .ac a{background:#f2f1ec}
+.card .ac button{background:var(--ink);color:#fff}
+.card.sel .ac button{background:var(--acc)}
+.box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+.drop{border:2px dashed #cfcde0;border-radius:18px;padding:38px 20px;text-align:center;background:#fbfbff;cursor:pointer;transition:.2s}
+.drop.over,.drop:hover{border-color:var(--acc);background:var(--soft)}
+.drop b{display:block;font-size:18px;margin-top:10px}
+.drop small{display:block;color:var(--mut);margin-top:6px}
+.drop .ic{font-size:34px}
+.file{display:none;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:14px;background:#f3fbf5;border:1px solid #cdeed6}
+.file.on{display:flex}
+.file b{flex:1;font-size:14.5px;word-break:break-all}
+.file button{font-weight:700;color:var(--mut);font-size:13px}
+.parsed{margin-top:12px;font-size:12.5px;color:#55545c;background:#f7f7f4;border-radius:12px;padding:12px 14px;max-height:120px;overflow:auto;white-space:pre-wrap;display:none}
+.parsed.on{display:block}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.fl label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px}
+.fl label em{font-style:normal;color:#e11d48}
+.fl input,.fl textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #dad8d0;background:#fff;outline:none;transition:.15s}
+.fl input:focus,.fl textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(79,70,229,.12)}
+.fl textarea{min-height:170px;resize:vertical;line-height:1.65}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;color:#3f3e46}
+.chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--acc)}
+.ideas{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+.ideas button{font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:99px;background:var(--soft);color:var(--acc)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.err{color:#e11d48;font-weight:700;font-size:14px;margin-top:12px;min-height:20px}
+.priv{font-size:12.5px;color:#6b6a73;background:#f7f7f4;border-radius:12px;padding:12px 14px;margin-top:10px;line-height:1.7}
+/* summary */
+.sum{position:sticky;top:84px;background:var(--ink);color:#fff;border-radius:22px;padding:22px;overflow:hidden}
+.sum h4{font:700 12px 'JetBrains Mono';letter-spacing:.18em;color:#a5a2ff}
+.sum .sel-th{margin-top:14px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#2a2b33;display:grid;place-items:center;color:#8d8c96;font-size:13px}
+.sum .sel-th img{width:100%;height:100%;object-fit:cover}
+.sum ul{list-style:none;margin-top:16px;display:grid;gap:10px}
+.sum li{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px dashed #3a3b44;padding-bottom:10px}
+.sum li span:first-child{color:#a9a8b2}
+.sum li span:last-child{font-weight:700;text-align:right;max-width:60%;word-break:break-all}
+.sum .inc{margin-top:16px;font-size:12.5px;color:#c9c8d2;line-height:1.7}
+.sum .inc b{color:#fff}
+/* done */
+.done{display:none;text-align:center;padding:40px 20px}
+.done.on{display:block;animation:fade .4s}
+.done .big{font-size:56px}
+.done h3{font:900 30px Pretendard;margin-top:10px}
+.done .id{display:inline-block;margin-top:16px;font:700 22px 'JetBrains Mono';background:var(--soft);color:var(--acc);padding:10px 18px;border-radius:12px;letter-spacing:.06em}
+.done p{color:#4b4a52;margin-top:14px;line-height:1.7}
+/* pricing */
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.pr .c{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.pr .c.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pr h3{font:800 18px Pretendard}
+.pr .pz{font:900 32px Pretendard;margin-top:10px;letter-spacing:-.02em}
+.pr .pz small{font-size:14px;font-weight:600;color:#9a99a3}
+.pr ul{list-style:none;margin-top:16px;display:grid;gap:9px;font-size:14.5px}
+.pr li::before{content:'✓';color:var(--acc2);font-weight:900;margin-right:8px}
+.pr .c:not(.main) li::before{color:var(--acc)}
+/* revise */
+.rv{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+.rv .st{background:#f7f7f4;border-radius:14px;padding:16px;margin-top:14px;display:none;font-size:14.5px;line-height:1.8}
+.rv .st.on{display:block}
+.pay{display:none;margin-top:12px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:14px;font-size:14px}
+.pay.on{display:block}
+/* faq */
+.faq{margin-top:26px;display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.faq summary{font-weight:800;cursor:pointer;font-size:16px}
+.faq p{color:#4b4a52;margin-top:10px;line-height:1.75;font-size:15px}
+footer{background:var(--ink);color:#a9a8b2;font-size:13px;line-height:1.8;padding:40px 0 50px;margin-top:40px}
+footer b{color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:13px 18px;border-radius:12px;font-weight:700;font-size:14px;z-index:99;transition:.3s}
+.toast.on{transform:translate(-50%,0)}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr}.sum{position:static}.pr{grid-template-columns:1fr}.rv{grid-template-columns:1fr}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.fg{grid-template-columns:1fr}.tb nav a:not(.cta){display:none}.box{padding:20px}.marq img{width:220px}.hero{padding-top:50px}}
+</style>
+</head>
+<body>
+<header class="tb"><div class="w"><a class="logo" href="#">FOLIO<b>FIT</b></a><nav><a href="#concepts">컨셉 보기</a><a href="#price">가격</a><a href="#revise">수정 요청</a><a href="#faq">자주 묻는 질문</a><a class="cta" href="#order">지금 만들기</a></nav></div></header>
+
+<section class="hero"><div class="w">
+ <span class="ey">● AI PORTFOLIO SITE BUILDER</span>
+ <h1>이력서 한 장이면,<br><em>나만의 포트폴리오 사이트</em>가 됩니다.</h1>
+ <p class="sub">마음에 드는 컨셉을 고르고, 이력서를 올리고, 강조하고 싶은 점만 적어 주세요. AI가 이력서를 읽고 사이트를 만들고, 마지막으로 사람이 꼼꼼히 검수합니다.</p>
+ <div class="btns"><a class="btn p" href="#order">컨셉 고르고 시작하기 →</a><a class="btn g" href="#concepts">데모 사이트 둘러보기</a></div>
+ <div class="steps3"><div><i>1</i><span>컨셉 선택<small>11가지 레퍼런스 중 고르기</small></span></div><div><i>2</i><span>이력서 첨부<small>PDF 또는 워드 파일</small></span></div><div><i>3</i><span>강점 적기 (선택)<small>꼭 보여주고 싶은 한 가지</small></span></div></div>
+</div>
+<div class="marq" id="marq"></div>
+</section>
+
+<section class="sec" id="order"><div class="w">
+ <div class="k">MAKE YOURS · 3 STEPS</div>
+ <h2 id="concepts">어떤 사이트로 만들까요?</h2>
+ <p class="lead">아래 카드는 모두 실제로 만든 사이트를 가상 인물 「홍길동」으로 바꾼 데모입니다. 「미리보기」로 직접 눌러 보고, 마음에 드는 컨셉을 고르세요.</p>
+ <div class="flow">
+  <div>
+   <div class="stepbar" id="stepbar"><button data-s="1" class="on"><i>1</i>컨셉 선택</button><button data-s="2"><i>2</i>이력서 첨부</button><button data-s="3"><i>3</i>강점 (선택)</button></div>
+
+   <div class="pane on" id="p1">
+    <div class="chips" id="flt"><button class="on" data-f="all">전체</button><button data-f="clean">깔끔·정석</button><button data-f="inter">인터랙티브</button><button data-f="cine">시네마틱</button><button data-f="sales">영업·MD</button><button data-f="plan">기획·디자인</button></div>
+    <div class="grid" id="grid"></div>
+    <div class="err" id="e1"></div>
+    <div class="nav2"><span></span><button class="btn p" id="to2">다음: 이력서 첨부 →</button></div>
+   </div>
+
+   <div class="pane" id="p2"><div class="box">
+    <div class="drop" id="drop"><div class="ic">📄</div><b>이력서 파일을 끌어다 놓거나 눌러서 선택하세요</b><small>PDF · DOCX · DOC / 10MB 이하 · 사람인·잡코리아에서 내려받은 PDF도 됩니다</small><input type="file" id="fileIn" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></div>
+    <div class="file" id="fileBox"><span>✅</span><b id="fileName"></b><button id="fileDel">삭제</button></div>
+    <div class="parsed" id="parsed"></div>
+    <div class="fg">
+     <div class="fl"><label>이름 <em>*</em></label><input id="fName" placeholder="홍길동" autocomplete="name"></div>
+     <div class="fl"><label>이메일 <em>*</em> <span style="font-weight:500;color:#8a8992">(완성 링크를 보내 드려요)</span></label><input id="fEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
+     <div class="fl"><label>연락처 (선택)</label><input id="fPhone" placeholder="010-0000-0000" autocomplete="tel"></div>
+     <div class="fl" style="display:flex;align-items:flex-end"><label class="chk" style="margin:0 0 12px"><input type="checkbox" id="fShow"> 사이트에 연락처를 공개할게요</label></div>
+    </div>
+    <input id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <div class="err" id="e2"></div>
+    <div class="nav2"><button class="btn g" data-go="1">← 이전</button><button class="btn p" id="to3">다음: 강점 적기 →</button></div>
+   </div></div>
+
+   <div class="pane" id="p3"><div class="box">
+    <div class="fl"><label>정말 강조하고 싶은 포인트나 나만의 강점이 있다면 적어 주세요 <span style="font-weight:500;color:#8a8992">(선택)</span></label>
+     <div class="ideas" id="ideas"><button>숫자로 보여줄 대표 성과</button><button>나만의 일하는 방식</button><button>지원하려는 직무·회사</button><button>꼭 넣고 싶은 프로젝트</button><button>빼고 싶은 내용</button></div>
+     <textarea id="fStr" placeholder="예) 3년 동안 신규 거래처 40곳을 직접 뚫었다는 점을 가장 크게 보여주고 싶어요. 지원 직무는 B2B 영업이고, 차분하고 신뢰감 있는 톤이면 좋겠어요."></textarea></div>
+    <label class="chk"><input type="checkbox" id="fAgree"> <span><b>[필수] 개인정보 수집·이용에 동의합니다.</b></span></label>
+    <div class="priv">수집 항목: 이름, 이메일, 연락처(선택), 이력서 파일과 그 안의 내용 · 이용 목적: 포트폴리오 사이트 제작, 완성 안내, 수정 요청 처리 · 보관 기간: 사이트 완성 후 90일이 지나면 원본 이력서 파일을 삭제합니다(완성된 사이트는 고객님이 삭제를 요청할 때까지 유지). 동의하지 않으면 제작을 진행할 수 없습니다.</div>
+    <div class="err" id="e3"></div>
+    <div class="nav2"><button class="btn g" data-go="2">← 이전</button><button class="btn p" id="submit">제작 요청하기 ✦</button></div>
+   </div></div>
+
+   <div class="done box" id="done"><div class="big">🎉</div><h3>제작 요청이 접수되었어요</h3><div class="id" id="doneId"></div><p>위 <b>주문번호</b>와 이메일로 진행 상황 확인과 수정 요청을 할 수 있어요.<br>접수 확인 메일을 보냈고, 사이트가 완성되면 같은 메일로 링크를 보내 드립니다.<br><span id="doneLead"></span></p><div class="btns" style="justify-content:center;display:flex;gap:10px;margin-top:22px"><a class="btn g" href="#revise">진행 상황 확인</a><button class="btn p" id="again">하나 더 만들기</button></div></div>
+  </div>
+
+  <aside class="sum" id="sum"><h4>MY ORDER</h4><div class="sel-th" id="sTh">컨셉을 골라 주세요</div>
+   <ul><li><span>컨셉</span><span id="sC">-</span></li><li><span>이력서</span><span id="sF">-</span></li><li><span>강점 메모</span><span id="sS">-</span></li><li><span>가격</span><span id="sP">-</span></li></ul>
+   <div class="inc">포함: <b>PC·모바일 대응</b> · <b>무료 호스팅 주소</b> · <b>수정 <span class="freeN">2</span>회</b><br>추가 수정은 1회당 <b class="extraP">-</b></div></aside>
+ </div>
+</div></section>
+
+<section class="sec" id="price" style="background:#fff"><div class="w">
+ <div class="k">PRICE</div><h2>가격은 단순하게</h2><p class="lead">기본 제작에 수정 <span class="freeN">2</span>회가 포함됩니다. 그 이후 수정만 회당 비용이 붙습니다.</p>
+ <div class="pr">
+  <div class="c main"><h3>기본 제작</h3><div class="pz" id="pBase">-</div><ul><li>11가지 컨셉 중 1개</li><li>이력서 기반 AI 제작 + 사람 검수</li><li>PC·모바일 반응형</li><li>무료 호스팅 주소 제공</li><li>수정 <span class="freeN">2</span>회 포함</li></ul></div>
+  <div class="c"><h3>추가 수정</h3><div class="pz" id="pExtra">-</div><ul><li>무료 수정 <span class="freeN">2</span>회 사용 후 적용</li><li>문구·사진·순서 변경</li><li>입금 확인 후 진행</li></ul></div>
+  <div class="c"><h3>옵션 (준비 중)</h3><div class="pz" style="font-size:22px">곧 열려요</div><ul><li>내 도메인 연결 (이름.com)</li><li>PDF 포트폴리오 함께 제작</li><li>영문 버전</li></ul></div>
+ </div>
+</div></section>
+
+<section class="sec" id="revise"><div class="w">
+ <div class="k">REVISION</div><h2>진행 확인 · 수정 요청</h2><p class="lead">주문번호와 이메일만 있으면 됩니다. 무료 수정 <span class="freeN">2</span>회를 다 쓰면 추가 수정은 회당 비용이 부과됩니다.</p>
+ <div class="rv">
+  <div class="box"><div class="fl"><label>주문번호</label><input id="rId" placeholder="FF-261202-AB12" style="text-transform:uppercase"></div><div class="fl" style="margin-top:12px"><label>이메일</label><input id="rEmail" type="email" placeholder="주문할 때 쓴 이메일"></div><button class="btn p" id="rCheck" style="margin-top:16px">진행 상황 확인</button><div class="st" id="rSt"></div><div class="err" id="rErr1"></div></div>
+  <div class="box"><div class="fl"><label>수정할 내용</label><textarea id="rReq" placeholder="예) 첫 화면 제목을 '○○○'로 바꿔 주세요. 두 번째 프로젝트 사진을 빼 주세요."></textarea></div>
+   <div class="pay" id="rPay"><b>무료 수정을 모두 사용했어요.</b><br>추가 수정은 1회당 <b class="extraP">-</b>입니다. 요청을 보내면 입금 안내 메일을 드리고, 입금이 확인되면 수정을 진행합니다.<label class="chk"><input type="checkbox" id="rAgree"> 추가 비용에 동의하고 요청합니다</label></div>
+   <button class="btn p" id="rSend" style="margin-top:14px">수정 요청 보내기</button><div class="err" id="rErr2"></div></div>
+ </div>
+</div></section>
+
+<section class="sec" id="faq" style="padding-top:20px"><div class="w">
+ <div class="k">FAQ</div><h2>자주 묻는 질문</h2>
+ <div class="faq">
+  <details><summary>얼마나 걸리나요?</summary><p id="fLead"></p></details>
+  <details><summary>AI가 다 만드나요? 이상하게 나오면 어떡하죠?</summary><p>AI가 이력서를 읽고 구성과 문구, 화면을 만듭니다. 그다음 사람이 사실과 다른 내용이나 어색한 문장이 없는지 검수한 뒤 보내 드립니다. 이력서에 없는 내용은 지어내지 않습니다. 완성본이 마음에 들지 않으면 수정 <span class="freeN">2</span>회까지 무료로 고쳐 드립니다.</p></details>
+  <details><summary>사이트 주소는 어떻게 되나요? 내 도메인도 되나요?</summary><p>기본으로 무료 호스팅 주소(github.io)로 공개됩니다. 개인 도메인(예: 이름.com) 연결은 옵션으로 준비하고 있습니다.</p></details>
+  <details><summary>내 이력서는 안전한가요?</summary><p>이력서 파일은 제작에만 쓰고, 사이트 완성 후 90일이 지나면 원본 파일을 삭제합니다. 사이트에 연락처를 넣을지는 직접 고를 수 있고, 완성된 사이트도 요청하시면 내려 드립니다.</p></details>
+  <details><summary>데모에 나온 브랜드 로고나 사진은 그대로 쓸 수 있나요?</summary><p>데모는 실제 제작 사례를 가상 인물 홍길동으로 바꿔 보여 드리는 예시입니다. 고객님 사이트에는 고객님 이력서와 직접 보내 주신 사진만 사용하고, 회사·브랜드 로고는 실제 협업·재직 이력을 나타내는 범위에서만 표시합니다.</p></details>
+  <details><summary>사진이나 작업물도 넣고 싶어요.</summary><p>접수 후 안내 메일에 회신으로 사진·작업물 파일을 보내 주시면 함께 넣어 드립니다.</p></details>
+ </div>
+</div></section>
+
+<footer><div class="w"><b>FOLIOFIT</b> (가칭) · 이력서 기반 포트폴리오 사이트 제작<br>문의 <a id="mail" href="#">-</a> · 사업자 정보는 등록 후 표시됩니다.<br>데모 사이트의 인물 「홍길동」은 가상 인물이며, 데모에 표시된 회사·브랜드명과 로고는 각 소유자의 상표로 실제 제작 사례의 구성 예시를 보여 주기 위해 사용했습니다.</div></footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script>
+/* ===== 설정 (가격·기간은 여기서 바꾸세요) ===== */
+var CONFIG={
+ api:'https://script.google.com/macros/s/AKfycbw3BmVeVo4Iy1xW7WFKijcud28Tlz3FRakFj-eYDOugh6qtCPfimaZCpWzTu9wgbkIgFw/exec',
+ basePrice:'오픈 가격 준비 중',   // 예: '49,000원'
+ extraPrice:'가격 준비 중',       // 예: '9,900원'
+ freeRev:2,
+ lead:'접수 후 영업일 기준 3~5일 안에 완성 링크를 보내 드립니다.',
+ contact:'smsmart91@gmail.com'
+};
+var C=[
+ {id:'v1',n:'쇼룸',en:'SHOWROOM',d:'제품이 진열대에 놓인 정석형 포트폴리오. 스크롤만 내려도 경력이 깔끔하게 정리됩니다.',t:['깔끔','스크롤형','모든 직무'],f:['clean','plan'],u:'demo/'},
+ {id:'v2',n:'트랜스포머',en:'TRANSFORMER',d:'로봇이 변신하며 등장하는 시네마틱 인트로. 첫 3초에 강하게 기억되고 싶을 때.',t:['시네마틱','강렬함','첫인상'],f:['cine','inter'],u:'demo/v2/'},
+ {id:'v3',n:'퍼즐',en:'PUZZLE',d:'작업 매트 위 퍼즐 조각을 맞추면 경력이 하나씩 열립니다. 기획·디자인 직무에 잘 어울려요.',t:['인터랙티브','기획','디자인'],f:['inter','plan'],u:'demo/v3/'},
+ {id:'v4',n:'기프트 박스',en:'GIFT BOX',d:'블랙 상자를 열면 성과가 하나씩 나오는 프리미엄 톤. 고급 브랜드·럭셔리 업계 추천.',t:['프리미엄','다크','언박싱'],f:['cine','plan'],u:'demo/v4/'},
+ {id:'v5',n:'에볼루션',en:'EVOLUTION',d:'진화하는 실루엣과 대장간 장면으로 성장 스토리를 보여 줍니다. 커리어 전환·연차 강조형.',t:['스토리','성장','연차'],f:['cine','inter'],u:'demo/v5/'},
+ {id:'v6',n:'로드스터 360°',en:'ROADSTER',d:'스포츠카 휠을 돌릴 때마다 경력이 바뀝니다. 모빌리티·테크·하드웨어 직무에 강력 추천.',t:['모빌리티','테크','다크'],f:['cine','inter'],u:'demo/v6/'},
+ {id:'v7',n:'자판기',en:'VENDING',d:'버튼을 누르면 캔이 떨어지고, 캔을 따면 경력이 쏟아집니다. 유쾌하고 기억에 남는 브랜딩.',t:['유쾌함','브랜딩','마케팅'],f:['inter','sales'],u:'demo/v7/'},
+ {id:'v8',n:'레트로 TV',en:'RETRO TV',d:'다이얼을 돌리면 채널마다 경력이 방송됩니다. 마케팅·미디어·콘텐츠 직무에 잘 맞아요.',t:['레트로','미디어','다이얼'],f:['inter','clean'],u:'demo/v8/'},
+ {id:'v9',n:'미니어처',en:'MINIATURE',d:'책상 위 미니 크루가 노트를 펼쳐 경력을 보여 줍니다. 디테일과 정성이 보이는 감성형.',t:['감성','디테일','미니어처'],f:['inter','plan'],u:'demo/v9/'},
+ {id:'jjk1',n:'성과 방송국',en:'SALES TV',d:'큰 숫자로 성과부터 보여 주는 TV형. 매출·실적이 확실한 영업·사업개발 직무 추천.',t:['영업','숫자 강조','TV'],f:['sales','clean'],u:'demo/jjk/'},
+ {id:'jjk2',n:'매장 매대',en:'STORE',d:'매장 문을 열고 들어가면 매대에 내가 판 상품이 진열됩니다. 상품을 누르면 경력이 나와요.',t:['영업','MD','유통'],f:['sales','inter'],u:'demo/jjk/v2/'}
+];
+var $=function(id){return document.getElementById(id)};
+var st={concept:null,file:null,text:''};
+// config into page
+document.querySelectorAll('.freeN').forEach(function(e){e.textContent=CONFIG.freeRev});
+document.querySelectorAll('.extraP').forEach(function(e){e.textContent=CONFIG.extraPrice});
+$('pBase').textContent=CONFIG.basePrice;$('pExtra').innerHTML=CONFIG.extraPrice+(/원/.test(CONFIG.extraPrice)?' <small>/ 1회</small>':'');
+$('sP').textContent=CONFIG.basePrice;$('fLead').textContent=CONFIG.lead+' 주문이 몰리면 조금 더 걸릴 수 있고, 그때는 메일로 먼저 알려 드립니다.';$('doneLead').textContent=CONFIG.lead;
+$('mail').textContent=CONFIG.contact;$('mail').href='mailto:'+CONFIG.contact;
+// marquee
+var ms=C.map(function(c){return '<img src="thumbs/'+c.id+'.jpg" alt="'+c.n+' 데모" loading="lazy">'}).join('');
+$('marq').innerHTML='<div class="row">'+ms+ms+'</div><div class="row r2">'+ms.split('</a>').join('')+ms+'</div>';
+// cards
+function cards(f){$('grid').innerHTML=C.filter(function(c){return f==='all'||c.f.indexOf(f)>=0}).map(function(c){var i=C.indexOf(c);return '<div class="card'+(st.concept===c.id?' sel':'')+'" data-id="'+c.id+'"><div class="th" data-pick="'+c.id+'"><img src="thumbs/'+c.id+'.jpg" alt="'+c.n+' 컨셉 미리보기" loading="lazy"><span class="no">'+String(i+1).padStart(2,'0')+' · '+c.en+'</span><span class="ck">✓</span></div><div class="bd"><h3>'+c.n+'<small>'+c.en+'</small></h3><p>'+c.d+'</p><div class="tg">'+c.t.map(function(x){return '<span>#'+x+'</span>'}).join('')+'</div><div class="ac"><a href="'+c.u+'" target="_blank" rel="noopener">미리보기 ↗</a><button data-pick="'+c.id+'">'+(st.concept===c.id?'✓ 선택됨':'이 컨셉으로')+'</button></div></div></div>'}).join('')}
+var curF='all';cards('all');
+$('flt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;curF=b.dataset.f;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});cards(curF)});
+$('grid').addEventListener('click',function(e){var p=e.target.closest('[data-pick]');if(!p)return;st.concept=p.dataset.pick;cards(curF);summary();toast('「'+C.find(function(c){return c.id===st.concept}).n+'」 컨셉을 골랐어요');$('e1').textContent=''});
+function summary(){var c=C.find(function(x){return x.id===st.concept});$('sTh').innerHTML=c?'<img src="thumbs/'+c.id+'.jpg" alt="">':'컨셉을 골라 주세요';$('sC').textContent=c?c.n:'-';$('sF').textContent=st.file?st.file.name:'-';var s=$('fStr').value.trim();$('sS').textContent=s?(s.length>24?s.slice(0,24)+'…':s):'-'}
+// steps
+var cur=1;
+function go(n){if(n>1&&!st.concept){$('e1').textContent='먼저 컨셉을 하나 골라 주세요.';n=1}
+ if(n>2&&!check2())n=2;
+ cur=n;['p1','p2','p3'].forEach(function(id,i){$(id).classList.toggle('on',i+1===n)});
+ document.querySelectorAll('#stepbar button').forEach(function(b){var s=+b.dataset.s;b.classList.toggle('on',s===n);b.classList.toggle('done',s<n)});
+ var y=$('stepbar').getBoundingClientRect().top+scrollY-90;if(Math.abs(scrollY-y)>200)scrollTo({top:y,behavior:'smooth'})}
+$('stepbar').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(+b.dataset.s)});
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(+b.dataset.go)}});
+$('to2').onclick=function(){go(2)};$('to3').onclick=function(){go(3)};
+function check2(){var m='';if(!st.file)m='이력서 파일을 올려 주세요.';else if(!$('fName').value.trim())m='이름을 적어 주세요.';else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('fEmail').value.trim()))m='이메일 주소를 확인해 주세요.';$('e2').textContent=m;return !m}
+// file
+var drop=$('drop'),fin=$('fileIn');
+drop.onclick=function(){fin.click()};
+['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files[0])setFile(e.dataTransfer.files[0])});
+fin.onchange=function(){if(fin.files[0])setFile(fin.files[0])};
+$('fileDel').onclick=function(){st.file=null;st.text='';fin.value='';$('fileBox').classList.remove('on');$('parsed').classList.remove('on');drop.style.display='';summary()};
+function setFile(f){var ok=/\.(pdf|docx?|)$/i.test(f.name)&&/\.(pdf|docx?)$/i.test(f.name);if(!ok){$('e2').textContent='PDF 또는 워드(.docx, .doc) 파일만 올릴 수 있어요.';return}
+ if(f.size>10*1024*1024){$('e2').textContent='10MB 이하 파일만 올릴 수 있어요.';return}
+ st.file=f;$('e2').textContent='';$('fileName').textContent=f.name+' · '+(f.size/1024/1024).toFixed(1)+'MB';$('fileBox').classList.add('on');drop.style.display='none';summary();
+ $('parsed').classList.add('on');$('parsed').textContent='이력서 내용을 읽는 중…';
+ extract(f).then(function(t){st.text=t;$('parsed').textContent=t?('읽은 내용 미리보기\n\n'+t.slice(0,600)+(t.length>600?' …':'')):'파일은 잘 받았어요. (이 파일은 브라우저에서 미리 읽을 수 없어 제작할 때 직접 확인합니다.)'}).catch(function(){st.text='';$('parsed').textContent='파일은 잘 받았어요. (미리보기를 만들 수 없는 형식이라 제작할 때 직접 확인합니다.)'})}
+function extract(f){
+ if(/\.pdf$/i.test(f.name)&&window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  return f.arrayBuffer().then(function(b){return pdfjsLib.getDocument({data:b}).promise}).then(function(pdf){var ps=[];for(var i=1;i<=Math.min(pdf.numPages,15);i++)ps.push(pdf.getPage(i).then(function(p){return p.getTextContent()}).then(function(tc){return tc.items.map(function(x){return x.str}).join(' ')}));return Promise.all(ps)}).then(function(a){return a.join('\n').replace(/\s+\n/g,'\n').trim()})}
+ if(/\.docx$/i.test(f.name)&&window.mammoth){return f.arrayBuffer().then(function(b){return mammoth.extractRawText({arrayBuffer:b})}).then(function(r){return r.value.trim()})}
+ return Promise.resolve('')}
+// ideas
+$('ideas').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var ta=$('fStr');ta.value=(ta.value?ta.value.replace(/\s*$/,'')+'\n':'')+'· '+b.textContent+': ';ta.focus();summary()});
+$('fStr').addEventListener('input',summary);
+// submit
+function b64(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=rej;r.readAsDataURL(f)})}
+function api(o){return fetch(CONFIG.api,{method:'POST',body:JSON.stringify(o)}).then(function(r){return r.json()})}
+$('submit').onclick=function(){var btn=this;if(!st.concept){go(1);return}if(!check2()){go(2);return}
+ if(!$('fAgree').checked){$('e3').textContent='개인정보 수집·이용에 동의해 주세요.';return}
+ $('e3').textContent='';btn.disabled=true;btn.innerHTML='<span class="spin"></span> 접수 중…';
+ var c=C.find(function(x){return x.id===st.concept});
+ b64(st.file).then(function(data){return api({type:'order',hp:$('hp').value,concept:c.n+' ('+c.id+')',name:$('fName').value.trim(),email:$('fEmail').value.trim(),phone:$('fPhone').value.trim(),showPhone:$('fShow').checked,strength:$('fStr').value.trim(),text:st.text.slice(0,4000),file:{name:st.file.name,type:st.file.type,data:data}})})
+ .then(function(r){if(!r.ok)throw new Error(r.error||'접수 실패');$('doneId').textContent=r.id;$('rId').value=r.id;$('rEmail').value=$('fEmail').value.trim();['p1','p2','p3'].forEach(function(id){$(id).classList.remove('on')});$('stepbar').style.display='none';$('done').classList.add('on');scrollTo({top:$('order').offsetTop-70,behavior:'smooth'})})
+ .catch(function(err){$('e3').textContent='접수 중 문제가 생겼어요: '+err.message+' 잠시 후 다시 시도하거나 '+CONFIG.contact+' 로 연락 주세요.'})
+ .finally(function(){btn.disabled=false;btn.textContent='제작 요청하기 ✦'})};
+$('again').onclick=function(){location.hash='';location.reload()};
+// revise
+$('rCheck').onclick=function(){var b=this;$('rErr1').textContent='';b.disabled=true;
+ api({type:'status',id:$('rId').value.trim(),email:$('rEmail').value.trim()}).then(function(r){if(!r.ok)throw new Error(r.error);
+  $('rSt').innerHTML='주문번호 <b>'+r.id+'</b><br>상태: <b>'+r.state+'</b><br>'+(r.site?'완성 사이트: <a href="'+r.site+'" target="_blank" rel="noopener">'+r.site+'</a><br>':'')+'남은 무료 수정: <b>'+r.free+'회</b> (사용 '+r.used+'회)';$('rSt').classList.add('on');$('rPay').classList.toggle('on',r.free<=0)})
+ .catch(function(e){$('rErr1').textContent=e.message;$('rSt').classList.remove('on')}).finally(function(){b.disabled=false})};
+$('rSend').onclick=function(){var b=this;$('rErr2').textContent='';b.disabled=true;
+ api({type:'revise',id:$('rId').value.trim(),email:$('rEmail').value.trim(),request:$('rReq').value.trim(),agreePaid:$('rAgree').checked}).then(function(r){
+  if(!r.ok){if(r.needPay)$('rPay').classList.add('on');throw new Error(r.error)}
+  $('rReq').value='';toast(r.paid?'추가 수정 요청을 받았어요. 입금 안내 메일을 드릴게요.':'수정 요청을 받았어요. 남은 무료 수정 '+r.free+'회');$('rCheck').click()})
+ .catch(function(e){$('rErr2').textContent=e.message}).finally(function(){b.disabled=false})};
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},2600)}
+</script>
+</body>
+</html>
