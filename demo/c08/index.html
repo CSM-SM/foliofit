@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홍길동 · 임상연구 코디네이터 / 바이오 연구원 | JOURNAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#1c1f24;--sub:#5b6270;--line:#d9dce2;--navy:#16365c;--red:#a3263a;--teal:#1f7a85;--paper:#fff;--bg:#eef0f3;--hl:#fff4c2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Source Serif 4','Noto Serif KR',serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.sans{font-family:Pretendard,system-ui,sans-serif}
+a{color:var(--navy)}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:60}
+
+/* masthead */
+.mast{background:var(--navy);color:#fff;font-family:Pretendard,system-ui,sans-serif}
+.mast .in{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:700 17px/1.1 'Source Serif 4',serif;letter-spacing:.01em}
+.logo i{width:34px;height:34px;border:2px solid #fff;display:grid;place-items:center;font:700 italic 18px 'Source Serif 4';font-style:italic}
+.logo small{display:block;font:500 11px Pretendard;opacity:.7;letter-spacing:.08em;margin-top:3px}
+.mast nav{margin-left:auto;display:flex;gap:18px;font-size:13px;opacity:.9}
+.mast nav a{color:#fff;text-decoration:none}
+.issuebar{background:#fff;border-bottom:1px solid var(--line);font:500 12.5px Pretendard;color:var(--sub)}
+.issuebar .in{max-width:1240px;margin:0 auto;padding:9px 24px;display:flex;gap:18px;flex-wrap:wrap}
+.issuebar b{color:var(--ink)}
+.oa{color:#c25b00;font-weight:700}
+
+.layout{max-width:1240px;margin:22px auto 60px;padding:0 24px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:20px;font-family:Pretendard,system-ui,sans-serif;font-size:13.5px}
+.toc h4{font-size:11px;letter-spacing:.14em;color:var(--sub);margin:0 0 10px}
+.toc a{display:block;text-decoration:none;color:var(--sub);padding:7px 10px;border-left:2px solid var(--line);transition:.2s}
+.toc a.on{color:var(--navy);border-color:var(--red);font-weight:700;background:#fff}
+.toc .tools{margin-top:18px;display:grid;gap:8px}
+.btn{cursor:pointer;font:600 13px Pretendard;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 12px;border-radius:6px;text-align:left;transition:.15s}
+.btn:hover{border-color:var(--navy);color:var(--navy)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+
+.paper{background:var(--paper);box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 40px -18px rgba(20,30,50,.25);padding:46px 56px 56px}
+.kind{font:700 11.5px Pretendard;letter-spacing:.16em;color:var(--red);display:flex;gap:10px;align-items:center}
+.kind span{color:var(--sub);font-weight:500;letter-spacing:.04em}
+h1.title{font:700 clamp(26px,3.1vw,38px)/1.3 'Noto Serif KR',serif;letter-spacing:-.02em;margin:14px 0 8px;color:#111}
+.entitle{font:italic 400 clamp(16px,1.5vw,19px)/1.45 'Source Serif 4';color:var(--sub)}
+.authors{margin-top:20px;font:600 17px 'Noto Serif KR'}
+.authors sup{color:var(--red);font-size:11px;margin-left:1px}
+.authors a{text-decoration:none}
+.affil{margin-top:6px;font:400 13.5px/1.6 Pretendard;color:var(--sub)}
+.dates{margin-top:12px;font:500 12.5px Pretendard;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.metric{padding:16px 6px 14px;font-family:Pretendard;border-right:1px solid var(--line)}
+.metric:last-child{border:0;display:flex;align-items:center;gap:12px}
+.metric b{display:block;font:700 30px/1 'Source Serif 4';color:var(--navy);font-variant-numeric:tabular-nums}
+.metric span{font-size:12px;color:var(--sub);letter-spacing:.04em}
+.metric:first-child b{color:var(--red)}
+.metric:not(:first-child){padding-left:18px}
+.ring{width:54px;height:54px;flex:none}
+.ring circle{fill:none;stroke-width:6}
+
+.top{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:34px;margin-top:26px}
+.abstract{background:#f6f7f9;border-top:3px solid var(--navy);padding:20px 22px}
+.abstract h2{font:700 13px Pretendard;letter-spacing:.16em;color:var(--navy);margin-bottom:10px}
+.abstract p{font-size:15px;line-height:1.72;margin-bottom:8px}
+.abstract p b{font-family:Pretendard;font-size:13px;color:var(--navy);margin-right:4px}
+.kw{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:Pretendard}
+.kw strong{font-size:12px;letter-spacing:.12em;color:var(--sub);margin-right:4px}
+.kw span{font-size:12.5px;border:1px solid #c9cfd8;border-radius:3px;padding:3px 8px;background:#fff}
+
+figure{margin:0}
+.fig{border:1px solid var(--line);padding:14px 14px 10px}
+.fig svg{width:100%;height:auto;display:block;font-family:Pretendard}
+.fig svg .ax{stroke:#333;stroke-width:1.2}
+.fig svg .grid{stroke:#e6e8ec;stroke-width:1}
+.fig svg text{font-size:11px;fill:#4b5260}
+.fig svg .ttl{font-size:12px;font-weight:700;fill:#1c1f24}
+figcaption{font:400 13px/1.6 Pretendard;color:#3b414c;margin-top:8px}
+figcaption b{color:var(--ink)}
+.line-anim{stroke-dasharray:var(--L);stroke-dashoffset:var(--L)}
+.go .line-anim{animation:drawL 3.2s cubic-bezier(.45,.05,.25,1) .5s forwards}
+@keyframes drawL{to{stroke-dashoffset:0}}
+.pt{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.go .pt{animation:pop .4s ease-out forwards;animation-delay:calc(.7s + var(--i)*.52s)}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+.lbl{opacity:0}
+.go .lbl{animation:fade .5s forwards;animation-delay:calc(.85s + var(--i)*.52s)}
+@keyframes fade{to{opacity:1}}
+.bar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0)}
+.go .bar{animation:grow 1s cubic-bezier(.3,.7,.2,1) forwards;animation-delay:calc(var(--i)*.15s)}
+@keyframes grow{to{transform:scaleY(1)}}
+.arc{transition:stroke-dashoffset 3s cubic-bezier(.3,.7,.2,1)}
+
+/* body */
+.body{margin-top:34px;columns:2;column-gap:38px;font-size:15.5px;line-height:1.78;text-align:justify;word-break:normal;overflow-wrap:break-word}
+.body h2{column-span:none;font:700 17px/1.4 'Source Serif 4','Noto Serif KR';color:var(--navy);margin:4px 0 8px;break-after:avoid}
+.body h2 small{font:600 13px 'Noto Serif KR';color:var(--sub);margin-left:6px}
+.body h3{font:600 15px/1.5 'Noto Serif KR';margin:14px 0 4px;break-after:avoid}
+.body p{margin-bottom:12px;text-indent:1em}
+.body p.noind{text-indent:0}
+.span{column-span:all;margin:16px 0 22px;text-align:left}
+.body sup a,.cite{color:var(--red);text-decoration:none;font-family:Pretendard;font-size:11px;font-weight:700;cursor:pointer}
+.xref{color:var(--teal);text-decoration:none;font-weight:600;cursor:pointer}
+.sec{scroll-margin-top:20px}
+.sec-break{break-before:column}
+#s4{break-inside:avoid}
+
+table{width:100%;border-collapse:collapse;font:400 14px/1.55 Pretendard}
+.tcap{font:400 13px/1.6 Pretendard;margin-bottom:8px;color:#3b414c}
+.tcap b{color:var(--ink)}
+thead th{text-align:left;font-weight:700;font-size:12.5px;color:var(--ink);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 10px}
+tbody td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+.t1 tbody tr{cursor:pointer;transition:background .15s}
+.t1 tbody tr:hover{background:#f3f6fa}
+.t1 td:last-child{white-space:nowrap;text-align:right}
+.t1 .open{font:700 12px Pretendard;color:var(--teal)}
+.t1 td em{font-style:normal;color:var(--red);font-weight:700}
+.tnote{font:400 12px/1.6 Pretendard;color:var(--sub);margin-top:6px}
+.dots{letter-spacing:2px;color:var(--navy)}
+.dots i{font-style:normal;color:#c9cfd8}
+
+.figrow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.refs{border-top:1px solid var(--line);margin-top:30px;padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.refs h2{font:700 13px Pretendard;letter-spacing:.14em;color:var(--navy);margin-bottom:10px}
+.refs ol{list-style:none;font:400 13.5px/1.6 Pretendard;counter-reset:r}
+.refs li{counter-increment:r;padding:7px 8px 7px 34px;position:relative;border-radius:4px;transition:background .6s}
+.refs li::before{content:"[" counter(r) "]";position:absolute;left:4px;color:var(--red);font-weight:700}
+.refs li.flash{background:var(--hl)}
+.refs li i{color:var(--sub)}
+.fn{font:400 12.5px/1.7 Pretendard;color:var(--sub)}
+.fn p{margin-bottom:6px}
+.corr{margin-top:14px;background:#f6f7f9;padding:14px 16px;font-family:Pretendard;font-size:14px;line-height:1.6;border-left:3px solid var(--red)}
+.corr a{font-weight:700}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(15,22,35,.5);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.modal.on{display:flex;animation:fade .2s forwards}
+.sheet{background:#fff;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:28px 30px;border-top:4px solid var(--red);box-shadow:0 30px 80px rgba(0,0,0,.35);animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(16px);opacity:0}}
+.sheet .k{font:700 11px Pretendard;letter-spacing:.16em;color:var(--red)}
+.sheet h3{font:700 23px/1.35 'Noto Serif KR';margin:8px 0 4px}
+.sheet .meta{font:500 13px Pretendard;color:var(--sub);margin-bottom:16px}
+.sheet dl{display:grid;grid-template-columns:96px 1fr;gap:8px 14px;font:400 14.5px/1.6 Pretendard;border-top:1px solid var(--line);padding-top:14px}
+.sheet dt{font-weight:700;color:var(--navy);font-size:13px;padding-top:2px}
+.sheet ul{padding-left:18px}
+.sheet .x{float:right;cursor:pointer;border:0;background:none;font:400 26px/1 Pretendard;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;font:600 13px Pretendard;padding:10px 16px;border-radius:6px;opacity:0;transition:.3s;z-index:120;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+@media (max-width:1000px){
+  .layout{grid-template-columns:1fr}
+  .toc{display:none}
+  .mast nav{display:none}
+}
+@media (max-width:720px){
+  .layout{padding:0;margin-top:0}
+  .paper{padding:24px 18px 40px;box-shadow:none}
+  .metrics{grid-template-columns:1fr 1fr}
+  .metric{border-bottom:1px solid var(--line)}
+  .metric:nth-child(2){border-right:0}
+  .metric:nth-child(3){padding-left:6px}
+  .metric:nth-child(n+3){border-bottom:0}
+  .metric b{font-size:26px}
+  .top{grid-template-columns:1fr;gap:20px}
+  .top .figwrap{order:-1}
+  .body{columns:1;text-align:left}
+  .figrow{grid-template-columns:1fr}
+  .refs{grid-template-columns:1fr}
+  .t1 thead{display:none}
+  .t1 tr{display:grid;grid-template-columns:1fr auto;padding:10px 0;border-bottom:1px solid var(--line)}
+  .t1 td{border:0!important;padding:2px 4px}
+  .t1 td:nth-child(1){grid-column:1/-1;color:var(--sub);font-size:12.5px}
+  .t1 td:nth-child(2){grid-column:1/-1;font-weight:700}
+  .t1 td:nth-child(3){grid-column:1/2}
+  .t1 td:nth-child(4){grid-column:1/2}
+  .t1 td:nth-child(5){grid-column:2;grid-row:3/5;align-self:center}
+  .t2 th:nth-child(2),.t2 td:nth-child(2){display:none}
+  .issuebar .in{padding:8px 18px;gap:6px 14px}
+  .mast .in{padding:12px 18px}
+  .sheet{padding:22px 18px}
+  .sheet dl{grid-template-columns:1fr;gap:2px}
+  .sheet dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="mast"><div class="in">
+  <div class="logo"><i>F</i><div>Folio Clinical Research Letters<small>폴리오 임상연구 레터스 · 가상 학술지</small></div></div>
+  <nav><a href="#abstract">Abstract</a><a href="#s2">Experience</a><a href="#s3">Results</a><a href="#contact">Contact</a></nav>
+</div></header>
+<div class="issuebar sans"><div class="in"><span><b>Vol. 5</b>, No. 11 · November 2026</span><span>pp. 2021–2026</span><span class="oa">● Open Access</span><span>DOI 10.0000/fcrl.2026.0530</span></div></div>
+
+<div class="layout">
+  <aside class="toc">
+    <h4>ARTICLE OUTLINE</h4>
+    <a href="#abstract" class="on">Abstract</a>
+    <a href="#s1">1. Introduction</a>
+    <a href="#s2">2. Experience</a>
+    <a href="#s3">3. Results</a>
+    <a href="#s4">4. Competencies</a>
+    <a href="#s5">5. Conclusion</a>
+    <a href="#refs">References</a>
+    <div class="tools">
+      <a class="btn primary" href="mailto:hong.gildong@example.com" style="text-decoration:none">✉ 교신저자에게 연락</a>
+      <button class="btn" id="citeBtn" type="button">❝ 이 논문 인용하기</button>
+      <button class="btn" onclick="window.print()" type="button">⤓ PDF로 저장</button>
+    </div>
+  </aside>
+
+  <article class="paper">
+    <div class="kind">ORIGINAL ARTICLE <span>· 임상연구 실무 · Career Report</span></div>
+    <h1 class="title">다기관 임상시험의 데이터 품질과 피험자 유지율을 높이는 연구 코디네이션 실무: 5년간의 경력 보고</h1>
+    <p class="entitle">Improving data quality and participant retention in multicenter clinical trials: a five-year career report of a clinical research coordinator</p>
+    <p class="authors">홍길동<sup>1,2,*</sup> <span style="font-weight:400;color:var(--sub);font-size:14px">Gildong Hong</span></p>
+    <p class="affil"><sup>1</sup> 파하바이오 중개연구소, 바이오마커연구팀 &nbsp; <sup>2</sup> 前 차카타바이오 임상개발팀, 前 가나다대학교병원 임상시험센터<br><sup>*</sup> 교신저자: <a href="mailto:hong.gildong@example.com">hong.gildong@example.com</a></p>
+    <div class="dates"><span>Received 2021.03.02</span><span>Revised 2023.01.10</span><span>Accepted 2025.01.06</span><span>Published online 2026.11.30</span></div>
+
+    <div class="metrics">
+      <div class="metric"><b data-count="128">0</b><span>CITATIONS · 협업 연구자</span></div>
+      <div class="metric"><b data-count="1240">0</b><span>PARTICIPANTS · 관리 피험자</span></div>
+      <div class="metric"><b data-count="7">0</b><span>TRIALS · 참여 임상시험</span></div>
+      <div class="metric"><svg class="ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" stroke="#e6e8ec"/><circle class="arc" id="ringArc" cx="27" cy="27" r="22" stroke="#a3263a" stroke-dasharray="138.2" stroke-dashoffset="138.2" transform="rotate(-90 27 27)" stroke-linecap="round"/><text x="27" y="31" text-anchor="middle" style="font:700 13px Pretendard;fill:#16365c" id="ringTxt">0</text></svg><span>DATA QUALITY<br>SCORE (%)</span></div>
+    </div>
+
+    <div class="top">
+      <section class="abstract sec" id="abstract">
+        <h2>ABSTRACT</h2>
+        <p><b>Background</b>임상시험은 일정과 데이터 품질이 함께 지켜져야 결과를 신뢰할 수 있다. 저자는 병원 임상시험센터, 제약바이오 기업 임상개발팀, 중개연구소를 거치며 이 두 가지를 현장에서 다뤄 왔다.</p>
+        <p><b>Methods</b>2021년부터 2026년까지 참여한 임상시험 7건(2상 3건, 3상 2건, 연구자 주도 2건)과 바이오마커 탐색 연구 1건의 실무 기록을 정리했다.</p>
+        <p><b>Results</b>누적 관리 피험자는 1,240명이며, 데이터 쿼리 해결 기간은 평균 9.1일에서 4.0일로 줄었다. 담당 기관의 피험자 유지율은 94%로 유지되었다.</p>
+        <p><b>Conclusion</b>꼼꼼한 문서 관리와 빠른 소통이 임상연구의 속도와 품질을 함께 끌어올린다. 저자는 다음 연구에서도 이 방식을 이어 가고자 한다.</p>
+        <div class="kw"><strong>KEYWORDS</strong><span>임상연구 코디네이터</span><span>GCP</span><span>EDC 데이터 관리</span><span>바이오마커</span><span>피험자 관리</span></div>
+      </section>
+      <div class="figwrap">
+        <figure class="fig" id="fig1">
+          <svg viewBox="0 0 440 300" aria-label="Figure 1">
+            <text class="ttl" x="44" y="16">누적 관리 피험자 수 (명)</text>
+            <g class="grid"><line x1="44" y1="250" x2="430" y2="250"/><line x1="44" y1="200" x2="430" y2="200"/><line x1="44" y1="150" x2="430" y2="150"/><line x1="44" y1="100" x2="430" y2="100"/><line x1="44" y1="50" x2="430" y2="50"/></g>
+            <g><text x="36" y="254" text-anchor="end">0</text><text x="36" y="204" text-anchor="end">300</text><text x="36" y="154" text-anchor="end">600</text><text x="36" y="104" text-anchor="end">900</text><text x="36" y="54" text-anchor="end">1,200</text></g>
+            <line class="ax" x1="44" y1="30" x2="44" y2="250"/><line class="ax" x1="44" y1="250" x2="430" y2="250"/>
+            <g id="xlabels"></g>
+            <path id="target" fill="none" stroke="#8a93a3" stroke-width="1.6" stroke-dasharray="5 5" class="lbl" style="--i:0"/>
+            <path id="area" fill="url(#ga)" class="lbl" style="--i:5"/>
+            <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a3263a" stop-opacity=".18"/><stop offset="1" stop-color="#a3263a" stop-opacity="0"/></linearGradient></defs>
+            <path id="series" class="line-anim" fill="none" stroke="#a3263a" stroke-width="2.6" stroke-linejoin="round"/>
+            <g id="pts"></g>
+            <g transform="translate(60 40)" style="font-size:11px"><line x1="0" y1="0" x2="18" y2="0" stroke="#a3263a" stroke-width="2.6"/><text x="24" y="4">실제 등록</text><line x1="86" y1="0" x2="104" y2="0" stroke="#8a93a3" stroke-width="1.6" stroke-dasharray="4 4"/><text x="110" y="4">기관 목표치</text></g>
+          </svg>
+          <figcaption><b>Figure 1.</b> 연도별 누적 관리 피험자 수. 실선은 실제 등록, 점선은 담당 기관 목표치를 나타낸다. 2022년 기업 임상팀 이동 이후 다기관 3상 시험 참여로 증가 폭이 커졌다.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="body">
+      <section class="sec" id="s1">
+        <h2>1. Introduction<small>서론</small></h2>
+        <p>임상시험 한 건에는 수백 개의 문서와 수천 개의 데이터 포인트가 쌓인다. 저자는 이 기록이 정확해야 연구가 끝까지 살아남는다는 것을 가장 먼저 배웠다. 대학에서 생명과학을 전공한 뒤 병원 임상시험센터의 연구 코디네이터로 일을 시작했고, 피험자 방문 관리부터 증례기록서 작성, 기관심사위원회 서류 준비까지 연구 현장의 기본기를 익혔다<sup><a class="cite" data-ref="4">[4]</a></sup>.</p>
+        <p>이후 기업 임상개발팀에서 다기관 시험의 모니터링과 데이터 관리를 맡으며 "여러 기관이 같은 기준으로 움직이게 하는 일"에 집중했다. 현재는 중개연구소에서 바이오마커 검체를 다루며 임상과 실험실 사이를 잇는 역할을 하고 있다. 본 보고에서는 그 과정과 결과를 순서대로 정리한다.</p>
+      </section>
+      <section class="sec" id="s2">
+        <h2>2. Experience<small>경력</small></h2>
+        <p class="noind">저자의 경력은 세 시기로 나뉜다. 각 시기의 역할과 주요 산출물은 <a class="xref" href="#t1">Table 1</a>에 요약했으며, 행을 누르면 보충 자료(Supplementary S1)를 볼 수 있다.</p>
+        <h3>2.1 병원 임상시험센터 (2021–2022)</h3>
+        <p>항암 2상 시험 3건의 코디네이터로 피험자 64명의 방문 일정과 검사 결과를 관리했다. 방문 하루 전 알림 절차를 만들어 결측 방문을 줄였다<sup><a class="cite" data-ref="2">[2]</a></sup>.</p>
+        <h3>2.2 기업 임상개발팀 (2022–2024)</h3>
+        <p>3상 다기관 시험 2건에서 12개 기관의 모니터링 일정과 EDC 데이터 쿼리를 담당했다. 원격 모니터링 체크리스트를 도입해 쿼리 해결 기간을 절반 이하로 줄였다<sup><a class="cite" data-ref="1">[1]</a>,<a class="cite" data-ref="5">[5]</a></sup>.</p>
+        <h3>2.3 중개연구소 (2025–현재)</h3>
+        <p>바이오마커 탐색 연구에서 혈액 검체 1,200여 건의 접수·전처리·보관을 관리하고, 실험 표준작업지침 14건을 새로 만들었다<sup><a class="cite" data-ref="3">[3]</a></sup>.</p>
+      </section>
+
+      <div class="span" id="t1">
+        <p class="tcap"><b>Table 1.</b> 경력 요약 (Experience summary). 행을 누르면 상세 내용이 열린다.</p>
+        <table class="t1">
+          <thead><tr><th>기간</th><th>기관</th><th>역할</th><th>주요 결과</th><th></th></tr></thead>
+          <tbody id="t1body"></tbody>
+        </table>
+        <p class="tnote">기관명은 모두 가상이며, 수치는 포트폴리오 데모를 위한 예시이다.</p>
+      </div>
+
+      <section class="sec" id="s3">
+        <h2>3. Results<small>성과</small></h2>
+        <p class="noind">데이터 쿼리 해결 기간은 2021년 평균 9.1일에서 2024년 4.0일로 줄었다(<a class="xref" href="#fig2">Figure 2</a>). 같은 기간 담당 기관의 피험자 유지율은 90% 이상을 유지했으며, 2024년에는 94%를 기록했다.</p>
+        <p>업무 비중은 시기에 따라 달라졌지만, 전체적으로는 피험자 관리와 데이터 관리가 절반 이상을 차지했다(<a class="xref" href="#fig3">Figure 3</a>). 이러한 경험은 이후 검체 관리 업무에서도 같은 원칙, 즉 기록을 먼저 정리하고 일정을 역산하는 방식으로 이어졌다.</p>
+      </section>
+
+      <div class="span figrow">
+        <figure class="fig" id="fig2">
+          <svg viewBox="0 0 360 230" aria-label="Figure 2">
+            <text class="ttl" x="36" y="16">데이터 쿼리 해결 기간 (일)</text>
+            <g class="grid"><line x1="36" y1="190" x2="350" y2="190"/><line x1="36" y1="150" x2="350" y2="150"/><line x1="36" y1="110" x2="350" y2="110"/><line x1="36" y1="70" x2="350" y2="70"/><line x1="36" y1="30" x2="350" y2="30"/></g>
+            <g><text x="28" y="194" text-anchor="end">0</text><text x="28" y="154" text-anchor="end">3</text><text x="28" y="114" text-anchor="end">6</text><text x="28" y="74" text-anchor="end">9</text><text x="28" y="34" text-anchor="end">12</text></g>
+            <g id="bars"></g>
+            <line class="ax" x1="36" y1="190" x2="350" y2="190"/>
+          </svg>
+          <figcaption><b>Figure 2.</b> 연도별 평균 쿼리 해결 기간. 2023년 원격 모니터링 체크리스트 도입 이후 크게 줄었다. 오차막대는 기관 간 표준편차.</figcaption>
+        </figure>
+        <figure class="fig" id="fig3">
+          <svg viewBox="0 0 360 230" aria-label="Figure 3">
+            <text class="ttl" x="12" y="16">업무 비중 (%, 2021–2026 누적)</text>
+            <g id="donut" transform="translate(110 125)"></g>
+            <g id="legend" transform="translate(212 70)"></g>
+          </svg>
+          <figcaption><b>Figure 3.</b> 전체 근무 시간 기준 업무 비중. 피험자 관리와 데이터 관리가 57%를 차지한다.</figcaption>
+        </figure>
+      </div>
+
+      <section class="sec" id="s4">
+        <h2>4. Competencies<small>역량</small></h2>
+        <p class="noind">저자의 핵심 역량은 <a class="xref" href="#t2">Table 2</a>와 같다. 특히 연구 문서를 기준에 맞게 정리하는 능력과 여러 기관·부서 사이의 소통 능력이 반복적으로 성과에 기여했다.</p>
+      </section>
+      <div class="span" id="t2">
+        <p class="tcap"><b>Table 2.</b> 핵심 역량과 근거 (Core competencies).</p>
+        <table class="t2">
+          <thead><tr><th>역량</th><th>근거가 된 경험</th><th>수준</th></tr></thead>
+          <tbody>
+            <tr><td>GCP 기반 임상시험 운영</td><td>2상·3상 시험 7건, 기관 실태조사 대응 2회</td><td class="dots">●●●●●</td></tr>
+            <tr><td>EDC 데이터 관리·쿼리 해결</td><td>12개 기관 쿼리 관리, 해결 기간 9.1일 → 4.0일</td><td class="dots">●●●●<i>●</i></td></tr>
+            <tr><td>피험자 모집·유지 관리</td><td>누적 1,240명 관리, 유지율 94%</td><td class="dots">●●●●●</td></tr>
+            <tr><td>검체 처리·실험 SOP 작성</td><td>검체 1,200여 건, 표준작업지침 14건 제정</td><td class="dots">●●●●<i>●</i></td></tr>
+            <tr><td>데이터 분석 (R, Python)</td><td>중간 분석용 요약표·시각화 자동화</td><td class="dots">●●●<i>●●</i></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="sec" id="s5">
+        <h2>5. Conclusion<small>결론</small></h2>
+        <p class="noind">5년 동안 저자는 "정확한 기록이 빠른 연구를 만든다"는 원칙을 병원, 기업, 연구소에서 차례로 확인했다. 다음 단계로는 임상 데이터와 바이오마커 데이터를 함께 다루는 중개연구 프로젝트에서 연구 운영을 맡고자 한다.</p>
+        <p>함께 연구할 동료, 임상 운영 또는 바이오 연구 포지션에 대한 문의는 교신저자에게 보내 주기 바란다.</p>
+        <div class="corr sec" id="contact">✉ <b>Correspondence</b> · 홍길동<br><a href="mailto:hong.gildong@example.com">hong.gildong@example.com</a> · 회신은 보통 하루 안에 드립니다.</div>
+      </section>
+    </div>
+
+    <div class="refs sec" id="refs">
+      <div>
+        <h2>REFERENCES · 학회 발표 및 수상</h2>
+        <ol>
+          <li id="ref1">홍길동, 외 2인. 다기관 임상시험에서 원격 모니터링 체크리스트 도입 전후의 데이터 쿼리 비교. <i>가상임상연구학회 추계학술대회</i>, 포스터 발표, 2023.</li>
+          <li id="ref2">홍길동. 결측 방문을 줄이기 위한 방문 전날 알림 절차 운영 경험. <i>가상연구코디네이터협회 연례 심포지엄</i>, 구연 발표, 2022.</li>
+          <li id="ref3">홍길동, 외 3인. 혈액 바이오마커 검체 전처리 표준화와 품질 지표 변화. <i>가상바이오의학회 춘계학술대회</i>, 포스터 발표, 2026.</li>
+          <li id="ref4">우수 연구코디네이터상. <i>가나다대학교병원 임상시험센터</i>, 2022.</li>
+          <li id="ref5">최우수 포스터상. <i>가상임상연구학회 추계학술대회</i>, 2023.</li>
+          <li id="ref6">품질혁신상(팀 수상). <i>차카타바이오</i>, 2024.</li>
+        </ol>
+      </div>
+      <div class="fn">
+        <h2 style="font:700 13px Pretendard;letter-spacing:.14em;color:var(--navy);margin-bottom:10px">NOTES</h2>
+        <p>* 교신저자. 이메일 hong.gildong@example.com</p>
+        <p>† 이수 교육: GCP 심화 과정, 연구윤리 교육(기관심사위원회 주관), 생물안전 교육.</p>
+        <p>‡ 이해관계: 저자는 밝힐 이해관계가 없다.</p>
+        <p>§ 본 문서는 FOLIOFIT 포트폴리오 데모로, 인물·기관·학회·수치는 모두 가상이다.</p>
+        <p style="margin-top:12px"><b style="color:var(--ink)">How to cite</b><br><span id="citeText">Hong G. 다기관 임상시험의 데이터 품질과 피험자 유지율을 높이는 연구 코디네이션 실무. Folio Clin Res Lett. 2026;5(11):2021–2026.</span></p>
+      </div>
+    </div>
+  </article>
+</div>
+
+<div class="modal" id="modal"><div class="sheet" role="dialog" aria-modal="true"><button class="x" id="mx" aria-label="닫기">×</button><div id="mbody"></div></div></div>
+<div class="toast" id="toast">인용 문구를 복사했습니다</div>
+
+<script>
+const EXP=[
+ {period:'2021.03 – 2022.08',org:'가나다대학교병원 임상시험센터',role:'임상연구 코디네이터 (CRC)',out:'피험자 64명 관리, 결측 방문 <em>-38%</em>',
+  title:'항암 2상 임상시험 코디네이션',scope:'고형암 대상 2상 시험 3건 · 단일 기관',
+  did:['피험자 스크리닝, 동의 취득 지원, 방문 일정 관리','증례기록서(CRF) 작성과 근거문서 대조','기관심사위원회 제출 서류와 변경 신청 준비'],
+  result:['방문 전날 알림 절차 도입 후 결측 방문 38% 감소','기관 실태조사에서 지적 사항 0건','우수 연구코디네이터상 수상 [4]'],tools:'EDC, 전자의무기록, 일정 관리 시트'},
+ {period:'2022.09 – 2024.12',org:'차카타바이오 임상개발팀',role:'임상연구 코디네이터 → 선임',out:'쿼리 해결 9.1일 → <em>4.0일</em>',
+  title:'3상 다기관 임상시험 운영·데이터 관리',scope:'3상 시험 2건 · 12개 기관 · 피험자 860명',
+  did:['기관별 모니터링 일정 수립과 방문 보고서 검토','EDC 데이터 쿼리 발행·추적, 주간 품질 리포트 작성','원격 모니터링 체크리스트 설계와 기관 교육'],
+  result:['쿼리 해결 기간 평균 9.1일 → 4.0일','피험자 유지율 94% 유지','학회 포스터 발표 [1], 최우수 포스터상 [5], 품질혁신상 [6]'],tools:'EDC, 임상시험 관리 시스템, R'},
+ {period:'2025.01 – 현재',org:'파하바이오 중개연구소',role:'연구원 (바이오마커연구팀)',out:'검체 1,200여 건, SOP <em>14건</em>',
+  title:'혈액 바이오마커 탐색 연구',scope:'관찰 연구 1건 · 협력 병원 4곳 · 검체 1,200여 건',
+  did:['협력 병원 검체 접수·전처리·보관 흐름 설계','실험 표준작업지침(SOP) 14건 제정과 교육','임상 정보와 실험 결과 데이터 연결·정합성 검토'],
+  result:['검체 부적합 비율 4.8% → 1.2%','검체 추적 대장 자동화로 주간 집계 시간 6시간 → 1시간','학회 포스터 발표 [3]'],tools:'검체관리 시스템, Python, R'},
+ {period:'2023 – 2026 (병행)',org:'연구자 주도 임상 지원 프로젝트',role:'데이터 품질 담당 (겸임)',out:'입력 오류율 2.1% → <em>0.6%</em>',
+  title:'연구자 주도 임상 2건 데이터 품질 개선',scope:'연구자 주도 시험 2건 · 피험자 316명',
+  did:['데이터 입력 지침서와 자주 묻는 질문 정리','월간 데이터 점검 회의 운영','중간 분석용 요약표와 그래프 자동 생성'],
+  result:['EDC 입력 오류율 2.1% → 0.6%','중간 분석 준비 기간 3주 → 1주'],tools:'EDC, R, 공유 문서'}
+];
+const $=s=>document.querySelector(s);
+/* table 1 */
+$('#t1body').innerHTML=EXP.map((e,i)=>`<tr data-i="${i}"><td>${e.period}</td><td>${e.org}</td><td>${e.role}</td><td>${e.out}</td><td><span class="open">S1-${String.fromCharCode(97+i)} ↗</span></td></tr>`).join('');
+document.querySelectorAll('#t1body tr').forEach(tr=>tr.onclick=()=>openExp(+tr.dataset.i));
+function openExp(i){
+  const e=EXP[i];
+  $('#mbody').innerHTML=`<div class="k">SUPPLEMENTARY TABLE S1-${String.fromCharCode(97+i)}</div><h3>${e.title}</h3><div class="meta">${e.org} · ${e.role} · ${e.period}</div>
+  <dl><dt>연구 범위</dt><dd>${e.scope}</dd><dt>수행 업무</dt><dd><ul>${e.did.map(x=>`<li>${x}</li>`).join('')}</ul></dd><dt>결과</dt><dd><ul>${e.result.map(x=>`<li>${x}</li>`).join('')}</ul></dd><dt>사용 도구</dt><dd>${e.tools}</dd></dl>`;
+  $('#modal').classList.add('on');
+}
+$('#mx').onclick=()=>$('#modal').classList.remove('on');
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+
+/* citations */
+document.querySelectorAll('.cite').forEach(a=>a.onclick=e=>{e.preventDefault();const li=document.getElementById('ref'+a.dataset.ref);li.scrollIntoView({behavior:'smooth',block:'center'});li.classList.remove('flash');void li.offsetWidth;li.classList.add('flash');setTimeout(()=>li.classList.remove('flash'),1800)});
+$('#citeBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('#citeText').textContent)}catch(e){};const t=$('#toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)};
+
+/* Figure 1 */
+const NS='http://www.w3.org/2000/svg';
+const years=['2021','2022','2023','2024','2025','2026'],vals=[64,180,520,860,1080,1240],tgt=[60,200,480,820,1100,1200];
+const X=i=>60+i*70,Y=v=>250-v/1200*200;
+const d=vals.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ');
+$('#series').setAttribute('d',d);
+$('#target').setAttribute('d',tgt.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' '));
+$('#area').setAttribute('d',d+` L${X(5)} 250 L${X(0)} 250 Z`);
+const L=$('#series').getTotalLength();$('#series').style.setProperty('--L',L);
+$('#xlabels').innerHTML=years.map((y,i)=>`<text x="${X(i)}" y="268" text-anchor="middle">${y}</text>`).join('');
+$('#pts').innerHTML=vals.map((v,i)=>{const e=Math.round(14+i*6);return `<g class="pt" style="--i:${i}"><line x1="${X(i)}" x2="${X(i)}" y1="${Y(v)-e/3}" y2="${Y(v)+e/3}" stroke="#a3263a" stroke-width="1.2"/><line x1="${X(i)-4}" x2="${X(i)+4}" y1="${Y(v)-e/3}" y2="${Y(v)-e/3}" stroke="#a3263a"/><line x1="${X(i)-4}" x2="${X(i)+4}" y1="${Y(v)+e/3}" y2="${Y(v)+e/3}" stroke="#a3263a"/><circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="#fff" stroke="#a3263a" stroke-width="2"/></g><text class="lbl" style="--i:${i};font-weight:700;fill:#a3263a" x="${X(i)+(i===5?-6:8)}" y="${Y(v)-(i===5?12:8)}" text-anchor="${i===5?'end':'start'}">${v.toLocaleString()}</text>`}).join('');
+
+/* Figure 2 */
+const qd=[9.1,8.2,5.6,4.0],qy=['2021','2022','2023','2024'],sd=[1.4,1.1,.9,.6];
+$('#bars').innerHTML=qd.map((v,i)=>{const x=70+i*72,h=v/12*160,y=190-h,e=sd[i]/12*160;return `<rect class="bar" style="--i:${i}" x="${x}" y="${y}" width="40" height="${h}" fill="${i>=2?'#1f7a85':'#9fb3c8'}"/><g class="lbl" style="--i:${i+1}"><line x1="${x+20}" x2="${x+20}" y1="${y-e}" y2="${y+e}" stroke="#333"/><line x1="${x+14}" x2="${x+26}" y1="${y-e}" y2="${y-e}" stroke="#333"/><text x="${x+20}" y="${y-e-6}" text-anchor="middle" style="font-weight:700;fill:#1c1f24">${v}</text></g><text x="${x+20}" y="206" text-anchor="middle">${qy[i]}</text>`}).join('')+`<g class="lbl" style="--i:4"><line x1="198" x2="198" y1="44" y2="190" stroke="#a3263a" stroke-width="1.2" stroke-dasharray="4 4"/><text x="206" y="56" style="fill:#a3263a;font-weight:700">← 체크리스트 도입 (2023)</text><text x="206" y="72" style="fill:#a3263a">도입 전보다 51% 단축</text></g>`;
+
+/* Figure 3 donut */
+const parts=[['피험자 관리',30,'#a3263a'],['데이터 관리',27,'#16365c'],['검체·실험',24,'#1f7a85'],['문서·규제 대응',19,'#c9a227']];
+let acc=0;const R=62,C=2*Math.PI*R;
+$('#donut').innerHTML=parts.map((p,i)=>{const len=p[1]/100*C;const s=`<circle class="arc dn" r="${R}" fill="none" stroke="${p[2]}" stroke-width="26" stroke-dasharray="${len} ${C}" stroke-dashoffset="${len}" data-len="${len}" transform="rotate(${-90+acc*3.6})" style="transition-delay:${i*.25}s"/>`;acc+=p[1];return s}).join('')+`<text y="-2" text-anchor="middle" style="font:700 20px 'Source Serif 4';fill:#1c1f24">57%</text><text y="16" text-anchor="middle" style="font-size:10px">피험자+데이터</text>`;
+$('#legend').innerHTML=parts.map((p,i)=>`<g transform="translate(0 ${i*26})"><rect width="12" height="12" y="-10" fill="${p[2]}"/><text x="18" y="0" style="font-size:12px;fill:#1c1f24">${p[0]} <tspan style="font-weight:700">${p[1]}%</tspan></text></g>`).join('');
+
+/* count up + ring */
+function countUp(el,end,dur=3000){const t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e).toLocaleString('ko-KR');if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+setTimeout(()=>{
+  document.querySelectorAll('[data-count]').forEach(el=>countUp(el,+el.dataset.count));
+  $('#ringArc').style.strokeDashoffset=138.2*(1-.97);countUp($('#ringTxt'),97);
+},450);
+
+/* reveal figures when visible */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');if(e.target.id==='fig3')e.target.querySelectorAll('.dn').forEach(c=>c.style.strokeDashoffset=0);io.unobserve(e.target)}}),{threshold:.35});
+['#fig1','#fig2','#fig3'].forEach(s=>io.observe($(s)));
+
+/* toc + progress */
+const links=[...document.querySelectorAll('.toc a[href^="#"]')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{
+  const h=document.documentElement;$('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<160)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+},{passive:true});
+</script>
+<a href="../../" style="position:fixed;left:14px;bottom:14px;z-index:99999;background:#111;color:#fff;font:700 12px/1 Pretendard,system-ui,sans-serif;padding:10px 14px;border-radius:99px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3)">DEMO · 가상 인물 홍길동 · FOLIOFIT로 돌아가기</a>
+</body>
+</html>
