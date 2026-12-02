@@ -169,7 +169,7 @@ footer b{color:#fff}
  <h1>이력서 한 장이면,<br><em>나만의 포트폴리오 사이트</em>가 됩니다.</h1>
  <p class="sub">마음에 드는 컨셉을 고르고, 이력서를 올리고, 강조하고 싶은 점만 적어 주세요. AI가 이력서를 읽고 사이트를 만들고, 마지막으로 사람이 꼼꼼히 검수합니다.</p>
  <div class="btns"><a class="btn p" href="#order">컨셉 고르고 시작하기 →</a><a class="btn g" href="#concepts">데모 사이트 둘러보기</a></div>
- <div class="steps3"><div><i>1</i><span>컨셉 선택<small>11가지 레퍼런스 중 고르기</small></span></div><div><i>2</i><span>이력서 첨부<small>PDF 또는 워드 파일</small></span></div><div><i>3</i><span>강점 적기 (선택)<small>꼭 보여주고 싶은 한 가지</small></span></div></div>
+ <div class="steps3"><div><i>1</i><span>컨셉 선택<small>10가지 레퍼런스 중 고르기</small></span></div><div><i>2</i><span>이력서 첨부<small>PDF 또는 워드 파일</small></span></div><div><i>3</i><span>강점 적기 (선택)<small>꼭 보여주고 싶은 한 가지</small></span></div></div>
 </div>
 <div class="marq" id="marq"></div>
 </section>
@@ -186,7 +186,7 @@ footer b{color:#fff}
     <div class="chips" id="flt"><button class="on" data-f="all">전체</button><button data-f="clean">깔끔·정석</button><button data-f="inter">인터랙티브</button><button data-f="cine">시네마틱</button><button data-f="sales">영업·MD</button><button data-f="plan">기획·디자인</button></div>
     <div class="grid" id="grid"></div>
     <div class="err" id="e1"></div>
-    <div class="nav2"><span></span><button class="btn p" id="to2">다음: 이력서 첨부 →</button></div>
+    <div class="nav2"><span></span><button class="btn p" id="to2">선택한 컨셉으로 다음 →</button></div>
    </div>
 
    <div class="pane" id="p2"><div class="box">
@@ -226,7 +226,7 @@ footer b{color:#fff}
 <section class="sec" id="price" style="background:#fff"><div class="w">
  <div class="k">PRICE</div><h2>가격은 단순하게</h2><p class="lead">기본 제작에 수정 <span class="freeN">2</span>회가 포함됩니다. 그 이후 수정만 회당 비용이 붙습니다.</p>
  <div class="pr">
-  <div class="c main"><h3>기본 제작</h3><div class="pz" id="pBase">-</div><ul><li>11가지 컨셉 중 1개</li><li>이력서 기반 AI 제작 + 사람 검수</li><li>PC·모바일 반응형</li><li>무료 호스팅 주소 제공</li><li>수정 <span class="freeN">2</span>회 포함</li></ul></div>
+  <div class="c main"><h3>기본 제작</h3><div class="pz" id="pBase">-</div><ul><li>10가지 컨셉 중 1개</li><li>이력서 기반 AI 제작 + 사람 검수</li><li>PC·모바일 반응형</li><li>무료 호스팅 주소 제공</li><li>수정 <span class="freeN">2</span>회 포함</li></ul></div>
   <div class="c"><h3>추가 수정</h3><div class="pz" id="pExtra">-</div><ul><li>무료 수정 <span class="freeN">2</span>회 사용 후 적용</li><li>문구·사진·순서 변경</li><li>입금 확인 후 진행</li></ul></div>
   <div class="c"><h3>옵션 (준비 중)</h3><div class="pz" style="font-size:22px">곧 열려요</div><ul><li>내 도메인 연결 (이름.com)</li><li>PDF 포트폴리오 함께 제작</li><li>영문 버전</li></ul></div>
  </div>
@@ -279,7 +279,6 @@ var C=[
  {id:'v7',n:'자판기',en:'VENDING',d:'버튼을 누르면 캔이 떨어지고, 캔을 따면 경력이 쏟아집니다. 유쾌하고 기억에 남는 브랜딩.',t:['유쾌함','브랜딩','마케팅'],f:['inter','sales'],u:'demo/v7/'},
  {id:'v8',n:'레트로 TV',en:'RETRO TV',d:'다이얼을 돌리면 채널마다 경력이 방송됩니다. 마케팅·미디어·콘텐츠 직무에 잘 맞아요.',t:['레트로','미디어','다이얼'],f:['inter','clean'],u:'demo/v8/'},
  {id:'v9',n:'미니어처',en:'MINIATURE',d:'책상 위 미니 크루가 노트를 펼쳐 경력을 보여 줍니다. 디테일과 정성이 보이는 감성형.',t:['감성','디테일','미니어처'],f:['inter','plan'],u:'demo/v9/'},
- {id:'jjk1',n:'성과 방송국',en:'SALES TV',d:'큰 숫자로 성과부터 보여 주는 TV형. 매출·실적이 확실한 영업·사업개발 직무 추천.',t:['영업','숫자 강조','TV'],f:['sales','clean'],u:'demo/jjk/'},
  {id:'jjk2',n:'매장 매대',en:'STORE',d:'매장 문을 열고 들어가면 매대에 내가 판 상품이 진열됩니다. 상품을 누르면 경력이 나와요.',t:['영업','MD','유통'],f:['sales','inter'],u:'demo/jjk/v2/'}
 ];
 var $=function(id){return document.getElementById(id)};
@@ -297,7 +296,7 @@ $('marq').innerHTML='<div class="row">'+ms+ms+'</div><div class="row r2">'+ms.sp
 function cards(f){$('grid').innerHTML=C.filter(function(c){return f==='all'||c.f.indexOf(f)>=0}).map(function(c){var i=C.indexOf(c);return '<div class="card'+(st.concept===c.id?' sel':'')+'" data-id="'+c.id+'"><div class="th" data-pick="'+c.id+'"><img src="thumbs/'+c.id+'.jpg" alt="'+c.n+' 컨셉 미리보기" loading="lazy"><span class="no">'+String(i+1).padStart(2,'0')+' · '+c.en+'</span><span class="ck">✓</span></div><div class="bd"><h3>'+c.n+'<small>'+c.en+'</small></h3><p>'+c.d+'</p><div class="tg">'+c.t.map(function(x){return '<span>#'+x+'</span>'}).join('')+'</div><div class="ac"><a href="'+c.u+'" target="_blank" rel="noopener">미리보기 ↗</a><button data-pick="'+c.id+'">'+(st.concept===c.id?'✓ 선택됨':'이 컨셉으로')+'</button></div></div></div>'}).join('')}
 var curF='all';cards('all');
 $('flt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;curF=b.dataset.f;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});cards(curF)});
-$('grid').addEventListener('click',function(e){var p=e.target.closest('[data-pick]');if(!p)return;st.concept=p.dataset.pick;cards(curF);summary();toast('「'+C.find(function(c){return c.id===st.concept}).n+'」 컨셉을 골랐어요');$('e1').textContent=''});
+$('grid').addEventListener('click',function(e){var p=e.target.closest('[data-pick]');if(!p)return;st.concept=p.dataset.pick;cards(curF);summary();toast('「'+C.find(function(c){return c.id===st.concept}).n+'」 컨셉을 골랐어요. 이제 이력서를 올려 주세요');$('e1').textContent='';setTimeout(function(){go(2)},350)});
 function summary(){var c=C.find(function(x){return x.id===st.concept});$('sTh').innerHTML=c?'<img src="thumbs/'+c.id+'.jpg" alt="">':'컨셉을 골라 주세요';$('sC').textContent=c?c.n:'-';$('sF').textContent=st.file?st.file.name:'-';var s=$('fStr').value.trim();$('sS').textContent=s?(s.length>24?s.slice(0,24)+'…':s):'-'}
 // steps
 var cur=1;
@@ -305,7 +304,7 @@ function go(n){if(n>1&&!st.concept){$('e1').textContent='먼저 컨셉을 하나
  if(n>2&&!check2())n=2;
  cur=n;['p1','p2','p3'].forEach(function(id,i){$(id).classList.toggle('on',i+1===n)});
  document.querySelectorAll('#stepbar button').forEach(function(b){var s=+b.dataset.s;b.classList.toggle('on',s===n);b.classList.toggle('done',s<n)});
- var y=$('stepbar').getBoundingClientRect().top+scrollY-90;if(Math.abs(scrollY-y)>200)scrollTo({top:y,behavior:'smooth'})}
+ var y=$('stepbar').getBoundingClientRect().top+scrollY-90;scrollTo({top:y,behavior:'smooth'})}
 $('stepbar').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(+b.dataset.s)});
 document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(+b.dataset.go)}});
 $('to2').onclick=function(){go(2)};$('to3').onclick=function(){go(3)};
